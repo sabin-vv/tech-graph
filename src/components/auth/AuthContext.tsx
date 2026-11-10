@@ -13,6 +13,12 @@ import { useRouter } from "next/navigation"
 import type { MeQuery } from "@/generated/graphql/graphql"
 import { ME } from "@/graphql/auth/queries"
 import { removeAuthToken } from "@/lib/auth"
+import {
+  isAuthenticationError,
+  normalizeError,
+  type NormalizedAppError,
+} from "@/lib/error"
+import { toast } from "sonner"
 
 type AuthUser = NonNullable<MeQuery["me"]>
 
@@ -20,7 +26,7 @@ interface AuthContextValue {
   user: AuthUser | null
   loading: boolean
   loggingOut: boolean
-  error: Error | null
+  error: NormalizedAppError | null
   refreshUser: () => Promise<AuthUser | null>
   clearSession: () => Promise<void>
   logout: () => Promise<void>
@@ -29,15 +35,6 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
-export function isAuthenticationError(error: unknown): boolean {
-  const message = error instanceof Error ? error.message.toLowerCase() : ""
-  return (
-    message.includes("authentication required") ||
-    message.includes("unauthorized") ||
-    message.includes("invalid token")
-  )
-}
-
 export function AuthProvider({ children }: { children: ReactNode }) {
   const client = useApolloClient()
   const router = useRouter()
@@ -45,7 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null)
   const [loading, setLoading] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
-  const [error, setError] = useState<Error | null>(null)
+  const [error, setError] = useState<NormalizedAppError | null>(null)
 
   const refreshUser = useCallback(() => {
     if (refreshPromise.current) return refreshPromise.current
@@ -61,10 +58,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return data.me
       })
       .catch((cause: unknown) => {
-        const requestError =
-          cause instanceof Error ? cause : new Error("Unable to verify your session")
-        setError(requestError)
-        throw requestError
+        const appError = normalizeError(cause)
+        setError(appError)
+        if (isAuthenticationError(cause)) {
+          setUser(null)
+        } else {
+          toast.error(appError.message)
+        }
+        throw cause
       })
       .finally(() => {
         setLoading(false)
