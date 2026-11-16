@@ -2,12 +2,19 @@
 
 import { AuthMarketingSection } from "@/components/auth/AuthMarketingSection"
 import GuestOnly from "@/components/auth/GuestOnly"
+import OtpVerifyModal from "@/components/auth/OtpVerifyModal"
 import SigninWithGithub from "@/components/auth/SigninWithGithub"
 import SigninWithGoogle from "@/components/auth/SigninWithGoogle"
 import Button from "@/components/ui/Button"
 import Input from "@/components/ui/Input"
 import Password from "@/components/ui/Password"
-import { SIGNUP } from "@/graphql/auth/mutations"
+import { AUTH_MESSAGE } from "@/constants/authMessages"
+import {
+  CREATE_SIGNUP_OTP,
+  SIGNUP,
+  VERIFY_SIGNUP_OTP,
+} from "@/graphql/auth/mutations"
+import { AppError } from "@/lib/error"
 import { SignupData, signupSchema } from "@/schemas/auth.schema"
 import { useMutation } from "@apollo/client/react"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -15,6 +22,7 @@ import { ArrowRight } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
+import { toast } from "sonner"
 
 const SignupPage = () => {
   const {
@@ -26,32 +34,107 @@ const SignupPage = () => {
   })
 
   const [signupError, setSignupError] = useState<string | null>(null)
+  const [otpError, setOtpError] = useState<string | null>(null)
+  const [otpOpen, setOtpOpen] = useState(false)
+  const [challengeId, setChallengeId] = useState<string | null>(null)
+  const [pendingSignup, setPendingSignup] = useState<SignupData | null>(null)
   const router = useRouter()
 
-  const [signup, { loading }] = useMutation(SIGNUP)
+  const [signup, { loading: signupLoading }] = useMutation(SIGNUP)
+  const [createSignupOtp, { loading: createOtpLoading }] =
+    useMutation(CREATE_SIGNUP_OTP)
+  const [verifySignupOtp, { loading: verifyOtpLoading }] =
+    useMutation(VERIFY_SIGNUP_OTP)
 
   const onSubmit = async (formData: SignupData) => {
     setSignupError(null)
+    setOtpError(null)
 
-    const { confirmPassword: _confirmPassword, ...input } = formData
     try {
-      const { data } = await signup({
+      const { data } = await createSignupOtp({
         variables: {
-          input,
+          email: formData.email,
         },
       })
 
-      const token = data?.signup.token
-
-      if (!token) {
-        setSignupError("Signup Failed")
+      const nextChallengeId = data?.createSignupOtp.challengeId
+      if (!nextChallengeId) {
+        setSignupError(AUTH_MESSAGE.OTP_SEND_FAILED)
         return
       }
 
+      setPendingSignup(formData)
+      setChallengeId(nextChallengeId)
+      toast.success(AUTH_MESSAGE.OTP_SENT)
+      setOtpOpen(true)
+    } catch (error) {
+      setSignupError(AppError(error).message)
+    }
+  }
+
+  const handleVerifyOtp = async (otp: string) => {
+    if (!pendingSignup || !challengeId) return
+
+    setOtpError(null)
+    try {
+      const { data: verificationData } = await verifySignupOtp({
+        variables: {
+          email: pendingSignup.email,
+          challengeId,
+          otp,
+        },
+      })
+
+      const verificationToken =
+        verificationData?.verifySignupOtp.verificationToken
+      if (!verificationToken) {
+        setOtpError(AUTH_MESSAGE.EMAIL_VERIFY_FAILED)
+        return
+      }
+
+      const { confirmPassword: _confirmPassword, ...input } = pendingSignup
+      const { data: signupData } = await signup({
+        variables: { input, verificationToken },
+      })
+
+      if (!signupData?.signup.token) {
+        setOtpError(AUTH_MESSAGE.SIGNUP_FAILED)
+        return
+      }
+
+      setOtpOpen(false)
+      setPendingSignup(null)
+      setChallengeId(null)
+      toast.success(AUTH_MESSAGE.ACCOUNT_CREATED)
       router.replace("/login")
     } catch (error) {
-      setSignupError(error instanceof Error ? error.message : "Signup Failed")
+      setOtpError(AppError(error).message)
     }
+  }
+
+  const handleResendOtp = async () => {
+    if (!pendingSignup) return
+
+    try {
+      const { data } = await createSignupOtp({
+        variables: { email: pendingSignup.email },
+      })
+      const nextChallengeId = data?.createSignupOtp.challengeId
+      if (!nextChallengeId) {
+        throw new Error(AUTH_MESSAGE.OTP_SEND_FAILED)
+      }
+      setChallengeId(nextChallengeId)
+      toast.success(AUTH_MESSAGE.OTP_RESENT)
+    } catch (error) {
+      setOtpError(AppError(error).message)
+    }
+  }
+
+  const handleChangeEmail = () => {
+    setOtpOpen(false)
+    setPendingSignup(null)
+    setChallengeId(null)
+    setOtpError(null)
   }
 
   return (
@@ -102,7 +185,11 @@ const SignupPage = () => {
                 error={errors.confirmPassword && errors.confirmPassword.message}
               />
 
-              <Button className="w-full" type="submit" loading={loading}>
+              <Button
+                className="w-full gap-2"
+                type="submit"
+                loading={createOtpLoading}
+              >
                 Create Account
                 <ArrowRight size={16} />
               </Button>
@@ -130,6 +217,16 @@ const SignupPage = () => {
             </div>
           </div>
         </div>
+        <OtpVerifyModal
+          email={pendingSignup?.email ?? ""}
+          open={otpOpen}
+          onClose={() => setOtpOpen(false)}
+          onVerify={handleVerifyOtp}
+          onResend={handleResendOtp}
+          onChangeEmail={handleChangeEmail}
+          error={otpError}
+          loading={verifyOtpLoading || signupLoading}
+        />
       </main>
     </GuestOnly>
   )
