@@ -17,7 +17,9 @@ type Documents = {
     "\n  query GetRecentActivity($limit: Int, $cursor: String) {\n    recentActivity(limit: $limit, cursor: $cursor) {\n      items {\n        id\n        action\n        entityType\n        summary\n        createdAt\n      }\n      nextCursor\n      hasMore\n    }\n  }\n": typeof types.GetRecentActivityDocument,
     "\n  mutation Login($email: String!, $password: String!) {\n    login(email: $email, password: $password) {\n      token\n      user {\n        id\n        name\n        email\n      }\n    }\n  }\n": typeof types.LoginDocument,
     "\n  mutation ChangePassword($currentPassword: String!, $newPassword: String!) {\n    changePassword(\n      currentPassword: $currentPassword\n      newPassword: $newPassword\n    )\n  }\n": typeof types.ChangePasswordDocument,
-    "\n  mutation Signup($input: SignupInput!) {\n    signup(input: $input) {\n      token\n      user {\n        id\n        name\n        email\n      }\n    }\n  }\n": typeof types.SignupDocument,
+    "\n  mutation Signup($input: SignupInput!, $verificationToken: String!) {\n    signup(input: $input, verificationToken: $verificationToken) {\n      token\n      user {\n        id\n        name\n        email\n      }\n    }\n  }\n": typeof types.SignupDocument,
+    "\n  mutation CreateSignupOtp($email: String!) {\n    createSignupOtp(email: $email) {\n      challengeId\n      expiresIn\n    }\n  }\n": typeof types.CreateSignupOtpDocument,
+    "\n  mutation VerifySignupOtp(\n    $email: String!\n    $challengeId: ID!\n    $otp: String!\n  ) {\n    verifySignupOtp(email: $email, challengeId: $challengeId, otp: $otp) {\n      verificationToken\n    }\n  }\n": typeof types.VerifySignupOtpDocument,
     "\n  mutation UpdateProfile($input: UpdateProfileInput!) {\n    updateProfile(input: $input) {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n": typeof types.UpdateProfileDocument,
     "\n  query ME {\n    me {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n": typeof types.MeDocument,
     "\n  mutation CreateConnection($input: CreateConnectionInput!) {\n    createConnection(input: $input) {\n      id\n      userId\n      relation\n      source {\n        id\n        title\n        type\n      }\n      target {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n": typeof types.CreateConnectionDocument,
@@ -45,7 +47,9 @@ const documents: Documents = {
     "\n  query GetRecentActivity($limit: Int, $cursor: String) {\n    recentActivity(limit: $limit, cursor: $cursor) {\n      items {\n        id\n        action\n        entityType\n        summary\n        createdAt\n      }\n      nextCursor\n      hasMore\n    }\n  }\n": types.GetRecentActivityDocument,
     "\n  mutation Login($email: String!, $password: String!) {\n    login(email: $email, password: $password) {\n      token\n      user {\n        id\n        name\n        email\n      }\n    }\n  }\n": types.LoginDocument,
     "\n  mutation ChangePassword($currentPassword: String!, $newPassword: String!) {\n    changePassword(\n      currentPassword: $currentPassword\n      newPassword: $newPassword\n    )\n  }\n": types.ChangePasswordDocument,
-    "\n  mutation Signup($input: SignupInput!) {\n    signup(input: $input) {\n      token\n      user {\n        id\n        name\n        email\n      }\n    }\n  }\n": types.SignupDocument,
+    "\n  mutation Signup($input: SignupInput!, $verificationToken: String!) {\n    signup(input: $input, verificationToken: $verificationToken) {\n      token\n      user {\n        id\n        name\n        email\n      }\n    }\n  }\n": types.SignupDocument,
+    "\n  mutation CreateSignupOtp($email: String!) {\n    createSignupOtp(email: $email) {\n      challengeId\n      expiresIn\n    }\n  }\n": types.CreateSignupOtpDocument,
+    "\n  mutation VerifySignupOtp(\n    $email: String!\n    $challengeId: ID!\n    $otp: String!\n  ) {\n    verifySignupOtp(email: $email, challengeId: $challengeId, otp: $otp) {\n      verificationToken\n    }\n  }\n": types.VerifySignupOtpDocument,
     "\n  mutation UpdateProfile($input: UpdateProfileInput!) {\n    updateProfile(input: $input) {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n": types.UpdateProfileDocument,
     "\n  query ME {\n    me {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n": types.MeDocument,
     "\n  mutation CreateConnection($input: CreateConnectionInput!) {\n    createConnection(input: $input) {\n      id\n      userId\n      relation\n      source {\n        id\n        title\n        type\n      }\n      target {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n": types.CreateConnectionDocument,
@@ -99,7 +103,15 @@ export function graphql(source: "\n  mutation ChangePassword($currentPassword: S
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n  mutation Signup($input: SignupInput!) {\n    signup(input: $input) {\n      token\n      user {\n        id\n        name\n        email\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation Signup($input: SignupInput!) {\n    signup(input: $input) {\n      token\n      user {\n        id\n        name\n        email\n      }\n    }\n  }\n"];
+export function graphql(source: "\n  mutation Signup($input: SignupInput!, $verificationToken: String!) {\n    signup(input: $input, verificationToken: $verificationToken) {\n      token\n      user {\n        id\n        name\n        email\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation Signup($input: SignupInput!, $verificationToken: String!) {\n    signup(input: $input, verificationToken: $verificationToken) {\n      token\n      user {\n        id\n        name\n        email\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation CreateSignupOtp($email: String!) {\n    createSignupOtp(email: $email) {\n      challengeId\n      expiresIn\n    }\n  }\n"): (typeof documents)["\n  mutation CreateSignupOtp($email: String!) {\n    createSignupOtp(email: $email) {\n      challengeId\n      expiresIn\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation VerifySignupOtp(\n    $email: String!\n    $challengeId: ID!\n    $otp: String!\n  ) {\n    verifySignupOtp(email: $email, challengeId: $challengeId, otp: $otp) {\n      verificationToken\n    }\n  }\n"): (typeof documents)["\n  mutation VerifySignupOtp(\n    $email: String!\n    $challengeId: ID!\n    $otp: String!\n  ) {\n    verifySignupOtp(email: $email, challengeId: $challengeId, otp: $otp) {\n      verificationToken\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

@@ -23,14 +23,35 @@ export const CHANGE_PASSWORD = graphql(`
 `)
 
 export const SIGNUP = graphql(`
-  mutation Signup($input: SignupInput!) {
-    signup(input: $input) {
+  mutation Signup($input: SignupInput!, $verificationToken: String!) {
+    signup(input: $input, verificationToken: $verificationToken) {
       token
       user {
         id
         name
         email
       }
+    }
+  }
+`)
+
+export const CREATE_SIGNUP_OTP = graphql(`
+  mutation CreateSignupOtp($email: String!) {
+    createSignupOtp(email: $email) {
+      challengeId
+      expiresIn
+    }
+  }
+`)
+
+export const VERIFY_SIGNUP_OTP = graphql(`
+  mutation VerifySignupOtp(
+    $email: String!
+    $challengeId: ID!
+    $otp: String!
+  ) {
+    verifySignupOtp(email: $email, challengeId: $challengeId, otp: $otp) {
+      verificationToken
     }
   }
 `)
