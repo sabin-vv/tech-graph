@@ -7,7 +7,7 @@ import { Mail, MapPin, Pen } from "lucide-react"
 import Image from "next/image"
 import { useState } from "react"
 import EditProfile from "./EditProfile"
-import { useAuth } from "@/components/auth/AuthContext"
+import { useAuth } from "@/context/AuthContext"
 
 const SKILL_CHIP_CLASS =
   "border-border text-primary bg-primary/10 rounded-md border px-3 py-1 text-sm"
@@ -31,7 +31,12 @@ const StatCard = ({ label, value, loading }: StatCardProps) => (
 
 const ProfileDetails = () => {
   const [editForm, setEditForm] = useState<boolean>(false)
-  const { user, loading: userLoading, error: userError, refreshUser } = useAuth()
+  const {
+    user,
+    loading: userLoading,
+    error: userError,
+    refreshUser,
+  } = useAuth()
 
   const { data: knowledgeData, loading: knowledgeLoading } =
     useQuery(GET_KNOWLEDGE)

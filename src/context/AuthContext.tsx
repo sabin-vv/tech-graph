@@ -15,7 +15,7 @@ import { ME } from "@/graphql/auth/queries"
 import { removeAuthToken } from "@/lib/auth"
 import {
   isAuthenticationError,
-  normalizeError,
+  AppError,
   type NormalizedAppError,
 } from "@/lib/error"
 import { toast } from "sonner"
@@ -58,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return data.me
       })
       .catch((cause: unknown) => {
-        const appError = normalizeError(cause)
+        const appError = AppError(cause)
         setError(appError)
         if (isAuthenticationError(cause)) {
           setUser(null)

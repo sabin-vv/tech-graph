@@ -4,7 +4,7 @@ import Button from "@/components/ui/Button"
 import Input from "@/components/ui/Input"
 import Textarea from "@/components/ui/Textarea"
 import { UPDATE_PROFILE } from "@/graphql/auth/mutations"
-import { useAuth } from "@/components/auth/AuthContext"
+import { useAuth } from "@/context/AuthContext"
 import {
   skillsSchema,
   updateProfileSchema,

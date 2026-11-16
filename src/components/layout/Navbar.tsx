@@ -11,7 +11,7 @@ import {
   Menu,
   Search,
 } from "lucide-react"
-import { useAuth } from "@/components/auth/AuthContext"
+import { useAuth } from "@/context/AuthContext"
 import SearchInput from "../ui/SearchInput"
 
 type NavbarProps = {
@@ -58,8 +58,8 @@ const Navbar = ({ onMenuClick }: NavbarProps) => {
   }, [profileOpen])
 
   return (
-    <header className="border-border bg-surface/80 relative z-50 my-6 mx-6 flex h-14 items-center rounded-lg border px-4 backdrop-blur sm:px-6">
-      <div className="flex min-w-0 w-full items-center justify-between gap-2 sm:gap-4">
+    <header className="border-border bg-surface/80 relative z-50 mx-6 my-6 flex h-14 items-center rounded-lg border px-4 backdrop-blur sm:px-6">
+      <div className="flex w-full min-w-0 items-center justify-between gap-2 sm:gap-4">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <button
             type="button"

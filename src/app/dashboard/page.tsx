@@ -10,7 +10,7 @@ import { Network } from "lucide-react"
 import Button from "@/components/ui/Button"
 import { useRouter } from "next/navigation"
 import PageHeader from "@/components/layout/PageHeader"
-import { useAuth } from "@/components/auth/AuthContext"
+import { useAuth } from "@/context/AuthContext"
 
 const getGreeting = () => {
   const hour = new Date().getHours()

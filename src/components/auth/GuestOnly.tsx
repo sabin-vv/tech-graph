@@ -4,7 +4,8 @@ import { getAuthToken } from "@/lib/auth"
 import { useRouter } from "next/navigation"
 import { ReactNode, useEffect, useState } from "react"
 import Button from "../ui/Button"
-import { isAuthenticationError, useAuth } from "./AuthContext"
+import { useAuth } from "../../context/AuthContext"
+import { isAuthenticationError } from "@/lib/error"
 
 interface GuestOnlyProps {
   children: ReactNode

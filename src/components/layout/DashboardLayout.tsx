@@ -3,8 +3,9 @@
 import { type ReactNode, useEffect, useState } from "react"
 import Navbar from "./Navbar"
 import Sidebar from "./Sidebar"
-import { isAuthenticationError, useAuth } from "@/components/auth/AuthContext"
+import { useAuth } from "@/context/AuthContext"
 import { Loader } from "lucide-react"
+import { isAuthenticationError } from "@/lib/error"
 
 interface DashBoardProps {
   children: ReactNode
