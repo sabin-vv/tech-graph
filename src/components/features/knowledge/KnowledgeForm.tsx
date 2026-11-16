@@ -2,18 +2,20 @@
 
 /* eslint-disable react-hooks/set-state-in-effect */
 
-import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
-import { useMutation, useQuery } from "@apollo/client/react"
 import { gql } from "@apollo/client"
+import { useMutation, useQuery } from "@apollo/client/react"
+import { X } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { useEffect, useState } from "react"
+
+import Button from "@/components/ui/Button"
 import Input from "@/components/ui/Input"
 import Select, { SelectOption } from "@/components/ui/Select"
 import Textarea from "@/components/ui/Textarea"
-import Button from "@/components/ui/Button"
-import { X } from "lucide-react"
-import { GET_KNOWLEDGE_BY_ID } from "@/graphql/knowledge/queries"
-import KnowledgePreview from "./KnowledgePreview"
 import type { KnowledgeType } from "@/generated/graphql/graphql"
+import { GET_KNOWLEDGE_BY_ID } from "@/graphql/knowledge/queries"
+
+import KnowledgePreview from "./KnowledgePreview"
 
 const CREATE_KNOWLEDGE = gql`
   mutation CreateKnowledge($input: CreateKnowledgeInput!) {

@@ -1,21 +1,21 @@
 "use client"
 
-import GuestOnly from "@/components/auth/GuestOnly"
+import { useMutation } from "@apollo/client/react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useRouter } from "next/navigation"
+import { useState } from "react"
+import { useForm } from "react-hook-form"
+
 import { AuthMarketingSection } from "@/components/auth/AuthMarketingSection"
+import GuestOnly from "@/components/auth/GuestOnly"
+import SigninWithGithub from "@/components/auth/SigninWithGithub"
+import SigninWithGoogle from "@/components/auth/SigninWithGoogle"
 import Button from "@/components/ui/Button"
 import Input from "@/components/ui/Input"
 import Password from "@/components/ui/Password"
 import { LOGIN } from "@/graphql/auth/mutations"
 import { setAuthToken } from "@/lib/auth"
 import { LoginData, loginSchema } from "@/schemas/auth.schema"
-import { useMutation } from "@apollo/client/react"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { useRouter } from "next/navigation"
-
-import { useState } from "react"
-import { useForm } from "react-hook-form"
-import SigninWithGithub from "@/components/auth/SigninWithGithub"
-import SigninWithGoogle from "@/components/auth/SigninWithGoogle"
 
 const LoginPage = () => {
   const {

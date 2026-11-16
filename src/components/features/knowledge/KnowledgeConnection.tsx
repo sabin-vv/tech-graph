@@ -1,14 +1,16 @@
 "use client"
 
-import Button from "@/components/ui/Button"
-import { GET_CONNECTIONS_BY_KNOWLEDGE } from "@/graphql/connection/queries"
 import { useMutation, useQuery } from "@apollo/client/react"
 import { Pencil, Trash2, Waypoints } from "lucide-react"
 import { useState } from "react"
-import ConnectionDrawer from "./ConnectionDrawer"
-import { DELETE_CONNECTION } from "@/graphql/connection/mutations"
-import { GET_KNOWLEDGE_FOR_CONNECTION } from "@/graphql/knowledge/queries"
+
+import Button from "@/components/ui/Button"
 import type { Relation } from "@/generated/graphql/graphql"
+import { DELETE_CONNECTION } from "@/graphql/connection/mutations"
+import { GET_CONNECTIONS_BY_KNOWLEDGE } from "@/graphql/connection/queries"
+import { GET_KNOWLEDGE_FOR_CONNECTION } from "@/graphql/knowledge/queries"
+
+import ConnectionDrawer from "./ConnectionDrawer"
 
 interface KnowledgeConnectionProps {
   knowledgeId: string

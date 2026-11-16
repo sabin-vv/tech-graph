@@ -1,5 +1,20 @@
 "use client"
 
+import "@xyflow/react/dist/style.css"
+
+import {
+  Background,
+  BackgroundVariant,
+  type Edge,
+  MarkerType,
+  type Node,
+  type NodeMouseHandler,
+  Position,
+  ReactFlow,
+  type ReactFlowInstance,
+  useEdgesState,
+  useNodesState,
+} from "@xyflow/react"
 import {
   forwardRef,
   useEffect,
@@ -7,22 +22,6 @@ import {
   useMemo,
   useRef,
 } from "react"
-
-import {
-  Background,
-  BackgroundVariant,
-  MarkerType,
-  Position,
-  ReactFlow,
-  useEdgesState,
-  useNodesState,
-  type Edge,
-  type Node,
-  type NodeMouseHandler,
-  type ReactFlowInstance,
-} from "@xyflow/react"
-
-import "@xyflow/react/dist/style.css"
 
 import type {
   GetConnectionsQuery,

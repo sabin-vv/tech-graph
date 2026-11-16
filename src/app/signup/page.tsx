@@ -1,5 +1,13 @@
 "use client"
 
+import { useMutation } from "@apollo/client/react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { ArrowRight } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { useState } from "react"
+import { useForm } from "react-hook-form"
+import { toast } from "sonner"
+
 import { AuthMarketingSection } from "@/components/auth/AuthMarketingSection"
 import GuestOnly from "@/components/auth/GuestOnly"
 import OtpVerifyModal from "@/components/auth/OtpVerifyModal"
@@ -16,13 +24,6 @@ import {
 } from "@/graphql/auth/mutations"
 import { AppError } from "@/lib/error"
 import { SignupData, signupSchema } from "@/schemas/auth.schema"
-import { useMutation } from "@apollo/client/react"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { ArrowRight } from "lucide-react"
-import { useRouter } from "next/navigation"
-import { useState } from "react"
-import { useForm } from "react-hook-form"
-import { toast } from "sonner"
 
 const SignupPage = () => {
   const {

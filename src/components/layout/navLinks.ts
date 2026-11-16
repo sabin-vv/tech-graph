@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react"
 import {
   Activity,
   BookOpen,
@@ -5,7 +6,6 @@ import {
   LayoutDashboard,
   Network,
 } from "lucide-react"
-import type { LucideIcon } from "lucide-react"
 
 export interface NavigationItem {
   label: string

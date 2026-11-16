@@ -1,8 +1,5 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { usePathname } from "next/navigation"
-import Link from "next/link"
 import {
   ChevronDown,
   ChevronRight,
@@ -11,7 +8,12 @@ import {
   Menu,
   Search,
 } from "lucide-react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { useEffect, useRef, useState } from "react"
+
 import { useAuth } from "@/context/AuthContext"
+
 import SearchInput from "../ui/SearchInput"
 
 type NavbarProps = {

@@ -1,5 +1,5 @@
-import { BellRing, Palette, Shield, SlidersHorizontal } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
+import { BellRing, Palette, Shield, SlidersHorizontal } from "lucide-react"
 
 interface SettingsNavItem {
   icon: LucideIcon

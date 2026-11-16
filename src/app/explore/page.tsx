@@ -1,16 +1,17 @@
 "use client"
 
-import DashboardLayout from "@/components/layout/DashboardLayout"
-import KnowledgeCardGrid from "@/components/features/knowledge/KnowledgeCardGrid"
-import KnowledgeSearch from "@/components/features/knowledge/KnowledgeSearch"
-import KnowledgeFilters from "@/components/features/knowledge/KnowledgeFilters"
-import PageHeader from "@/components/layout/PageHeader"
 import { useQuery } from "@apollo/client/react"
-import { GET_KNOWLEDGE_FOR_EXPLORE } from "@/graphql/knowledge/queries"
-import { useMemo, useState } from "react"
-import type { KnowledgeSort } from "@/components/features/knowledge/KnowledgeSearch"
-import type { KnowledgeTypeFilter } from "@/components/features/knowledge/KnowledgeFilters"
 import { X } from "lucide-react"
+import { useMemo, useState } from "react"
+
+import KnowledgeCardGrid from "@/components/features/knowledge/KnowledgeCardGrid"
+import type { KnowledgeTypeFilter } from "@/components/features/knowledge/KnowledgeFilters"
+import KnowledgeFilters from "@/components/features/knowledge/KnowledgeFilters"
+import type { KnowledgeSort } from "@/components/features/knowledge/KnowledgeSearch"
+import KnowledgeSearch from "@/components/features/knowledge/KnowledgeSearch"
+import DashboardLayout from "@/components/layout/DashboardLayout"
+import PageHeader from "@/components/layout/PageHeader"
+import { GET_KNOWLEDGE_FOR_EXPLORE } from "@/graphql/knowledge/queries"
 
 const ExplorePage = () => {
   const [search, setSearch] = useState("")

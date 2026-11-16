@@ -1,11 +1,13 @@
 "use client"
 
-import { getAuthToken } from "@/lib/auth"
 import { useRouter } from "next/navigation"
 import { ReactNode, useEffect, useState } from "react"
-import Button from "../ui/Button"
-import { useAuth } from "../../context/AuthContext"
+
+import { getAuthToken } from "@/lib/auth"
 import { isAuthenticationError } from "@/lib/error"
+
+import { useAuth } from "../../context/AuthContext"
+import Button from "../ui/Button"
 
 interface GuestOnlyProps {
   children: ReactNode

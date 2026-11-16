@@ -2,8 +2,8 @@
 
 import { ArrowRight, ExternalLink, X } from "lucide-react"
 
-import type { GetConnectionsQuery } from "@/generated/graphql/graphql"
 import Button from "@/components/ui/Button"
+import type { GetConnectionsQuery } from "@/generated/graphql/graphql"
 
 export type GraphKnowledge = {
   id: string

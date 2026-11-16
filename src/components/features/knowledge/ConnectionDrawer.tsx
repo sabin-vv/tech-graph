@@ -1,16 +1,17 @@
 "use client"
 
-import { useState } from "react"
-import { X } from "lucide-react"
 import { useMutation, useQuery } from "@apollo/client/react"
+import { X } from "lucide-react"
+import { useState } from "react"
+
+import Button from "@/components/ui/Button"
+import Select, { SelectOption } from "@/components/ui/Select"
+import type { Relation } from "@/generated/graphql/graphql"
 import {
   CREATE_CONNECTION,
   UPDATE_CONNECTION,
 } from "@/graphql/connection/mutations"
-import type { Relation } from "@/generated/graphql/graphql"
 import { GET_KNOWLEDGE_FOR_CONNECTION } from "@/graphql/knowledge/queries"
-import Select, { SelectOption } from "@/components/ui/Select"
-import Button from "@/components/ui/Button"
 
 interface EditingConnection {
   id: string

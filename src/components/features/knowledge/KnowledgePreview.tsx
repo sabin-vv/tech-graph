@@ -9,6 +9,7 @@ import {
   Network,
   PackageOpen,
 } from "lucide-react"
+
 import type { KnowledgeType } from "@/generated/graphql/graphql"
 import { GET_CONNECTIONS_BY_KNOWLEDGE } from "@/graphql/connection/queries"
 import { GET_RESOURCE_BY_KNOWLEDGE } from "@/graphql/resource/queries"

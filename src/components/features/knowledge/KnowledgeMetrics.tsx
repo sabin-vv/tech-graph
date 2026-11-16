@@ -1,4 +1,5 @@
 import { useQuery } from "@apollo/client/react"
+
 import { GET_CONNECTIONS_BY_KNOWLEDGE } from "@/graphql/connection/queries"
 import { GET_RESOURCE_BY_KNOWLEDGE } from "@/graphql/resource/queries"
 import { formatDate } from "@/utils/date"

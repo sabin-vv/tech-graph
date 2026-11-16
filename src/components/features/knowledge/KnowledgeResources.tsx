@@ -1,13 +1,14 @@
 "use client"
 
-import { ExternalLink, FileText, Pencil, Plus, Trash2 } from "lucide-react"
 import { useMutation, useQuery } from "@apollo/client/react"
-
-import { GET_RESOURCE_BY_KNOWLEDGE } from "@/graphql/resource/queries"
-import Button from "@/components/ui/Button"
+import { ExternalLink, FileText, Pencil, Plus, Trash2 } from "lucide-react"
 import { useState } from "react"
-import ResourceDrawer from "./ResourceDrawer"
+
+import Button from "@/components/ui/Button"
 import { DELETE_RESOURCE } from "@/graphql/resource/mutations"
+import { GET_RESOURCE_BY_KNOWLEDGE } from "@/graphql/resource/queries"
+
+import ResourceDrawer from "./ResourceDrawer"
 
 interface KnowledgeResourcesProps {
   knowledgeId: string

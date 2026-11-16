@@ -1,11 +1,12 @@
 "use client"
 
 import { useMutation, useQuery } from "@apollo/client/react"
-import { useState } from "react"
 import type { SubmitEvent } from "react"
+import { useState } from "react"
+
 import Button from "@/components/ui/Button"
-import { USER_SETTINGS } from "@/graphql/settings/queries"
 import { UPDATE_USER_SETTINGS } from "@/graphql/settings/mutations"
+import { USER_SETTINGS } from "@/graphql/settings/queries"
 
 const themePreviews = [
   {

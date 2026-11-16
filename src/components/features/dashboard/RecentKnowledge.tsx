@@ -1,17 +1,18 @@
 "use client"
 
-import { useMemo, useState } from "react"
 import { useQuery } from "@apollo/client/react"
 import {
-  ChevronDown,
-  ChevronUp,
-  ChevronRight,
   BookOpen,
-  Tag,
-  GitBranch,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
   Clock,
+  GitBranch,
+  Tag,
 } from "lucide-react"
 import Link from "next/link"
+import { useMemo, useState } from "react"
+
 import SectionHeader from "@/components/layout/SectionHeader"
 import Button from "@/components/ui/Button"
 import {
@@ -28,18 +29,19 @@ import {
   GET_RECENT_KNOWLEDGE_CONNECTIONS,
 } from "@/graphql/dashboard/queries"
 import { GET_RESOURCES } from "@/graphql/resource/queries"
+import { formatDate } from "@/utils/date"
+
 import {
   formatRelativeTime,
-  sortKnowledgeItems,
-  TYPE_COLORS,
-  TYPE_LABELS,
   type KnowledgeItem,
   type KnowledgeItemWithConnectionCount,
   type KnowledgeType,
   type SortField,
+  sortKnowledgeItems,
   type SortState,
+  TYPE_COLORS,
+  TYPE_LABELS,
 } from "./recentKnowledgeUtils"
-import { formatDate } from "@/utils/date"
 
 function SortableHeader({
   label,

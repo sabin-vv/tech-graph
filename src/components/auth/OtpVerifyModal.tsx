@@ -1,9 +1,10 @@
 "use client"
 
-import { SubmitEvent, useEffect, useRef, useState } from "react"
 import { Pen } from "lucide-react"
-import Modal from "../ui/Modal"
+import { SubmitEvent, useEffect, useRef, useState } from "react"
+
 import Button from "../ui/Button"
+import Modal from "../ui/Modal"
 
 const OTP_LENGTH = 6
 const RESEND_DELAY_SECONDS = 30

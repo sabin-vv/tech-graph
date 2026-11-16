@@ -1,22 +1,20 @@
 "use client"
 
-import { Plus, Maximize, Minus } from "lucide-react"
-import { useMemo, useRef, useState } from "react"
+import { useQuery } from "@apollo/client/react"
+import { Maximize, Minus,Plus } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { useMemo, useRef, useState } from "react"
 
-import DashboardLayout from "@/components/layout/DashboardLayout"
-
-import { GET_CONNECTIONS } from "@/graphql/connection/queries"
-
-import Button from "@/components/ui/Button"
+import GraphDetailsPanel from "@/components/features/graph/GraphDetailsPanel"
 import KnowledgeGraph, {
   type KnowledgeGraphRef,
 } from "@/components/features/graph/KnowledgeGraph"
-import GraphDetailsPanel from "@/components/features/graph/GraphDetailsPanel"
+import DashboardLayout from "@/components/layout/DashboardLayout"
 import PageHeader from "@/components/layout/PageHeader"
-import { useQuery } from "@apollo/client/react"
-import { GET_GRAPH_KNOWLEDGE } from "@/graphql/graph/queries"
+import Button from "@/components/ui/Button"
 import SearchInput from "@/components/ui/SearchInput"
+import { GET_CONNECTIONS } from "@/graphql/connection/queries"
+import { GET_GRAPH_KNOWLEDGE } from "@/graphql/graph/queries"
 
 const GraphPage = () => {
   const router = useRouter()

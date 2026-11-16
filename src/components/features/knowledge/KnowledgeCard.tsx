@@ -1,4 +1,3 @@
-import Link from "next/link"
 import {
   ArrowUpRight,
   Code2,
@@ -8,6 +7,8 @@ import {
   Pencil,
   Trash2,
 } from "lucide-react"
+import Link from "next/link"
+
 import type { GetKnowledgeQuery } from "@/generated/graphql/graphql"
 
 type KnowledgeItem = GetKnowledgeQuery["knowledge"][number]

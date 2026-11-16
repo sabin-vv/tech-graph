@@ -1,13 +1,13 @@
 "use client"
 
+import { Loader2,Search, X } from "lucide-react"
 import {
   forwardRef,
-  useState,
+  InputHTMLAttributes,
   useEffect,
   useRef,
-  InputHTMLAttributes,
+  useState,
 } from "react"
-import { Search, X, Loader2 } from "lucide-react"
 
 interface SearchInputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value"> {

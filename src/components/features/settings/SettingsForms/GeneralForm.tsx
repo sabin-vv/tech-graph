@@ -1,12 +1,13 @@
 "use client"
 
 import { useMutation, useQuery } from "@apollo/client/react"
+import type { SubmitEvent } from "react"
+import { useEffect, useState } from "react"
+
 import Button from "@/components/ui/Button"
 import Select from "@/components/ui/Select"
-import { USER_SETTINGS } from "@/graphql/settings/queries"
 import { UPDATE_USER_SETTINGS } from "@/graphql/settings/mutations"
-import { useEffect, useState } from "react"
-import type { SubmitEvent } from "react"
+import { USER_SETTINGS } from "@/graphql/settings/queries"
 
 const STORAGE_KEY = "techgraph.generalPreferences"
 const STORAGE_EVENT = "techgraph-general-preferences-change"

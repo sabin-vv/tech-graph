@@ -1,12 +1,13 @@
 "use client"
 
+import { useQuery } from "@apollo/client/react"
+import { useState } from "react"
+
 import ActivityList from "@/components/features/activity/ActivityList"
 import DashboardLayout from "@/components/layout/DashboardLayout"
 import PageHeader from "@/components/layout/PageHeader"
 import Button from "@/components/ui/Button"
 import { GET_RECENT_ACTIVITY } from "@/graphql/activity/queries"
-import { useQuery } from "@apollo/client/react"
-import { useState } from "react"
 
 const PAGE_SIZE = 20
 

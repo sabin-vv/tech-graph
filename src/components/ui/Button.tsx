@@ -1,4 +1,4 @@
-import { forwardRef, ButtonHTMLAttributes } from "react"
+import { ButtonHTMLAttributes,forwardRef } from "react"
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive"
 type ButtonSize = "sm" | "md" | "lg"

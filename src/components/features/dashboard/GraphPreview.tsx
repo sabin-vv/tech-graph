@@ -1,18 +1,20 @@
 "use client"
 
+import "@xyflow/react/dist/style.css"
+
 import { useQuery } from "@apollo/client/react"
-import Link from "next/link"
 import {
   Background,
+  type Edge,
   MarkerType,
+  type Node,
   Position,
   ReactFlow,
   ReactFlowProvider,
   useReactFlow,
-  type Edge,
-  type Node,
 } from "@xyflow/react"
-import "@xyflow/react/dist/style.css"
+import { MoveRight } from "lucide-react"
+import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
 
 import SectionHeader from "@/components/layout/SectionHeader"
@@ -20,8 +22,6 @@ import type {
   GetConnectionsQuery,
   GetKnowledgeQuery,
 } from "@/generated/graphql/graphql"
-import { MoveRight } from "lucide-react"
-
 import { GET_CONNECTIONS } from "@/graphql/connection/queries"
 import { GET_KNOWLEDGE } from "@/graphql/knowledge/queries"
 

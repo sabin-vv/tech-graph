@@ -2,8 +2,8 @@ import {
   forwardRef,
   type HTMLAttributes,
   type TableHTMLAttributes,
-  type ThHTMLAttributes,
   type TdHTMLAttributes,
+  type ThHTMLAttributes,
 } from "react"
 
 interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
@@ -109,11 +109,11 @@ TableCaption.displayName = "TableCaption"
 
 export {
   Table,
-  TableHeader,
   TableBody,
+  TableCaption,
+  TableCell,
   TableFooter,
   TableHead,
+  TableHeader,
   TableRow,
-  TableCell,
-  TableCaption,
 }

@@ -1,11 +1,13 @@
 "use client"
 
+import { Loader } from "lucide-react"
 import { type ReactNode, useEffect, useState } from "react"
+
+import { useAuth } from "@/context/AuthContext"
+import { isAuthenticationError } from "@/lib/error"
+
 import Navbar from "./Navbar"
 import Sidebar from "./Sidebar"
-import { useAuth } from "@/context/AuthContext"
-import { Loader } from "lucide-react"
-import { isAuthenticationError } from "@/lib/error"
 
 interface DashBoardProps {
   children: ReactNode

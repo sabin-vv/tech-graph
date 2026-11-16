@@ -1,4 +1,9 @@
 "use client"
+import { useQuery } from "@apollo/client/react"
+import { Pencil } from "lucide-react"
+import Link from "next/link"
+import { useParams } from "next/navigation"
+
 import KnowledgeConnection from "@/components/features/knowledge/KnowledgeConnection"
 import KnowledgeDescription from "@/components/features/knowledge/KnowledgeDescription"
 import KnowledgeMetrics from "@/components/features/knowledge/KnowledgeMetrics"
@@ -6,10 +11,6 @@ import KnowledgeResources from "@/components/features/knowledge/KnowledgeResourc
 import DashboardLayout from "@/components/layout/DashboardLayout"
 import PageHeader from "@/components/layout/PageHeader"
 import { GET_KNOWLEDGE_BY_ID } from "@/graphql/knowledge/queries"
-import { useQuery } from "@apollo/client/react"
-import { useParams } from "next/navigation"
-import Link from "next/link"
-import { Pencil } from "lucide-react"
 
 const KnowledgeDetailsPage = () => {
   const { id } = useParams<{ id: string }>()

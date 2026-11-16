@@ -1,21 +1,22 @@
 "use client"
 
-import Button from "@/components/ui/Button"
-import Input from "@/components/ui/Input"
-import Textarea from "@/components/ui/Textarea"
-import { UPDATE_PROFILE } from "@/graphql/auth/mutations"
-import { useAuth } from "@/context/AuthContext"
-import {
-  skillsSchema,
-  updateProfileSchema,
-  type UpdateProfileData,
-} from "@/schemas/auth.schema"
 import { useMutation } from "@apollo/client/react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { X } from "lucide-react"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
+
+import Button from "@/components/ui/Button"
+import Input from "@/components/ui/Input"
+import Textarea from "@/components/ui/Textarea"
+import { useAuth } from "@/context/AuthContext"
 import type { MeQuery } from "@/generated/graphql/graphql"
+import { UPDATE_PROFILE } from "@/graphql/auth/mutations"
+import {
+  skillsSchema,
+  type UpdateProfileData,
+  updateProfileSchema,
+} from "@/schemas/auth.schema"
 
 const MAX_SKILL_COUNT = 10
 const MAX_SKILL_LENGTH = 30

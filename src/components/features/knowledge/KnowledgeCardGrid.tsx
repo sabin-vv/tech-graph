@@ -1,5 +1,6 @@
-import KnowledgeCard from "./KnowledgeCard"
 import type { GetKnowledgeQuery } from "@/generated/graphql/graphql"
+
+import KnowledgeCard from "./KnowledgeCard"
 
 type KnowledgeItem = GetKnowledgeQuery["knowledge"][number]
 

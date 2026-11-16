@@ -1,12 +1,14 @@
 "use client"
 
 import { useState } from "react"
+
+import Button from "@/components/ui/Button"
+
 import { settingsNavItems } from "./settings.constants"
-import GeneralForm from "./SettingsForms/GeneralForm"
 import AppearanceForm from "./SettingsForms/AppearanceForm"
+import GeneralForm from "./SettingsForms/GeneralForm"
 import NotificationForm from "./SettingsForms/NotificationForm"
 import PrivacyAndDataForm from "./SettingsForms/PrivacyAndDataForm"
-import Button from "@/components/ui/Button"
 
 const formMap: Record<string, React.ComponentType> = {
   General: GeneralForm,

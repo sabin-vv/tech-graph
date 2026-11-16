@@ -2,9 +2,10 @@
 
 import { useMutation, useQuery } from "@apollo/client/react"
 import { useState } from "react"
+
 import Toggler from "@/components/ui/Toggler"
-import { USER_SETTINGS } from "@/graphql/settings/queries"
 import { UPDATE_USER_SETTINGS } from "@/graphql/settings/mutations"
+import { USER_SETTINGS } from "@/graphql/settings/queries"
 
 type NotificationPreferences = {
   inAppNotifications: boolean

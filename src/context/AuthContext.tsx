@@ -1,24 +1,25 @@
 "use client"
 
+import { useApolloClient } from "@apollo/client/react"
+import { useRouter } from "next/navigation"
 import {
   createContext,
+  type ReactNode,
   useCallback,
   useContext,
   useRef,
   useState,
-  type ReactNode,
 } from "react"
-import { useApolloClient } from "@apollo/client/react"
-import { useRouter } from "next/navigation"
+import { toast } from "sonner"
+
 import type { MeQuery } from "@/generated/graphql/graphql"
 import { ME } from "@/graphql/auth/queries"
 import { removeAuthToken } from "@/lib/auth"
 import {
-  isAuthenticationError,
   AppError,
+  isAuthenticationError,
   type NormalizedAppError,
 } from "@/lib/error"
-import { toast } from "sonner"
 
 type AuthUser = NonNullable<MeQuery["me"]>
 

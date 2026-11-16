@@ -1,13 +1,15 @@
 "use client"
-import { GET_KNOWLEDGE } from "@/graphql/knowledge/queries"
-import { GET_RESOURCES } from "@/graphql/resource/queries"
 import { useQuery } from "@apollo/client/react"
-import Button from "@/components/ui/Button"
 import { Mail, MapPin, Pen } from "lucide-react"
 import Image from "next/image"
 import { useState } from "react"
-import EditProfile from "./EditProfile"
+
+import Button from "@/components/ui/Button"
 import { useAuth } from "@/context/AuthContext"
+import { GET_KNOWLEDGE } from "@/graphql/knowledge/queries"
+import { GET_RESOURCES } from "@/graphql/resource/queries"
+
+import EditProfile from "./EditProfile"
 
 const SKILL_CHIP_CLASS =
   "border-border text-primary bg-primary/10 rounded-md border px-3 py-1 text-sm"

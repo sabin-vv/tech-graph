@@ -1,11 +1,12 @@
 "use client"
 
+import { useQuery } from "@apollo/client/react"
+import Link from "next/link"
+
 import ActivityList from "@/components/features/activity/ActivityList"
 import SectionHeader from "@/components/layout/SectionHeader"
 import Button from "@/components/ui/Button"
 import { GET_RECENT_ACTIVITY } from "@/graphql/activity/queries"
-import { useQuery } from "@apollo/client/react"
-import Link from "next/link"
 
 const RecentActivity = () => {
   const { data, loading, error, refetch } = useQuery(GET_RECENT_ACTIVITY, {

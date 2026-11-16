@@ -1,15 +1,16 @@
 "use client"
 
+import { Network } from "lucide-react"
+import { useRouter } from "next/navigation"
 import { useSyncExternalStore } from "react"
-import DashboardLayout from "@/components/layout/DashboardLayout"
-import KnowledgeMetrics from "@/components/features/dashboard/KnowledgeMetrics"
+
 import GraphPreview from "@/components/features/dashboard/GraphPreview"
+import KnowledgeMetrics from "@/components/features/dashboard/KnowledgeMetrics"
 import RecentActivity from "@/components/features/dashboard/RecentActivity"
 import RecentKnowledge from "@/components/features/dashboard/RecentKnowledge"
-import { Network } from "lucide-react"
-import Button from "@/components/ui/Button"
-import { useRouter } from "next/navigation"
+import DashboardLayout from "@/components/layout/DashboardLayout"
 import PageHeader from "@/components/layout/PageHeader"
+import Button from "@/components/ui/Button"
 import { useAuth } from "@/context/AuthContext"
 
 const getGreeting = () => {

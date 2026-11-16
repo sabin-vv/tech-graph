@@ -1,13 +1,13 @@
 "use client"
 
+import { Eye, EyeOff } from "lucide-react"
 import {
   forwardRef,
+  InputHTMLAttributes,
   useCallback,
   useId,
   useState,
-  InputHTMLAttributes,
 } from "react"
-import { Eye, EyeOff } from "lucide-react"
 
 interface PasswordProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,

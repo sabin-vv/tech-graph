@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+
 import { AuthMarketingGraph } from "@/components/auth/AuthMarketingGraph"
 
 export function AuthMarketingSection() {

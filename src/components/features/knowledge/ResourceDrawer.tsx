@@ -1,17 +1,16 @@
 "use client"
 
-import { useState } from "react"
-import { X } from "lucide-react"
 import { useMutation } from "@apollo/client/react"
+import { X } from "lucide-react"
+import { useState } from "react"
 
+import Button from "@/components/ui/Button"
 import Input from "@/components/ui/Input"
 import Select, { SelectOption } from "@/components/ui/Select"
 import Textarea from "@/components/ui/Textarea"
-import Button from "@/components/ui/Button"
-
+import type { ResourceType } from "@/generated/graphql/graphql"
 import { CREATE_RESOURCE, UPDATE_RESOURCE } from "@/graphql/resource/mutations"
 
-import type { ResourceType } from "@/generated/graphql/graphql"
 import { EditResource } from "./KnowledgeResources"
 
 interface ResourceDrawerProps {

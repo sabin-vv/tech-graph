@@ -1,10 +1,10 @@
 "use client"
-import StatCard from "@/components/ui/StatCard"
-import { GET_DASHBOARD_SUMMARY } from "@/graphql/dashboard/queries"
-
 import { useQuery } from "@apollo/client/react"
 import { BookOpen, Brain, Network, Tags } from "lucide-react"
+
 import Button from "@/components/ui/Button"
+import StatCard from "@/components/ui/StatCard"
+import { GET_DASHBOARD_SUMMARY } from "@/graphql/dashboard/queries"
 
 const KnowledgeMetrics = () => {
   const { data, loading, error, refetch } = useQuery(GET_DASHBOARD_SUMMARY)
