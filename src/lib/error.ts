@@ -236,13 +236,13 @@ function extractErrorMessage(error: unknown): string {
   return FALLBACK_MESSAGE
 }
 
-export function normalizeError(error: unknown): NormalizedAppError {
+export function AppError(error: unknown): NormalizedAppError {
   const message = extractErrorMessage(error)
   const statusCode = getErrorStatusCode(error)
   const codes = getErrorCodes(error)
 
   if (UnconventionalError.is(error)) {
-    const normalizedCause = normalizeError(error.cause)
+    const normalizedCause = AppError(error.cause)
     return { ...normalizedCause, message }
   }
 
@@ -303,10 +303,6 @@ export function normalizeError(error: unknown): NormalizedAppError {
   }
 
   return { message, type: "unknown", statusCode, isRetryable: false }
-}
-
-export function AppError(error: unknown): string {
-  return normalizeError(error).message
 }
 
 export function isAuthenticationError(error: unknown): boolean {
