@@ -31,6 +31,7 @@ type Documents = {
     "\n  query GetRecentKnowledge {\n    knowledge {\n      id\n      title\n      type\n      tags\n      updatedAt\n    }\n  }\n": typeof types.GetRecentKnowledgeDocument,
     "\n  query GetRecentKnowledgeConnections {\n    connections {\n      source {\n        id\n      }\n      target {\n        id\n      }\n    }\n  }\n": typeof types.GetRecentKnowledgeConnectionsDocument,
     "\n  query GetGraphKnowledge {\n    knowledge {\n      id\n      title\n      description\n      type\n      tags\n    }\n  }\n": typeof types.GetGraphKnowledgeDocument,
+    "\n  mutation DeleteKnowledge($id: ID!) {\n    deleteKnowledge(id: $id)\n  }\n": typeof types.DeleteKnowledgeDocument,
     "\n  query GetKnowledgeForConnection {\n    knowledge {\n      id\n      title\n      type\n      description\n    }\n  }\n": typeof types.GetKnowledgeForConnectionDocument,
     "\n  query GetKnowledge {\n    knowledge {\n      id\n      title\n      type\n      description\n      tags\n    }\n  }\n": typeof types.GetKnowledgeDocument,
     "\n  query GetKnowledgeForExplore {\n    knowledge {\n      id\n      title\n      type\n      description\n      tags\n      updatedAt\n    }\n  }\n": typeof types.GetKnowledgeForExploreDocument,
@@ -61,6 +62,7 @@ const documents: Documents = {
     "\n  query GetRecentKnowledge {\n    knowledge {\n      id\n      title\n      type\n      tags\n      updatedAt\n    }\n  }\n": types.GetRecentKnowledgeDocument,
     "\n  query GetRecentKnowledgeConnections {\n    connections {\n      source {\n        id\n      }\n      target {\n        id\n      }\n    }\n  }\n": types.GetRecentKnowledgeConnectionsDocument,
     "\n  query GetGraphKnowledge {\n    knowledge {\n      id\n      title\n      description\n      type\n      tags\n    }\n  }\n": types.GetGraphKnowledgeDocument,
+    "\n  mutation DeleteKnowledge($id: ID!) {\n    deleteKnowledge(id: $id)\n  }\n": types.DeleteKnowledgeDocument,
     "\n  query GetKnowledgeForConnection {\n    knowledge {\n      id\n      title\n      type\n      description\n    }\n  }\n": types.GetKnowledgeForConnectionDocument,
     "\n  query GetKnowledge {\n    knowledge {\n      id\n      title\n      type\n      description\n      tags\n    }\n  }\n": types.GetKnowledgeDocument,
     "\n  query GetKnowledgeForExplore {\n    knowledge {\n      id\n      title\n      type\n      description\n      tags\n      updatedAt\n    }\n  }\n": types.GetKnowledgeForExploreDocument,
@@ -156,6 +158,10 @@ export function graphql(source: "\n  query GetRecentKnowledgeConnections {\n    
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  query GetGraphKnowledge {\n    knowledge {\n      id\n      title\n      description\n      type\n      tags\n    }\n  }\n"): (typeof documents)["\n  query GetGraphKnowledge {\n    knowledge {\n      id\n      title\n      description\n      type\n      tags\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation DeleteKnowledge($id: ID!) {\n    deleteKnowledge(id: $id)\n  }\n"): (typeof documents)["\n  mutation DeleteKnowledge($id: ID!) {\n    deleteKnowledge(id: $id)\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
