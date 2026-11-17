@@ -3,15 +3,18 @@
 import { useMutation, useQuery } from "@apollo/client/react"
 import { X } from "lucide-react"
 import { useState } from "react"
+import { toast } from "sonner"
 
 import Button from "@/components/ui/Button"
 import Select, { SelectOption } from "@/components/ui/Select"
+import { CONNECTION_MESSAGE } from "@/constants/knowledgeMessages"
 import type { Relation } from "@/generated/graphql/graphql"
 import {
   CREATE_CONNECTION,
   UPDATE_CONNECTION,
 } from "@/graphql/connection/mutations"
 import { GET_KNOWLEDGE_FOR_CONNECTION } from "@/graphql/knowledge/queries"
+import { AppError } from "@/lib/error"
 
 interface EditingConnection {
   id: string
@@ -95,15 +98,11 @@ const ConnectionDrawer = ({
             },
           },
         })
-
+        toast.success(CONNECTION_MESSAGE.CONNECTION_UPDATED)
         onSuccess()
         handleClose()
       } catch (error) {
-        setFormError(
-          error instanceof Error
-            ? error.message
-            : "Failed to update connection",
-        )
+        toast.error(AppError(error).message)
       }
 
       return
@@ -129,13 +128,11 @@ const ConnectionDrawer = ({
           },
         },
       })
-
+      toast.success(CONNECTION_MESSAGE.CONNECTION_CREATED)
       onSuccess()
       onClose()
     } catch (error) {
-      setFormError(
-        error instanceof Error ? error.message : "Failed to create connection",
-      )
+      toast.error(AppError(error).message)
     }
   }
 

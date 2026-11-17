@@ -7,13 +7,16 @@ import { useMutation, useQuery } from "@apollo/client/react"
 import { X } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
+import { toast } from "sonner"
 
 import Button from "@/components/ui/Button"
 import Input from "@/components/ui/Input"
 import Select, { SelectOption } from "@/components/ui/Select"
 import Textarea from "@/components/ui/Textarea"
+import { KNOWLEDGE_MESSAGE } from "@/constants/knowledgeMessages"
 import type { KnowledgeType } from "@/generated/graphql/graphql"
 import { GET_KNOWLEDGE_BY_ID } from "@/graphql/knowledge/queries"
+import { AppError } from "@/lib/error"
 
 import KnowledgePreview from "./KnowledgePreview"
 
@@ -148,6 +151,7 @@ const KnowledgeForm = ({ knowledgeId }: KnowledgeFormProps) => {
             input: { title, description, type, tags },
           },
         })
+        toast.success(KNOWLEDGE_MESSAGE.KNOWLEDGE_UPDATED)
         resultId = data?.updateKnowledge.id
       } else {
         const { data } = await createKnowledge({
@@ -155,6 +159,7 @@ const KnowledgeForm = ({ knowledgeId }: KnowledgeFormProps) => {
             input: { title, description, type, tags },
           },
         })
+        toast.success(KNOWLEDGE_MESSAGE.KNOWLEDGE_CREATED)
         resultId = data?.createKnowledge?.id
       }
 
@@ -162,7 +167,7 @@ const KnowledgeForm = ({ knowledgeId }: KnowledgeFormProps) => {
         router.push(`/knowledge/${resultId}`)
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong")
+      toast.error(AppError(err).message)
     } finally {
       setLoading(false)
     }

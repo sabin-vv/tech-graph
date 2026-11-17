@@ -3,12 +3,16 @@
 import { useMutation, useQuery } from "@apollo/client/react"
 import { Pencil, Trash2, Waypoints } from "lucide-react"
 import { useState } from "react"
+import { toast } from "sonner"
 
 import Button from "@/components/ui/Button"
+import Modal from "@/components/ui/Modal"
+import { CONNECTION_MESSAGE } from "@/constants/knowledgeMessages"
 import type { Relation } from "@/generated/graphql/graphql"
 import { DELETE_CONNECTION } from "@/graphql/connection/mutations"
 import { GET_CONNECTIONS_BY_KNOWLEDGE } from "@/graphql/connection/queries"
 import { GET_KNOWLEDGE_FOR_CONNECTION } from "@/graphql/knowledge/queries"
+import { AppError } from "@/lib/error"
 
 import ConnectionDrawer from "./ConnectionDrawer"
 
@@ -27,8 +31,11 @@ const KnowledgeConnection = ({ knowledgeId }: KnowledgeConnectionProps) => {
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false)
   const [editingConnection, setEditingConnection] =
     useState<EditingConnection | null>(null)
-  const [deleteError, setDeleteError] = useState<string | null>(null)
-  const [deletingConnectionId, setDeletingConnectionId] = useState<string | null>(
+  const [deletingConnectionId, setDeletingConnectionId] = useState<
+    string | null
+  >(null)
+  const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
+  const [connectionToDelete, setConnectionToDelete] = useState<string | null>(
     null,
   )
   const { data, loading, error, refetch } = useQuery(
@@ -74,28 +81,28 @@ const KnowledgeConnection = ({ knowledgeId }: KnowledgeConnectionProps) => {
     setDrawerOpen(true)
   }
 
-  const handleDelete = async (id: string) => {
-    const confirmed = window.confirm(
-      "Are you sure want to delete the connection?",
-    )
+  const handleDelete = (id: string) => {
+    setConnectionToDelete(id)
+    setShowDeleteModal(true)
+  }
 
-    if (!confirmed) {
-      return
-    }
+  const handleConfirmDelete = async () => {
+    if (!connectionToDelete) return
 
-    setDeleteError(null)
-    setDeletingConnectionId(id)
+    setShowDeleteModal(false)
+    setConnectionToDelete(null)
+    setDeletingConnectionId(connectionToDelete)
 
     try {
       await deleteConnection({
         variables: {
-          id,
+          id: connectionToDelete,
         },
       })
+      toast.success(CONNECTION_MESSAGE.CONNECTION_DELETED)
       await refetch()
     } catch (error) {
-      console.error("Failed to delete Connection", error)
-      setDeleteError("Unable to delete the connection. Please try again.")
+      toast.error(AppError(error).message)
     } finally {
       setDeletingConnectionId(null)
     }
@@ -114,14 +121,11 @@ const KnowledgeConnection = ({ knowledgeId }: KnowledgeConnectionProps) => {
         </Button>
       </div>
 
-      {deleteError && (
-        <p className="px-4 pb-3 text-sm text-red-400" role="alert">
-          {deleteError}
-        </p>
-      )}
-
       {loading && (
-        <p className="text-text-secondary bg-surface px-4 py-4 text-sm" role="status">
+        <p
+          className="text-text-secondary bg-surface px-4 py-4 text-sm"
+          role="status"
+        >
           Loading connections...
         </p>
       )}
@@ -202,6 +206,40 @@ const KnowledgeConnection = ({ knowledgeId }: KnowledgeConnectionProps) => {
         onSuccess={() => refetch()}
         editingConnection={editingConnection}
       />
+
+      <Modal
+        open={showDeleteModal}
+        onClose={() => {
+          setShowDeleteModal(false)
+          setConnectionToDelete(null)
+        }}
+        title="Delete connection"
+        size="sm"
+      >
+        <p className="text-text-secondary text-center text-sm">
+          Are you sure you want to delete this connection?
+        </p>
+        <div className="mt-4 flex justify-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              setShowDeleteModal(false)
+              setConnectionToDelete(null)
+            }}
+          >
+            Cancel
+          </Button>
+          <Button
+            type="button"
+            variant="destructive"
+            onClick={handleConfirmDelete}
+            disabled={deleting}
+          >
+            {deleting ? "Deleting..." : "Delete"}
+          </Button>
+        </div>
+      </Modal>
     </div>
   )
 }

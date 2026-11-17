@@ -3,13 +3,16 @@
 import { useMutation } from "@apollo/client/react"
 import { X } from "lucide-react"
 import { useState } from "react"
+import { toast } from "sonner"
 
 import Button from "@/components/ui/Button"
 import Input from "@/components/ui/Input"
 import Select, { SelectOption } from "@/components/ui/Select"
 import Textarea from "@/components/ui/Textarea"
+import { RESOURCE_MESSAGE } from "@/constants/knowledgeMessages"
 import type { ResourceType } from "@/generated/graphql/graphql"
 import { CREATE_RESOURCE, UPDATE_RESOURCE } from "@/graphql/resource/mutations"
+import { AppError } from "@/lib/error"
 
 import { EditResource } from "./KnowledgeResources"
 
@@ -133,13 +136,11 @@ const ResourceDrawerPanel = ({
             },
           },
         })
-
+        toast.success(RESOURCE_MESSAGE.RESOURCE_UPDATED)
         onSuccess()
         handleClose()
       } catch (error) {
-        setFormError(
-          error instanceof Error ? error.message : "Failed to update resource",
-        )
+        toast.error(AppError(error).message)
       }
 
       return
@@ -157,13 +158,12 @@ const ResourceDrawerPanel = ({
           },
         },
       })
+      toast.success(RESOURCE_MESSAGE.RESOURCE_CREATED)
 
       onSuccess()
       handleClose()
     } catch (error) {
-      setFormError(
-        error instanceof Error ? error.message : "Failed to create resource",
-      )
+      toast.error(AppError(error).message)
     }
   }
 

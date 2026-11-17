@@ -3,10 +3,14 @@
 import { useMutation, useQuery } from "@apollo/client/react"
 import { ExternalLink, FileText, Pencil, Plus, Trash2 } from "lucide-react"
 import { useState } from "react"
+import { toast } from "sonner"
 
 import Button from "@/components/ui/Button"
+import Modal from "@/components/ui/Modal"
+import { RESOURCE_MESSAGE } from "@/constants/knowledgeMessages"
 import { DELETE_RESOURCE } from "@/graphql/resource/mutations"
 import { GET_RESOURCE_BY_KNOWLEDGE } from "@/graphql/resource/queries"
+import { AppError } from "@/lib/error"
 
 import ResourceDrawer from "./ResourceDrawer"
 
@@ -27,6 +31,8 @@ export interface EditResource {
 const KnowledgeResources = ({ knowledgeId }: KnowledgeResourcesProps) => {
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false)
   const [editResource, setEditResource] = useState<EditResource | null>(null)
+  const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
+  const [resourceToDelete, setResourceToDelete] = useState<string | null>(null)
   const { data, loading, error, refetch } = useQuery(
     GET_RESOURCE_BY_KNOWLEDGE,
     {
@@ -49,15 +55,23 @@ const KnowledgeResources = ({ knowledgeId }: KnowledgeResourcesProps) => {
     setEditResource(null)
     setDrawerOpen(true)
   }
-  const handleDeleteResource = async (id: string) => {
-    const confirmed = window.confirm("Are you sure want to delete connection?")
-    if (!confirmed) return
+  const handleDeleteResource = (id: string) => {
+    setResourceToDelete(id)
+    setShowDeleteModal(true)
+  }
+
+  const handleConfirmDeleteResource = async () => {
+    if (!resourceToDelete) return
+
+    setShowDeleteModal(false)
+    setResourceToDelete(null)
 
     try {
-      await deleteResorce({ variables: { id } })
+      await deleteResorce({ variables: { id: resourceToDelete } })
+      toast.success(RESOURCE_MESSAGE.RESOURCE_DELETED)
       await refetch()
     } catch (error) {
-      console.error(error)
+      toast.error(AppError(error).message)
     }
   }
 
@@ -168,6 +182,40 @@ const KnowledgeResources = ({ knowledgeId }: KnowledgeResourcesProps) => {
         open={drawerOpen}
         editingResource={editResource}
       />
+
+      <Modal
+        open={showDeleteModal}
+        onClose={() => {
+          setShowDeleteModal(false)
+          setResourceToDelete(null)
+        }}
+        title="Delete resource"
+        size="sm"
+      >
+        <p className="text-text-secondary text-center align-middle text-sm">
+          Are you sure you want to delete this resource?
+        </p>
+        <div className="mt-4 flex justify-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              setShowDeleteModal(false)
+              setResourceToDelete(null)
+            }}
+          >
+            Cancel
+          </Button>
+          <Button
+            type="button"
+            variant="destructive"
+            onClick={handleConfirmDeleteResource}
+            disabled={deleting}
+          >
+            {deleting ? "Deleting..." : "Delete"}
+          </Button>
+        </div>
+      </Modal>
     </section>
   )
 }

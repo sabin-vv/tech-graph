@@ -1,35 +1,47 @@
 "use client"
 
-import { gql } from "@apollo/client"
 import { useMutation, useQuery } from "@apollo/client/react"
 import { Plus } from "lucide-react"
 import Link from "next/link"
+import { useState } from "react"
+import { toast } from "sonner"
 
 import KnowledgeCardGrid from "@/components/features/knowledge/KnowledgeCardGrid"
 import DashboardLayout from "@/components/layout/DashboardLayout"
 import PageHeader from "@/components/layout/PageHeader"
 import Button from "@/components/ui/Button"
+import Modal from "@/components/ui/Modal"
+import { KNOWLEDGE_MESSAGE } from "@/constants/knowledgeMessages"
+import { DELETE_KNOWLEDGE } from "@/graphql/knowledge/mutation"
 import { GET_KNOWLEDGE } from "@/graphql/knowledge/queries"
+import { AppError } from "@/lib/error"
 
 const KnowledgePage = () => {
   const { data, loading, error, refetch } = useQuery(GET_KNOWLEDGE)
   const [deleteKnowledge, { loading: deleting }] = useMutation(DELETE_KNOWLEDGE)
   const knowledge = data?.knowledge ?? []
+  const [showDeleteModal, setShowDeleteModal] = useState(false)
+  const [knowledgeToDelete, setKnowledgeToDelete] = useState<string | null>(
+    null,
+  )
 
-  const handleDelete = async (id: string) => {
-    if (!window.confirm("Delete this knowledge item? This cannot be undone.")) {
-      return
-    }
+  const handleDelete = (id: string) => {
+    setKnowledgeToDelete(id)
+    setShowDeleteModal(true)
+  }
+
+  const handleConfirmDelete = async () => {
+    if (!knowledgeToDelete) return
+
+    setShowDeleteModal(false)
+    setKnowledgeToDelete(null)
 
     try {
-      await deleteKnowledge({ variables: { id } })
+      await deleteKnowledge({ variables: { id: knowledgeToDelete } })
+      toast.success(KNOWLEDGE_MESSAGE.KNOWLEDGE_DELETED)
       await refetch()
     } catch (deleteError) {
-      window.alert(
-        deleteError instanceof Error
-          ? deleteError.message
-          : "Unable to delete knowledge.",
-      )
+      toast.error(AppError(deleteError).message)
     }
   }
 
@@ -41,7 +53,7 @@ const KnowledgePage = () => {
         actions={
           <Link
             href="/knowledge/new"
-            className="bg-primary text-white hover:bg-primary-hover inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors"
+            className="bg-primary hover:bg-primary-hover inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-white transition-colors"
           >
             <Plus size={16} aria-hidden="true" />
             Add knowledge
@@ -74,7 +86,7 @@ const KnowledgePage = () => {
           </p>
           <Link
             href="/knowledge/new"
-            className="bg-primary text-white hover:bg-primary-hover mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors"
+            className="bg-primary hover:bg-primary-hover mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-white transition-colors"
           >
             <Plus size={16} aria-hidden="true" />
             Add knowledge
@@ -94,14 +106,42 @@ const KnowledgePage = () => {
           />
         </>
       )}
+
+      <Modal
+        open={showDeleteModal}
+        onClose={() => {
+          setShowDeleteModal(false)
+          setKnowledgeToDelete(null)
+        }}
+        title="Delete knowledge"
+        size="sm"
+      >
+        <p className="text-text-secondary text-center align-middle text-sm">
+          Are you sure you want to delete this knowledge item?
+        </p>
+        <div className="mt-4 flex justify-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              setShowDeleteModal(false)
+              setKnowledgeToDelete(null)
+            }}
+          >
+            Cancel
+          </Button>
+          <Button
+            type="button"
+            variant="destructive"
+            onClick={handleConfirmDelete}
+            disabled={deleting}
+          >
+            {deleting ? "Deleting..." : "Delete"}
+          </Button>
+        </div>
+      </Modal>
     </DashboardLayout>
   )
 }
-
-const DELETE_KNOWLEDGE = gql`
-  mutation DeleteKnowledge($id: ID!) {
-    deleteKnowledge(id: $id)
-  }
-`
 
 export default KnowledgePage
