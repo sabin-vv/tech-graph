@@ -3,11 +3,14 @@
 import { useMutation } from "@apollo/client/react"
 import type { SubmitEvent } from "react"
 import { useState } from "react"
+import { toast } from "sonner"
 
 import Button from "@/components/ui/Button"
 import Modal from "@/components/ui/Modal"
 import Password from "@/components/ui/Password"
+import { SETTINGS_MESSAGE } from "@/constants/settingsMessage"
 import { CHANGE_PASSWORD } from "@/graphql/auth/mutations"
+import { AppError } from "@/lib/error"
 import { changePasswordSchema } from "@/schemas/auth.schema"
 
 type PasswordFormValues = {
@@ -79,13 +82,11 @@ const PrivacyAndDataForm = () => {
       })
       setPasswordChanged(true)
       setPasswordValues(EMPTY_PASSWORD_FORM)
+      toast.success(SETTINGS_MESSAGE.PASSWORD_UPDATED)
     } catch (error) {
-      console.error("Unable to change password", error)
-      setPasswordError(
-        error instanceof Error
-          ? error.message
-          : "Unable to change password. Please try again.",
-      )
+      const message = AppError(error).message
+      setPasswordError(message)
+      toast.error(message)
     }
   }
 

@@ -3,10 +3,13 @@
 import { useMutation, useQuery } from "@apollo/client/react"
 import type { SubmitEvent } from "react"
 import { useState } from "react"
+import { toast } from "sonner"
 
 import Button from "@/components/ui/Button"
+import { SETTINGS_MESSAGE } from "@/constants/settingsMessage"
 import { UPDATE_USER_SETTINGS } from "@/graphql/settings/mutations"
 import { USER_SETTINGS } from "@/graphql/settings/queries"
+import { AppError } from "@/lib/error"
 
 const themePreviews = [
   {
@@ -41,22 +44,20 @@ const AppearanceForm = () => {
     accentColor: string
   } | null>(null)
 
-  const [saveError, setSaveError] = useState("")
   const savedPreferences = data?.userSettings
   const preferences = draftPreferences ?? {
     theme: savedPreferences?.theme ?? "dark",
     accentColor: savedPreferences?.accentColor ?? "violet",
   }
-  const error = saveError || queryError?.message
   const selectedTheme = preferences.theme
   const selectedAccent = preferences.accentColor
   const accentSwatch =
     accentColors.find((color) => color.value === selectedAccent)?.swatch ??
     accentColors[0].swatch
+  const accountError = queryError ? AppError(queryError).message : ""
 
   const handleSave = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
-    setSaveError("")
 
     try {
       await updateUserSettings({
@@ -69,15 +70,16 @@ const AppearanceForm = () => {
         refetchQueries: [{ query: USER_SETTINGS }],
       })
       setDraftPreferences(null)
+      toast.success(SETTINGS_MESSAGE.APPEARANCE_SAVED)
     } catch (error) {
-      console.error("Unable to save appearance preferences", error)
+      const message = AppError(error).message
+      toast.error(message)
     }
   }
 
   const handleCancel = () => {
     setDraftPreferences(null)
 
-    setSaveError("")
   }
 
   const hasChanges = draftPreferences !== null
@@ -111,7 +113,6 @@ const AppearanceForm = () => {
                     theme: theme.value,
                   }))
 
-                  setSaveError("")
                 }}
                 className={`border-border hover:bg-surface-hover focus-visible:outline-primary w-full rounded-lg border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
                   selectedTheme === theme.value
@@ -160,7 +161,6 @@ const AppearanceForm = () => {
                     accentColor: color.value,
                   }))
 
-                  setSaveError("")
                 }}
                 className={`focus-visible:outline-primary inline-flex items-center gap-2 rounded-lg border px-3 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
                   selectedAccent === color.value
@@ -179,16 +179,15 @@ const AppearanceForm = () => {
         </section>
         <div className="border-border flex flex-col gap-3 border-t pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div aria-live="polite">
-            {error ? (
+            {accountError ? (
               <p className="text-sm text-red-400" role="alert">
-                {error}
+                {accountError}
               </p>
             ) : (
               <p className="text-text-muted text-xs">
                 {loading
                   ? "Loading account preferences…"
                   : "Selections are previewed here and saved to your account."}
-                {status && <span className="text-green-400"> {status}</span>}
               </p>
             )}
           </div>

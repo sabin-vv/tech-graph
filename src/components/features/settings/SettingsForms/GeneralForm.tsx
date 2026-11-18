@@ -3,11 +3,14 @@
 import { useMutation, useQuery } from "@apollo/client/react"
 import type { SubmitEvent } from "react"
 import { useEffect, useState } from "react"
+import { toast } from "sonner"
 
 import Button from "@/components/ui/Button"
 import Select from "@/components/ui/Select"
+import { SETTINGS_MESSAGE } from "@/constants/settingsMessage"
 import { UPDATE_USER_SETTINGS } from "@/graphql/settings/mutations"
 import { USER_SETTINGS } from "@/graphql/settings/queries"
+import { AppError } from "@/lib/error"
 
 const STORAGE_KEY = "techgraph.generalPreferences"
 const STORAGE_EVENT = "techgraph-general-preferences-change"
@@ -62,8 +65,6 @@ const GeneralForm = () => {
     useMutation(UPDATE_USER_SETTINGS)
   const [draftPreferences, setDraftPreferences] =
     useState<GeneralPreferences | null>(null)
-  const [status, setStatus] = useState("")
-  const [saveError, setSaveError] = useState("")
   const [storageError, setStorageError] = useState("")
   const savedPreferences = data?.userSettings
   const preferences =
@@ -75,7 +76,7 @@ const GeneralForm = () => {
           dateFormat: savedPreferences.dateFormat,
         }
       : DEFAULT_PREFERENCES)
-  const error = saveError || queryError?.message || storageError
+  const accountError = queryError ? AppError(queryError).message : ""
 
   useEffect(() => {
     if (!savedPreferences) return
@@ -89,7 +90,7 @@ const GeneralForm = () => {
 
   const handleSave = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
-    setSaveError("")
+    setStorageError("")
 
     try {
       await updateUserSettings({
@@ -97,25 +98,24 @@ const GeneralForm = () => {
         refetchQueries: [{ query: USER_SETTINGS }],
       })
       if (!syncDatePreferences(preferences)) {
-        setStorageError(
-          "Settings were saved to your account, but date preferences could not be synced in this browser.",
-        )
+        const message =
+          "Settings were saved to your account, but date preferences could not be synced in this browser."
+        setStorageError(message)
+        toast.warning(message)
       } else {
         setStorageError("")
+        toast.success(SETTINGS_MESSAGE.GENERAL_SAVED)
       }
       setDraftPreferences(null)
-      setStatus("Applied to dates throughout the app")
     } catch (error) {
-      console.error("Unable to save general preferences", error)
-      setStatus("")
-      setSaveError("Unable to save preferences to your account.")
+      const message = AppError(error).message
+      toast.error(message)
     }
   }
 
   const handleCancel = () => {
     setDraftPreferences(null)
-    setStatus("")
-    setSaveError("")
+    setStorageError("")
   }
 
   const hasChanges = draftPreferences !== null
@@ -140,8 +140,6 @@ const GeneralForm = () => {
                 ...(current ?? preferences),
                 language,
               }))
-              setStatus("")
-              setSaveError("")
             }}
           />
 
@@ -154,8 +152,6 @@ const GeneralForm = () => {
                 ...(current ?? preferences),
                 timeZone,
               }))
-              setStatus("")
-              setSaveError("")
             }}
           />
 
@@ -169,8 +165,6 @@ const GeneralForm = () => {
                   ...(current ?? preferences),
                   dateFormat,
                 }))
-                setStatus("")
-                setSaveError("")
               }}
             />
           </div>
@@ -178,16 +172,19 @@ const GeneralForm = () => {
 
         <div className="border-border flex flex-col gap-3 border-t pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div aria-live="polite">
-            {error ? (
+            {accountError ? (
               <p className="text-sm text-red-400" role="alert">
-                {error}
+                {accountError}
+              </p>
+            ) : storageError ? (
+              <p className="text-sm text-yellow-400" role="alert">
+                {storageError}
               </p>
             ) : (
               <p className="text-text-muted text-xs">
                 {loading
                   ? "Loading account preferences…"
                   : "Preferences are saved to your account."}
-                {status && <span className="text-green-400"> {status}</span>}
               </p>
             )}
           </div>

@@ -2,10 +2,13 @@
 
 import { useMutation, useQuery } from "@apollo/client/react"
 import { useState } from "react"
+import { toast } from "sonner"
 
 import Toggler from "@/components/ui/Toggler"
+import { SETTINGS_MESSAGE } from "@/constants/settingsMessage"
 import { UPDATE_USER_SETTINGS } from "@/graphql/settings/mutations"
 import { USER_SETTINGS } from "@/graphql/settings/queries"
+import { AppError } from "@/lib/error"
 
 type NotificationPreferences = {
   inAppNotifications: boolean
@@ -40,13 +43,12 @@ const NotificationForm = () => {
     useMutation(UPDATE_USER_SETTINGS)
   const [localPreferences, setLocalPreferences] =
     useState<NotificationPreferences | null>(null)
-  const [saveError, setSaveError] = useState("")
-  const [status, setStatus] = useState("")
   const savedPreferences = data?.userSettings
   const preferences = localPreferences ?? {
     inAppNotifications: savedPreferences?.inAppNotifications ?? false,
     emailNotifications: savedPreferences?.emailNotifications ?? false,
   }
+  const accountError = queryError ? AppError(queryError).message : ""
 
   const handleToggle = async (field: NotificationField, checked: boolean) => {
     const previousValue = preferences[field]
@@ -54,26 +56,24 @@ const NotificationForm = () => {
       ...(current ?? preferences),
       [field]: checked,
     }))
-    setSaveError("")
-    setStatus("")
 
     try {
       await updateUserSettings({
         variables: { input: { [field]: checked } },
         refetchQueries: [{ query: USER_SETTINGS }],
       })
-      setStatus("Preference saved.")
+      toast.success(SETTINGS_MESSAGE.NOTIFICATION_SAVED)
     } catch (error) {
-      console.error("Unable to save notification preference", error)
+      const message = AppError(error).message
       setLocalPreferences((current) => ({
         ...(current ?? preferences),
         [field]: previousValue,
       }))
-      setSaveError("Unable to save this preference. Please try again.")
+      toast.error(message)
     }
   }
 
-  const error = saveError || queryError?.message
+  
 
   return (
     <section className="border-border bg-surface rounded-xl border p-5 sm:p-6">
@@ -110,9 +110,9 @@ const NotificationForm = () => {
       </div>
 
       <div className="text-text-muted mt-4 border-t border-border pt-4 text-xs" aria-live="polite">
-        {error ? (
+        {accountError ? (
           <p className="text-sm text-red-400" role="alert">
-            {error}
+            {accountError}
           </p>
         ) : (
           <p>
@@ -121,7 +121,6 @@ const NotificationForm = () => {
               : saving
                 ? "Saving preference…"
                 : "Notification preferences are saved to your account."}
-            {status && <span className="text-green-400"> {status}</span>}
           </p>
         )}
       </div>
