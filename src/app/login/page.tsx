@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
+import { toast } from "sonner"
 
 import { AuthMarketingSection } from "@/components/auth/AuthMarketingSection"
 import GuestOnly from "@/components/auth/GuestOnly"
@@ -13,8 +14,10 @@ import SigninWithGoogle from "@/components/auth/SigninWithGoogle"
 import Button from "@/components/ui/Button"
 import Input from "@/components/ui/Input"
 import Password from "@/components/ui/Password"
+import { AUTH_MESSAGE } from "@/constants/authMessages"
 import { LOGIN } from "@/graphql/auth/mutations"
 import { setAuthToken } from "@/lib/auth"
+import { AppError } from "@/lib/error"
 import { LoginData, loginSchema } from "@/schemas/auth.schema"
 
 const LoginPage = () => {
@@ -44,17 +47,18 @@ const LoginPage = () => {
 
       const token = data?.login.token
       if (!token) {
+        toast.error(AUTH_MESSAGE.LOGIN_FAILED)
         setLoginError("Login failed")
         return
       }
 
       setAuthToken(token)
-
+      toast.success(AUTH_MESSAGE.LOGIN_SUCCESS)
       router.replace("/dashboard")
     } catch (error) {
-      setLoginError(
-        error instanceof Error ? error.message : "Invalid credentials",
-      )
+      const message = AppError(error).message
+      toast.error(message)
+      setLoginError(message)
     }
   }
 

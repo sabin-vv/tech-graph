@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { X } from "lucide-react"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
+import { toast } from "sonner"
 
 import Button from "@/components/ui/Button"
 import Input from "@/components/ui/Input"
@@ -12,6 +13,7 @@ import Textarea from "@/components/ui/Textarea"
 import { useAuth } from "@/context/AuthContext"
 import type { MeQuery } from "@/generated/graphql/graphql"
 import { UPDATE_PROFILE } from "@/graphql/auth/mutations"
+import { AppError } from "@/lib/error"
 import {
   skillsSchema,
   type UpdateProfileData,
@@ -35,7 +37,6 @@ interface EditProfileProps {
 
 const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
   const { updateUser } = useAuth()
-  const [pageError, setPageError] = useState<string | null>(null)
   const [skills, setSkills] = useState<string[]>(userData.skills)
   const [skillInput, setSkillInput] = useState("")
   const [skillError, setSkillError] = useState<string | null>(null)
@@ -97,8 +98,6 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
   }
 
   const onSubmit = async (formData: ProfileFormData) => {
-    setPageError(null)
-
     const parsed = skillsSchema.safeParse(skills)
 
     if (!parsed.success) {
@@ -118,10 +117,9 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
       if (!data?.updateProfile) throw new Error("Unable to update your profile")
       updateUser(data.updateProfile)
       editStatus(false)
+      toast.success("Profile updated successfully")
     } catch (error) {
-      setPageError(
-        error instanceof Error ? error.message : "Profile updation failed",
-      )
+      toast.error(AppError(error).message)
     }
   }
 
@@ -142,12 +140,6 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
           <Button type="submit">Save</Button>
         </div>
       </div>
-
-      {pageError && (
-        <p className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
-          {pageError}
-        </p>
-      )}
 
       <div className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
         <Input
