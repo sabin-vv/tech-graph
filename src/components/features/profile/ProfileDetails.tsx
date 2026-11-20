@@ -1,6 +1,6 @@
 "use client"
 import { useQuery } from "@apollo/client/react"
-import { Mail, MapPin, Pen } from "lucide-react"
+import { Camera, Mail, MapPin, Pen } from "lucide-react"
 import Image from "next/image"
 import { useState } from "react"
 
@@ -69,19 +69,49 @@ const ProfileDetails = () => {
 
   const knowledgeCount = knowledgeData?.knowledge.length ?? 0
   const resourceCount = resourceData?.resources.length ?? 0
+  const avatarInitials =
+    user.name
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase())
+      .join("") || "TG"
 
   return (
     <div className="space-y-5">
       <div className="border-border bg-surface flex flex-col gap-5 rounded-lg border p-5 sm:flex-row sm:items-start sm:gap-8 sm:p-6">
-        <Image
-          className="border-border bg-surface-elevated shrink-0 rounded-full border"
-          src="/image/MyProfile.png"
-          alt={`${user.name}'s profile picture`}
-          width={96}
-          height={96}
-          sizes="96px"
-          preload
-        />
+        <div className="relative shrink-0">
+          {user.avatarUrl ? (
+            <Image
+              className="border-border bg-surface-elevated shrink-0 rounded-full border object-cover"
+              src={user.avatarUrl}
+              alt={`${user.name}'s profile picture`}
+              width={96}
+              height={96}
+              sizes="96px"
+              unoptimized
+              preload
+            />
+          ) : (
+            <div
+              className="border-border bg-primary-muted text-primary flex h-24 w-24 shrink-0 items-center justify-center rounded-full border text-2xl font-semibold"
+              aria-label={`${user.name}'s profile initials`}
+              role="img"
+            >
+              {avatarInitials}
+            </div>
+          )}
+
+          <label
+            htmlFor="avatar"
+            aria-label="Change profile picture"
+            title="Change profile picture"
+            className="border-border bg-surface-elevated text-text-secondary hover:border-primary hover:text-primary absolute right-0 bottom-0 z-10 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border transition-colors"
+          >
+            <Camera size={14} aria-hidden="true" />
+          </label>
+        </div>
 
         {editForm ? (
           <EditProfile editStatus={setEditForm} userData={user} />
@@ -99,10 +129,12 @@ const ProfileDetails = () => {
                   </p>
 
                   <div className="text-text-muted flex flex-wrap items-center gap-x-5 gap-y-1 text-base">
-                    <span className="flex items-center gap-1.5">
-                      <MapPin size={14} aria-hidden="true" />
-                      {user.location}
-                    </span>
+                    {user.location && (
+                      <span className="flex items-center gap-1.5">
+                        <MapPin size={14} aria-hidden="true" />
+                        {user.location}
+                      </span>
+                    )}
                     <span className="flex items-center gap-1.5">
                       <Mail size={14} aria-hidden="true" />
                       {user.email}

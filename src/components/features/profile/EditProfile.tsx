@@ -12,7 +12,11 @@ import Input from "@/components/ui/Input"
 import Textarea from "@/components/ui/Textarea"
 import { useAuth } from "@/context/AuthContext"
 import type { MeQuery } from "@/generated/graphql/graphql"
-import { UPDATE_PROFILE } from "@/graphql/auth/mutations"
+import {
+  CONFIRM_AVATAR_UPLOAD,
+  CREATE_AVATAR_UPLOAD_URL,
+  UPDATE_PROFILE,
+} from "@/graphql/auth/mutations"
 import { AppError } from "@/lib/error"
 import {
   skillsSchema,
@@ -56,7 +60,14 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
     },
   })
 
-  const [updateProfile] = useMutation(UPDATE_PROFILE)
+  const [updateProfile, { loading: updatingProfile }] =
+    useMutation(UPDATE_PROFILE)
+  const [createAvatarUploadUrl, { loading: creatingAvatarUploadUrl }] =
+    useMutation(CREATE_AVATAR_UPLOAD_URL)
+  const [confirmAvatarUpload, { loading: confirmingAvatarUpload }] =
+    useMutation(CONFIRM_AVATAR_UPLOAD)
+  const profileSaving = updatingProfile
+  const avatarSaving = creatingAvatarUploadUrl || confirmingAvatarUpload
 
   const addSkill = () => {
     const trimmed = skillInput.trim()
@@ -123,6 +134,43 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
     }
   }
 
+  const handleAvatarUpload = async (file: File) => {
+    try {
+      const { data: uploadData } = await createAvatarUploadUrl({
+        variables: {
+          input: {
+            contentType: file.type,
+            size: file.size,
+          },
+        },
+      })
+
+      const upload = uploadData?.createAvatarUploadUrl
+      if (!upload) throw new Error("Unable to prepare avatar upload")
+
+      const uploadResponse = await fetch(upload.uploadUrl, {
+        method: "PUT",
+        headers: { "Content-Type": upload.contentType },
+        body: file,
+      })
+
+      if (!uploadResponse.ok) throw new Error("Unable to upload avatar")
+
+      const { data: confirmedData } = await confirmAvatarUpload({
+        variables: { objectKey: upload.objectKey },
+      })
+
+      if (!confirmedData?.confirmAvatarUpload) {
+        throw new Error("Unable to save avatar")
+      }
+
+      updateUser(confirmedData.confirmAvatarUpload)
+      toast.success("Profile picture updated")
+    } catch (error) {
+      toast.error(AppError(error).message)
+    }
+  }
+
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -137,11 +185,32 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
           <Button variant="outline" onClick={() => editStatus(false)}>
             Cancel
           </Button>
-          <Button type="submit">Save</Button>
+          <Button type="submit" loading={profileSaving}>
+            Save
+          </Button>
         </div>
       </div>
 
       <div className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+        <div className="sm:col-span-2">
+          <input
+            id="avatar"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            className="sr-only"
+            onChange={(event) => {
+              const file = event.currentTarget.files?.[0]
+              event.currentTarget.value = ""
+              if (file) void handleAvatarUpload(file)
+            }}
+          />
+          {avatarSaving && (
+            <span className="text-text-muted ml-3 text-xs">
+              Uploading picture…
+            </span>
+          )}
+        </div>
+
         <Input
           label="Name"
           placeholder="e.g., Sabin vv"
