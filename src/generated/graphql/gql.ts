@@ -21,6 +21,8 @@ type Documents = {
     "\n  mutation CreateSignupOtp($email: String!) {\n    createSignupOtp(email: $email) {\n      challengeId\n      expiresIn\n    }\n  }\n": typeof types.CreateSignupOtpDocument,
     "\n  mutation VerifySignupOtp(\n    $email: String!\n    $challengeId: ID!\n    $otp: String!\n  ) {\n    verifySignupOtp(email: $email, challengeId: $challengeId, otp: $otp) {\n      verificationToken\n    }\n  }\n": typeof types.VerifySignupOtpDocument,
     "\n  mutation UpdateProfile($input: UpdateProfileInput!) {\n    updateProfile(input: $input) {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n": typeof types.UpdateProfileDocument,
+    "\n  mutation CreateAvatarUploadUrl($input: CreateAvatarUploadUrlInput!) {\n    createAvatarUploadUrl(input: $input) {\n      uploadUrl\n      objectKey\n      contentType\n      expiresIn\n    }\n  }\n": typeof types.CreateAvatarUploadUrlDocument,
+    "\n  mutation ConfirmAvatarUpload($objectKey: String!) {\n    confirmAvatarUpload(objectKey: $objectKey) {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n": typeof types.ConfirmAvatarUploadDocument,
     "\n  query ME {\n    me {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n": typeof types.MeDocument,
     "\n  mutation CreateConnection($input: CreateConnectionInput!) {\n    createConnection(input: $input) {\n      id\n      userId\n      relation\n      source {\n        id\n        title\n        type\n      }\n      target {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n": typeof types.CreateConnectionDocument,
     "\n  mutation UpdateConnection($id: ID!, $input: UpdateConnectionInput) {\n    updateConnection(id: $id, input: $input) {\n      id\n      userId\n      relation\n      source {\n        id\n        title\n        type\n      }\n      target {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n": typeof types.UpdateConnectionDocument,
@@ -52,6 +54,8 @@ const documents: Documents = {
     "\n  mutation CreateSignupOtp($email: String!) {\n    createSignupOtp(email: $email) {\n      challengeId\n      expiresIn\n    }\n  }\n": types.CreateSignupOtpDocument,
     "\n  mutation VerifySignupOtp(\n    $email: String!\n    $challengeId: ID!\n    $otp: String!\n  ) {\n    verifySignupOtp(email: $email, challengeId: $challengeId, otp: $otp) {\n      verificationToken\n    }\n  }\n": types.VerifySignupOtpDocument,
     "\n  mutation UpdateProfile($input: UpdateProfileInput!) {\n    updateProfile(input: $input) {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n": types.UpdateProfileDocument,
+    "\n  mutation CreateAvatarUploadUrl($input: CreateAvatarUploadUrlInput!) {\n    createAvatarUploadUrl(input: $input) {\n      uploadUrl\n      objectKey\n      contentType\n      expiresIn\n    }\n  }\n": types.CreateAvatarUploadUrlDocument,
+    "\n  mutation ConfirmAvatarUpload($objectKey: String!) {\n    confirmAvatarUpload(objectKey: $objectKey) {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n": types.ConfirmAvatarUploadDocument,
     "\n  query ME {\n    me {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n": types.MeDocument,
     "\n  mutation CreateConnection($input: CreateConnectionInput!) {\n    createConnection(input: $input) {\n      id\n      userId\n      relation\n      source {\n        id\n        title\n        type\n      }\n      target {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n": types.CreateConnectionDocument,
     "\n  mutation UpdateConnection($id: ID!, $input: UpdateConnectionInput) {\n    updateConnection(id: $id, input: $input) {\n      id\n      userId\n      relation\n      source {\n        id\n        title\n        type\n      }\n      target {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n": types.UpdateConnectionDocument,
@@ -118,6 +122,14 @@ export function graphql(source: "\n  mutation VerifySignupOtp(\n    $email: Stri
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  mutation UpdateProfile($input: UpdateProfileInput!) {\n    updateProfile(input: $input) {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n"): (typeof documents)["\n  mutation UpdateProfile($input: UpdateProfileInput!) {\n    updateProfile(input: $input) {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation CreateAvatarUploadUrl($input: CreateAvatarUploadUrlInput!) {\n    createAvatarUploadUrl(input: $input) {\n      uploadUrl\n      objectKey\n      contentType\n      expiresIn\n    }\n  }\n"): (typeof documents)["\n  mutation CreateAvatarUploadUrl($input: CreateAvatarUploadUrlInput!) {\n    createAvatarUploadUrl(input: $input) {\n      uploadUrl\n      objectKey\n      contentType\n      expiresIn\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation ConfirmAvatarUpload($objectKey: String!) {\n    confirmAvatarUpload(objectKey: $objectKey) {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n"): (typeof documents)["\n  mutation ConfirmAvatarUpload($objectKey: String!) {\n    confirmAvatarUpload(objectKey: $objectKey) {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

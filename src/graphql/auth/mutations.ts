@@ -70,3 +70,29 @@ export const UPDATE_PROFILE = graphql(`
     }
   }
 `)
+
+export const CREATE_AVATAR_UPLOAD_URL = graphql(`
+  mutation CreateAvatarUploadUrl($input: CreateAvatarUploadUrlInput!) {
+    createAvatarUploadUrl(input: $input) {
+      uploadUrl
+      objectKey
+      contentType
+      expiresIn
+    }
+  }
+`)
+
+export const CONFIRM_AVATAR_UPLOAD = graphql(`
+  mutation ConfirmAvatarUpload($objectKey: String!) {
+    confirmAvatarUpload(objectKey: $objectKey) {
+      id
+      name
+      email
+      jobTitle
+      location
+      bio
+      skills
+      avatarUrl
+    }
+  }
+`)
