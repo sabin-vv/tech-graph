@@ -1,5 +1,6 @@
 "use client"
 
+import { useQuery } from "@apollo/client/react"
 import {
   ChevronDown,
   ChevronRight,
@@ -9,10 +10,11 @@ import {
   Search,
 } from "lucide-react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 
 import { useAuth } from "@/context/AuthContext"
+import { GET_KNOWLEDGE_FOR_EXPLORE } from "@/graphql/knowledge/queries"
 
 import SearchInput from "../ui/SearchInput"
 
@@ -24,7 +26,10 @@ const Navbar = ({ onMenuClick }: NavbarProps) => {
   const [profileOpen, setProfileOpen] = useState(false)
   const profileMenuRef = useRef<HTMLDivElement>(null)
   const pathname = usePathname()
+  const router = useRouter()
   const { user, loggingOut, logout } = useAuth()
+  const [search, setSearch] = useState("")
+  const { data: knowledgeData } = useQuery(GET_KNOWLEDGE_FOR_EXPLORE)
   const segments = pathname.split("/").filter(Boolean)
   const displayName = user?.name.trim() || "Account"
   const initials = displayName
@@ -34,6 +39,8 @@ const Navbar = ({ onMenuClick }: NavbarProps) => {
     .map((part) => part[0])
     .join("")
     .toUpperCase()
+
+  const knowledge = knowledgeData?.knowledge ?? []
 
   useEffect(() => {
     if (!profileOpen) return
@@ -114,7 +121,46 @@ const Navbar = ({ onMenuClick }: NavbarProps) => {
         </div>
 
         <div className="mx-2 hidden w-full max-w-md min-w-0 flex-1 items-center lg:flex">
-          <SearchInput placeholder="Search knowledge..." />
+          <SearchInput
+            value={search}
+            onChange={setSearch}
+            placeholder="Search knowledge..."
+            fetchSuggestions={async (query, signal) => {
+              if (signal.aborted) return []
+
+              const normalizedQuery = query.trim().toLocaleLowerCase()
+              return knowledge
+                .filter(
+                  (item) =>
+                    item.title.toLocaleLowerCase().includes(normalizedQuery) ||
+                    item.description
+                      .toLocaleLowerCase()
+                      .includes(normalizedQuery) ||
+                    item.tags.some((tag) =>
+                      tag.toLocaleLowerCase().includes(normalizedQuery),
+                    ),
+                )
+                .slice(0, 8)
+                .map((item) => item.title)
+            }}
+            onItemSelect={(title) => {
+              const item = knowledge.find((entry) => entry.title === title)
+              if (item) router.push(`/knowledge/${item.id}`)
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && search.trim()) {
+                event.preventDefault()
+                const normalizedSearch = search.trim().toLocaleLowerCase()
+                const exactMatch = knowledge.find(
+                  (item) => item.title.toLocaleLowerCase() === normalizedSearch,
+                )
+
+                router.push(
+                  exactMatch ? `/knowledge/${exactMatch.id}` : "/explore",
+                )
+              }
+            }}
+          />
         </div>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
