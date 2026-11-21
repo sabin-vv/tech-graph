@@ -6,11 +6,15 @@ import { ToastProvider } from "@/components/providers/ToastProvider"
 import { AuthProvider } from "@/context/AuthContext"
 import { client } from "@/lib/apollo"
 
+import { ThemeProvider } from "./ThemrProvider"
+
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ApolloProvider client={client}>
       <ToastProvider>
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          <ThemeProvider>{children}</ThemeProvider>
+        </AuthProvider>
       </ToastProvider>
     </ApolloProvider>
   )
