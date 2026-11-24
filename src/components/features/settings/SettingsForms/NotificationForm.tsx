@@ -73,8 +73,6 @@ const NotificationForm = () => {
     }
   }
 
-  
-
   return (
     <section className="border-border bg-surface rounded-xl border p-5 sm:p-6">
       <div className="mb-5">
@@ -109,18 +107,13 @@ const NotificationForm = () => {
         ))}
       </div>
 
-      <div className="text-text-muted mt-4 border-t border-border pt-4 text-xs" aria-live="polite">
-        {accountError ? (
-          <p className="text-sm text-red-400" role="alert">
+      <div className="text-text-muted text-xs" aria-live="polite">
+        {accountError && (
+          <p
+            className="border-border mt-4 border-t pt-4 text-sm text-red-400"
+            role="alert"
+          >
             {accountError}
-          </p>
-        ) : (
-          <p>
-            {loading
-              ? "Loading account preferences…"
-              : saving
-                ? "Saving preference…"
-                : "Notification preferences are saved to your account."}
           </p>
         )}
       </div>

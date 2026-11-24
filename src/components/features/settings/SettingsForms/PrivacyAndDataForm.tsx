@@ -45,9 +45,7 @@ const PrivacyAndDataForm = () => {
     setPasswordChanged(false)
   }
 
-  const handlePasswordChange = async (
-    event: SubmitEvent<HTMLFormElement>,
-  ) => {
+  const handlePasswordChange = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     setPasswordError("")
 
@@ -121,7 +119,13 @@ const PrivacyAndDataForm = () => {
 
         <div className="flex flex-col gap-3 rounded-lg border border-red-500/30 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-sm font-medium">Delete account</h3>
+            <h3 className="text-sm font-medium">
+              Delete account
+              <span className="text-danger ml-2 rounded-md border-2 p-1 text-[12px]">
+                Danger zone
+              </span>
+            </h3>
+
             <p className="text-text-secondary mt-1 text-sm">
               Preview the account deletion warning.
             </p>
@@ -131,10 +135,6 @@ const PrivacyAndDataForm = () => {
           </Button>
         </div>
       </div>
-
-      <p className="text-danger border-border mt-4 border-t pt-4 text-xs">
-        Danger zone
-      </p>
 
       <Modal
         open={isPasswordModalOpen}
