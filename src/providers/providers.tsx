@@ -6,6 +6,7 @@ import { ToastProvider } from "@/components/providers/ToastProvider"
 import { AuthProvider } from "@/context/AuthContext"
 import { client } from "@/lib/apollo"
 
+import GeneralPreferencesSync from "./GeneralPreferencesSync"
 import { ThemeProvider } from "./ThemeProvider"
 
 export default function Providers({ children }: { children: React.ReactNode }) {
@@ -13,7 +14,9 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     <ApolloProvider client={client}>
       <ToastProvider>
         <AuthProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <GeneralPreferencesSync>{children}</GeneralPreferencesSync>
+          </ThemeProvider>
         </AuthProvider>
       </ToastProvider>
     </ApolloProvider>
