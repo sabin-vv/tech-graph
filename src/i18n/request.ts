@@ -11,8 +11,11 @@ export default getRequestConfig(async () => {
   if (!hasLocale(routing.locales, locale)) {
     notFound()
   }
+
+  const messages = (await import(`./messages/${locale}.json`)).default
+
   return {
-    locale: locale,
-    messages: {},
+    locale,
+    messages,
   }
 })
