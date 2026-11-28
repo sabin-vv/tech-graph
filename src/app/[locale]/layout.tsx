@@ -6,7 +6,7 @@ import { notFound } from "next/navigation"
 import { NextIntlClientProvider } from "next-intl"
 import type { ReactNode } from "react"
 
-import { ALL_LANGUAGES } from "@/i18n/config"
+import { isAppLocale } from "@/i18n/config"
 import Providers from "@/providers/providers"
 
 const geistSans = Geist({
@@ -35,7 +35,7 @@ export default async function RootLayout({
 }: RootLayoutProps) {
   const { locale } = await params
 
-  if (!ALL_LANGUAGES.includes(locale as (typeof ALL_LANGUAGES)[number])) {
+  if (!isAppLocale(locale)) {
     notFound()
   }
 
