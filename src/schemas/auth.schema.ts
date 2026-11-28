@@ -1,88 +1,132 @@
 import { z } from "zod"
 
-const emailSchema = z
-  .string()
-  .trim()
-  .toLowerCase()
-  .pipe(z.email("Enter a valid email address"))
+import type { AuthValidationMessages } from "./auth.validation.types"
 
-const passwordSchema = z
-  .string()
-  .min(1, "Password cannot be empty")
-  .min(8, "Password contain minimum 8 characters")
-  .regex(/[a-z]/, "Password contain minimum 1 lowercase character")
-  .regex(/[A-Z]/, "Password contain minimum 1 uppercase character")
-  .regex(/[0-9]/, "Password contain minimum 1 number")
+const emailSchema = (message: string) => {
+  return z.string().trim().toLowerCase().pipe(z.email(message))
+}
 
-export const changePasswordSchema = z
-  .object({
-    currentPassword: z.string().min(1, "Enter your current password"),
-    newPassword: passwordSchema,
-    confirmPassword: z.string().min(1, "Confirm your new password"),
-  })
-  .refine((data) => data.newPassword === data.confirmPassword, {
-    message: "Passwords do not match",
-    path: ["confirmPassword"],
-  })
-
-const nameSchema = z
-  .string()
-  .min(3, "Enter minimum 3 character")
-  .max(100, "Maximum 100 character is allowed")
-  .regex(/^[a-zA-Z\s]+$/, "Only alphabets are allowed")
-
-const skillSchema = z
-  .string()
-  .trim()
-  .min(1, "Skill cannot be empty")
-  .max(30, "Maximum 30 characyer per skills")
-
-export const loginSchema = z.object({
-  email: emailSchema,
-  password: z.string().min(1, "Password cannot be empty"),
-})
-
-export const signupSchema = z
-  .object({
-    name: nameSchema,
-    email: emailSchema,
-    password: passwordSchema,
-    confirmPassword: z.string().min(1, "Confirm password cannot be empty"),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "Password do not match",
-    path: ["confirmPassword"],
-  })
-
-export const skillsSchema = z
-  .array(skillSchema)
-  .max(10, "Maximum 10 skills allowed")
-  .refine(
-    (s) => new Set(s.map((v) => v.toLocaleLowerCase())).size === s.length,
-    { message: "Duplicate skills are not allowed" },
-  )
-
-export const updateProfileSchema = z.object({
-  name: nameSchema,
-  email: emailSchema,
-  jobTitle: z
+const passwordSchema = (messages: {
+  required: string
+  min: string
+  lowercase: string
+  uppercase: string
+  number: string
+}) => {
+  return z
     .string()
-    .trim()
-    .max(100, "Maximum 100 character allowed")
-    .optional(),
-  location: z
-    .string()
-    .trim()
-    .max(100, "Maximum 100 character is allowed")
-    .optional(),
-  bio: z
-    .string()
-    .trim()
-    .max(500, "Maximum 500 character is allowed")
-    .optional(),
-  skills: skillsSchema,
-})
+    .min(1, messages.required)
+    .min(8, messages.min)
+    .regex(/[a-z]/, messages.lowercase)
+    .regex(/[A-Z]/, messages.uppercase)
+    .regex(/[0-9]/, messages.number)
+}
 
-export type LoginData = z.infer<typeof loginSchema>
-export type SignupData = z.infer<typeof signupSchema>
-export type UpdateProfileData = z.infer<typeof updateProfileSchema>
+export const createChangePasswordSchema = (
+  messages: Pick<
+    AuthValidationMessages,
+    "currentPassword" | "password" | "confirmPassword"
+  >,
+) =>
+  z
+    .object({
+      currentPassword: z.string().min(1, messages.currentPassword.required),
+      newPassword: passwordSchema(messages.password),
+      confirmPassword: z.string().min(1, messages.confirmPassword.required),
+    })
+    .refine((data) => data.newPassword === data.confirmPassword, {
+      message: messages.confirmPassword.mismatch,
+      path: ["confirmPassword"],
+    })
+
+const nameSchema = (messages: {
+  min: string
+  max: string
+  lettersOnly: string
+}) => {
+  return z
+    .string()
+    .min(3, messages.min)
+    .max(100, messages.max)
+    .regex(/^[a-zA-Z\s]+$/, messages.lettersOnly)
+}
+
+const createSkillSchema = (messages: AuthValidationMessages["skills"]) =>
+  z.string().trim().min(1, messages.empty).max(30, messages.maxLength)
+
+export const createLoginSchema = (
+  messages: Pick<AuthValidationMessages, "email" | "password">,
+) => {
+  return z.object({
+    email: emailSchema(messages.email.invalid),
+    password: z.string().min(1, messages.password.required),
+  })
+}
+
+export const createSignupSchema = (
+  messages: Pick<
+    AuthValidationMessages,
+    "name" | "email" | "password" | "confirmPassword"
+  >,
+) => {
+  return z
+    .object({
+      name: nameSchema(messages.name),
+      email: emailSchema(messages.email.invalid),
+      password: passwordSchema(messages.password),
+      confirmPassword: z.string().min(1, messages.confirmPassword.required),
+    })
+    .refine((data) => data.password === data.confirmPassword, {
+      message: messages.confirmPassword.mismatch,
+      path: ["confirmPassword"],
+    })
+}
+
+export const createSkillsSchema = (
+  messages: Pick<AuthValidationMessages, "skills">,
+) =>
+  z
+    .array(createSkillSchema(messages.skills))
+    .max(10, messages.skills.maxCount)
+    .refine(
+      (skills) =>
+        new Set(skills.map((value) => value.toLocaleLowerCase())).size ===
+        skills.length,
+      { message: messages.skills.duplicate },
+    )
+
+export const createUpdateProfileSchema = (
+  messages: Pick<
+    AuthValidationMessages,
+    "name" | "email" | "skills" | "profile"
+  >,
+) =>
+  z.object({
+    name: nameSchema(messages.name),
+    email: emailSchema(messages.email.invalid),
+    jobTitle: z
+      .string()
+      .trim()
+      .max(100, messages.profile.jobTitleMaxLength)
+      .optional(),
+    location: z
+      .string()
+      .trim()
+      .max(100, messages.profile.locationMaxLength)
+      .optional(),
+    bio: z
+      .string()
+      .trim()
+      .max(500, messages.profile.bioMaxLength)
+      .optional(),
+    skills: createSkillsSchema(messages),
+  })
+
+export type LoginData = z.infer<ReturnType<typeof createLoginSchema>>
+export type SignupData = z.infer<ReturnType<typeof createSignupSchema>>
+export type ChangePasswordData = z.infer<
+  ReturnType<typeof createChangePasswordSchema>
+>
+export type UpdateProfileData = z.infer<
+  ReturnType<typeof createUpdateProfileSchema>
+>
