@@ -3,6 +3,7 @@
 import { useMutation } from "@apollo/client/react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { X } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -18,10 +19,11 @@ import {
   UPDATE_PROFILE,
 } from "@/graphql/auth/mutations"
 import { AppError } from "@/lib/error"
+import { getAuthValidationMessages } from "@/lib/validationMessages"
 import {
-  skillsSchema,
+  createSkillsSchema,
+  createUpdateProfileSchema,
   type UpdateProfileData,
-  updateProfileSchema,
 } from "@/schemas/auth.schema"
 
 const MAX_SKILL_COUNT = 10
@@ -41,6 +43,10 @@ interface EditProfileProps {
 
 const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
   const { updateUser } = useAuth()
+  const validation = useTranslations("validation")
+  const validationMessages = getAuthValidationMessages(validation)
+  const profileSchema = createUpdateProfileSchema(validationMessages)
+  const skillsSchema = createSkillsSchema(validationMessages)
   const [skills, setSkills] = useState<string[]>(userData.skills)
   const [skillInput, setSkillInput] = useState("")
   const [skillError, setSkillError] = useState<string | null>(null)
@@ -50,7 +56,7 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
     handleSubmit,
     formState: { errors },
   } = useForm<ProfileFormData>({
-    resolver: zodResolver(updateProfileSchema.omit({ skills: true })),
+    resolver: zodResolver(profileSchema.omit({ skills: true })),
     defaultValues: {
       name: userData.name,
       email: userData.email,
@@ -77,17 +83,17 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
     }
 
     if (trimmed.length > MAX_SKILL_LENGTH) {
-      setSkillError(`Skill must be ${MAX_SKILL_LENGTH} characters or less`)
+      setSkillError(validationMessages.skills.maxLength)
       return
     }
 
     if (skills.length >= MAX_SKILL_COUNT) {
-      setSkillError(`Maximum ${MAX_SKILL_COUNT} skills allowed`)
+      setSkillError(validationMessages.skills.maxCount)
       return
     }
 
     if (skills.some((s) => s.toLowerCase() === trimmed.toLowerCase())) {
-      setSkillError("Skill already exists")
+      setSkillError(validationMessages.skills.alreadyExists)
       return
     }
 
@@ -112,7 +118,9 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
     const parsed = skillsSchema.safeParse(skills)
 
     if (!parsed.success) {
-      setSkillError(parsed.error.issues[0]?.message ?? "Invalid skills")
+      setSkillError(
+        parsed.error.issues[0]?.message ?? validationMessages.skills.invalid,
+      )
       return
     }
 

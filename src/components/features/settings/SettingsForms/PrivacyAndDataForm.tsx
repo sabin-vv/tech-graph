@@ -1,6 +1,7 @@
 "use client"
 
 import { useMutation } from "@apollo/client/react"
+import { useTranslations } from "next-intl"
 import type { SubmitEvent } from "react"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -11,7 +12,8 @@ import Password from "@/components/ui/Password"
 import { SETTINGS_MESSAGE } from "@/constants/settingsMessage"
 import { CHANGE_PASSWORD } from "@/graphql/auth/mutations"
 import { AppError } from "@/lib/error"
-import { changePasswordSchema } from "@/schemas/auth.schema"
+import { getAuthValidationMessages } from "@/lib/validationMessages"
+import { createChangePasswordSchema } from "@/schemas/auth.schema"
 
 type PasswordFormValues = {
   currentPassword: string
@@ -26,6 +28,9 @@ const EMPTY_PASSWORD_FORM: PasswordFormValues = {
 }
 
 const PrivacyAndDataForm = () => {
+  const validation = useTranslations("validation")
+  const validationMessages = getAuthValidationMessages(validation)
+  const changePasswordSchema = createChangePasswordSchema(validationMessages)
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false)
   const [changePassword, { loading: savingPassword }] =
     useMutation(CHANGE_PASSWORD)
@@ -201,7 +206,7 @@ const PrivacyAndDataForm = () => {
             <Password
               label="New password"
               autoComplete="new-password"
-              helperText="At least 8 characters, including uppercase, lowercase, and a number."
+              helperText={validationMessages.password.requirements}
               value={passwordValues.newPassword}
               error={passwordErrors.newPassword}
               disabled={savingPassword}
