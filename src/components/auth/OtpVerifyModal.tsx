@@ -1,6 +1,7 @@
 "use client"
 
 import { Pen } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { SubmitEvent, useEffect, useRef, useState } from "react"
 
 import Button from "../ui/Button"
@@ -32,6 +33,7 @@ const OtpVerifyModal = ({
   error,
   loading = false,
 }: OtpVerifyModalProps) => {
+  const t = useTranslations("auth.otp")
   const [otp, setOtp] = useState<string[]>(emptyOtp)
   const [otpCounter, setOtpCounter] = useState(RESEND_DELAY_SECONDS)
   const [resending, setResending] = useState(false)
@@ -155,8 +157,8 @@ const OtpVerifyModal = ({
     <Modal
       open={open}
       onClose={handleClose}
-      title="Verify your email"
-      description={`Enter the six-digit code sent to ${email}`}
+      title={t("title")}
+      description={t("description", { email })}
       footer={
         <Button
           type="submit"
@@ -165,7 +167,7 @@ const OtpVerifyModal = ({
           loading={loading}
           disabled={otp.join("").length !== OTP_LENGTH}
         >
-          Verify email
+          {t("verifyEmail")}
         </Button>
       }
     >
@@ -185,7 +187,7 @@ const OtpVerifyModal = ({
 
         <div
           className="flex justify-center gap-2"
-          aria-label="Email verification code"
+          aria-label={t("verificationCode")}
         >
           {otp.map((digit, index) => (
             <input
@@ -201,7 +203,7 @@ const OtpVerifyModal = ({
               pattern="[0-9]*"
               maxLength={1}
               autoComplete={index === 0 ? "one-time-code" : "off"}
-              aria-label={`Digit ${index + 1}`}
+              aria-label={t("digit", { number: index + 1 })}
               className="border-border bg-surface-elevated text-foreground focus:border-primary focus:ring-primary/40 h-12 w-10 rounded-md border text-center text-lg outline-none focus:ring-2"
             />
           ))}
@@ -213,7 +215,7 @@ const OtpVerifyModal = ({
             onClick={onChangeEmail}
             className="text-text-secondary mx-auto flex items-center gap-2"
           >
-            Change email
+              {t("changeEmail")}
             <span className="text-primary flex cursor-pointer items-center gap-1 text-sm hover:underline">
               {email}
               <Pen size={14} aria-hidden="true" />
@@ -222,9 +224,9 @@ const OtpVerifyModal = ({
         )}
 
         <div className="text-text-secondary text-center text-sm">
-          <span>Didn&apos;t receive your code? </span>
+          <span>{t("didNotReceive")} </span>
           {otpCounter > 0 ? (
-            <span>Resend in {otpCounter}s</span>
+            <span>{t("resendIn", { seconds: otpCounter })}</span>
           ) : (
             <button
               type="button"
@@ -232,7 +234,7 @@ const OtpVerifyModal = ({
               disabled={resending}
               className="text-primary hover:underline disabled:opacity-50"
             >
-              {resending ? "Resending..." : "Resend now"}
+              {resending ? t("resending") : t("resendNow")}
             </button>
           )}
         </div>
