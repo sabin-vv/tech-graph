@@ -3,7 +3,7 @@
 import { useMutation } from "@apollo/client/react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { ArrowRight } from "lucide-react"
-import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -15,17 +15,26 @@ import SigninWithGithub from "@/components/auth/SigninWithGithub"
 import SigninWithGoogle from "@/components/auth/SigninWithGoogle"
 import Button from "@/components/ui/Button"
 import Input from "@/components/ui/Input"
+import LocaleSwitcher from "@/components/ui/LocaleSwitcher"
 import Password from "@/components/ui/Password"
-import { AUTH_MESSAGE } from "@/constants/authMessages"
 import {
   CREATE_SIGNUP_OTP,
   SIGNUP,
   VERIFY_SIGNUP_OTP,
 } from "@/graphql/auth/mutations"
+import { useRouter } from "@/i18n/navigation"
 import { AppError } from "@/lib/error"
-import { SignupData, signupSchema } from "@/schemas/auth.schema"
+import { getAuthValidationMessages } from "@/lib/validationMessages"
+import { createSignupSchema, SignupData } from "@/schemas/auth.schema"
 
 const SignupPage = () => {
+  const t = useTranslations("auth.signup")
+  const auth = useTranslations("auth")
+  const validate = useTranslations("validation")
+  const validationMessages = getAuthValidationMessages(validate)
+
+  const signupSchema = createSignupSchema(validationMessages)
+
   const {
     register,
     handleSubmit,
@@ -60,13 +69,13 @@ const SignupPage = () => {
 
       const nextChallengeId = data?.createSignupOtp.challengeId
       if (!nextChallengeId) {
-        setSignupError(AUTH_MESSAGE.OTP_SEND_FAILED)
+        setSignupError(auth("messages.otpSendFailed"))
         return
       }
 
       setPendingSignup(formData)
       setChallengeId(nextChallengeId)
-      toast.success(AUTH_MESSAGE.OTP_SENT)
+      toast.success(auth("messages.otpSent"))
       setOtpOpen(true)
     } catch (error) {
       setSignupError(AppError(error).message)
@@ -89,7 +98,7 @@ const SignupPage = () => {
       const verificationToken =
         verificationData?.verifySignupOtp.verificationToken
       if (!verificationToken) {
-        setOtpError(AUTH_MESSAGE.EMAIL_VERIFY_FAILED)
+        setOtpError(auth("messages.emailVerifyFailed"))
         return
       }
 
@@ -99,14 +108,14 @@ const SignupPage = () => {
       })
 
       if (!signupData?.signup.token) {
-        setOtpError(AUTH_MESSAGE.SIGNUP_FAILED)
+        setOtpError(auth("messages.signupFailed"))
         return
       }
 
       setOtpOpen(false)
       setPendingSignup(null)
       setChallengeId(null)
-      toast.success(AUTH_MESSAGE.ACCOUNT_CREATED)
+      toast.success(auth("messages.accountCreated"))
       router.replace("/login")
     } catch (error) {
       setOtpError(AppError(error).message)
@@ -122,10 +131,10 @@ const SignupPage = () => {
       })
       const nextChallengeId = data?.createSignupOtp.challengeId
       if (!nextChallengeId) {
-        throw new Error(AUTH_MESSAGE.OTP_SEND_FAILED)
+        throw new Error(auth("messages.otpSendFailed"))
       }
       setChallengeId(nextChallengeId)
-      toast.success(AUTH_MESSAGE.OTP_RESENT)
+      toast.success(auth("messages.otpResent"))
     } catch (error) {
       setOtpError(AppError(error).message)
     }
@@ -140,16 +149,17 @@ const SignupPage = () => {
 
   return (
     <GuestOnly>
+      <LocaleSwitcher />
       <main className="techgraph-stage-bg h-dvh w-full overflow-y-auto">
         <div className="mx-auto grid min-h-full w-full max-w-6xl grid-cols-1 items-center gap-10 px-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14 lg:px-10">
           <AuthMarketingSection />
           <div className="border-border m-4 space-y-6 rounded-md border p-4 shadow-black/20">
             <div className="text-center">
               <h2 className="font-[Space_Grotesk] text-2xl font-semibold">
-                Create your Workspace
+                {t("title")}
               </h2>
               <span className="text-text-secondary text-sm">
-                Start building your personal knowledge graph
+                {t("subtitle")}
               </span>
             </div>
 
@@ -161,27 +171,27 @@ const SignupPage = () => {
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
               <Input
-                label="Full Name"
-                placeholder="Your name"
+                label={t("name")}
+                placeholder={auth("placeholders.name")}
                 {...register("name")}
                 error={errors.name && errors.name.message}
               />
               <Input
-                label="Email"
-                placeholder="example@email.com"
+                label={t("email")}
+                placeholder={auth("placeholders.email")}
                 type="email"
                 {...register("email")}
                 error={errors.email && errors.email.message}
               />
               <Password
-                label="Password"
-                placeholder="Create a password"
+                label={t("password")}
+                placeholder={auth("placeholders.password")}
                 {...register("password")}
                 error={errors.password && errors.password.message}
               />
               <Password
-                label="Confirm Password"
-                placeholder="Confirm your passsword"
+                label={t("confirmPassword")}
+                placeholder={auth("placeholders.confirmPassword")}
                 {...register("confirmPassword")}
                 error={errors.confirmPassword && errors.confirmPassword.message}
               />
@@ -191,14 +201,16 @@ const SignupPage = () => {
                 type="submit"
                 loading={createOtpLoading}
               >
-                Create Account
+                {t("submit")}
                 <ArrowRight size={16} />
               </Button>
             </form>
 
             <div className="flex items-center gap-2">
               <span className="border-border w-full border" />
-              <span className="text-text-muted text-sm">OR</span>
+              <span className="text-text-muted text-sm">
+                {auth("common.or")}
+              </span>
               <span className="border-border w-full border" />
             </div>
 
@@ -208,12 +220,12 @@ const SignupPage = () => {
             </div>
 
             <div className="text-center text-sm">
-              <span>Already have an account? </span>
+              <span>{t("hasAccount")} </span>
               <span
                 className="cursor-pointer text-blue-400"
                 onClick={() => router.replace("/login")}
               >
-                Sign in
+                {t("login")}
               </span>
             </div>
           </div>

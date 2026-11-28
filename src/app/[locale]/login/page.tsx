@@ -2,7 +2,7 @@
 
 import { useMutation } from "@apollo/client/react"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -13,14 +13,22 @@ import SigninWithGithub from "@/components/auth/SigninWithGithub"
 import SigninWithGoogle from "@/components/auth/SigninWithGoogle"
 import Button from "@/components/ui/Button"
 import Input from "@/components/ui/Input"
+import LocaleSwitcher from "@/components/ui/LocaleSwitcher"
 import Password from "@/components/ui/Password"
-import { AUTH_MESSAGE } from "@/constants/authMessages"
 import { LOGIN } from "@/graphql/auth/mutations"
+import { useRouter } from "@/i18n/navigation"
 import { setAuthToken } from "@/lib/auth"
 import { AppError } from "@/lib/error"
-import { LoginData, loginSchema } from "@/schemas/auth.schema"
+import { getAuthValidationMessages } from "@/lib/validationMessages"
+import { createLoginSchema, LoginData } from "@/schemas/auth.schema"
 
 const LoginPage = () => {
+  const t = useTranslations("auth.login")
+  const auth = useTranslations("auth")
+  const validation = useTranslations("validation")
+  const validationMessages = getAuthValidationMessages(validation)
+
+  const loginSchema = createLoginSchema(validationMessages)
   const {
     register,
     handleSubmit,
@@ -47,13 +55,13 @@ const LoginPage = () => {
 
       const token = data?.login.token
       if (!token) {
-        toast.error(AUTH_MESSAGE.LOGIN_FAILED)
-        setLoginError("Login failed")
+        toast.error(auth("messages.loginFailed"))
+        setLoginError(auth("messages.loginFailed"))
         return
       }
 
       setAuthToken(token)
-      toast.success(AUTH_MESSAGE.LOGIN_SUCCESS)
+      toast.success(auth("messages.loginSuccess"))
       router.replace("/dashboard")
     } catch (error) {
       const message = AppError(error).message
@@ -64,17 +72,16 @@ const LoginPage = () => {
 
   return (
     <GuestOnly>
+      <LocaleSwitcher />
       <main className="techgraph-stage-bg min-h-screen w-full overflow-y-auto">
         <div className="mx-auto grid min-h-screen w-full max-w-6xl grid-cols-1 items-center gap-10 px-6 py-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14 lg:px-10">
           <AuthMarketingSection />
           <section className="border-border mx-auto w-full max-w-100 space-y-6 rounded-2xl border p-6 shadow-2xl shadow-black/20 sm:p-8">
             <div className="text-center">
               <h2 className="font-[Space_Grotesk] text-2xl font-semibold">
-                Welcome back
+                {t("title")}
               </h2>
-              <p className="text-text-secondary text-sm">
-                Continue building your knowledge graph
-              </p>
+              <p className="text-text-secondary text-sm">{t("subtitle")}</p>
             </div>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
               {loginError && (
@@ -83,16 +90,16 @@ const LoginPage = () => {
                 </div>
               )}
               <Input
-                label="Email"
-                placeholder="you@example.com"
+                label={t("email")}
+                placeholder={auth("placeholders.email")}
                 autoComplete="email"
                 type="email"
                 {...register("email")}
                 error={errors.email && errors.email.message}
               />
               <Password
-                label="Password"
-                placeholder="Enter your password"
+                label={t("password")}
+                placeholder={auth("placeholders.password")}
                 autoComplete="current-password"
                 {...register("password")}
                 error={errors.password && errors.password.message}
@@ -113,20 +120,22 @@ const LoginPage = () => {
                       <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z" />
                     </svg>
                   </span>
-                  Remember me
+                  {t("remember")}
                 </label>
                 <span className="cursor-pointer text-sm text-blue-400 hover:underline">
-                  Forgot password?
+                  {t("forgotPassword")}
                 </span>
               </div>
               <Button type="submit" className="w-full" loading={loading}>
-                Sign In
+                {t("submit")}
               </Button>
             </form>
 
             <div className="flex items-center gap-2">
               <span className="border-border w-full border" />
-              <span className="text-text-muted text-sm">OR</span>
+              <span className="text-text-muted text-sm">
+                {auth("common.or")}
+              </span>
               <span className="border-border w-full border" />
             </div>
             <div className="space-y-2">
@@ -134,12 +143,12 @@ const LoginPage = () => {
               <SigninWithGoogle className="w-full" />
             </div>
             <div className="text-center text-sm">
-              <span>Dont have an Account? </span>{" "}
+              <span>{t("noAccount")} </span>{" "}
               <span
                 className="cursor-pointer text-blue-400 hover:underline"
                 onClick={() => router.push("/signup")}
               >
-                Create account
+                {t("signUp")}
               </span>
             </div>
           </section>
