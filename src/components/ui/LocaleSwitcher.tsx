@@ -17,7 +17,11 @@ const languageNames: Record<AppLocale, string> = {
   de: "Deutsch",
 }
 
-const LocaleSwitcher = () => {
+type LocaleSwitcherProps = {
+  variant?: "floating" | "inline"
+}
+
+const LocaleSwitcher = ({ variant = "floating" }: LocaleSwitcherProps) => {
   const locale = useLocale() as AppLocale
   const t = useTranslations("common")
   const router = useRouter()
@@ -60,7 +64,10 @@ const LocaleSwitcher = () => {
   }
 
   return (
-    <div ref={dropdownRef} className="fixed top-4 right-4 z-50">
+    <div
+      ref={dropdownRef}
+      className={variant === "floating" ? "fixed top-4 right-4 z-50" : "relative"}
+    >
       <button
         type="button"
         aria-label={t("language")}
@@ -71,7 +78,11 @@ const LocaleSwitcher = () => {
       >
         <Globe2 size={16} />
 
-        <span className="font-medium">{languageNames[locale]}</span>
+        <span
+          className={variant === "floating" ? "font-medium" : "hidden font-medium sm:inline"}
+        >
+          {languageNames[locale]}
+        </span>
 
         <ChevronDown
           size={14}
