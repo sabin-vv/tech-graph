@@ -1,0 +1,108 @@
+{
+  "common": {
+    "language": "Sprache"
+  },
+  "auth": {
+    "login": {
+      "title": "Willkommen zurück",
+      "subtitle": "Setzen Sie den Aufbau Ihres Wissensgraphen fort",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "remember": "Angemeldet bleiben",
+      "forgotPassword": "Passwort vergessen?",
+      "submit": "Anmelden",
+      "noAccount": "Sie haben noch kein Konto?",
+      "signUp": "Konto erstellen"
+    },
+    "signup": {
+      "title": "Erstellen Sie Ihren Arbeitsbereich",
+      "subtitle": "Beginnen Sie mit dem Aufbau Ihres Wissensgraphen",
+      "name": "Vollständiger Name",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "confirmPassword": "Passwort bestätigen",
+      "submit": "Konto erstellen",
+      "hasAccount": "Sie haben bereits ein Konto?",
+      "login": "Anmelden"
+    },
+    "common": { "or": "ODER" },
+    "placeholders": {
+      "email": "name@beispiel.de",
+      "name": "Ihr Name",
+      "password": "Passwort erstellen",
+      "confirmPassword": "Passwort bestätigen"
+    },
+    "social": {
+      "github": "Mit GitHub fortfahren",
+      "google": "Mit Google fortfahren"
+    },
+    "messages": {
+      "loginSuccess": "Willkommen zurück!",
+      "loginFailed": "Anmeldung fehlgeschlagen",
+      "accountCreated": "Konto erfolgreich erstellt",
+      "otpSent": "Ein Bestätigungscode wurde gesendet",
+      "otpResent": "Ein neuer Bestätigungscode wurde gesendet",
+      "otpSendFailed": "Bestätigungscode konnte nicht gesendet werden",
+      "emailVerifyFailed": "E-Mail-Bestätigung fehlgeschlagen",
+      "signupFailed": "Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut"
+    },
+    "marketing": {
+      "titlePrefix": "Sehen Sie, wie sich Ihr Stack",
+      "titleAccent": "verbindet.",
+      "description": "TechGraph verwandelt verstreute Dokumente, Frameworks und halb erinnerte Notizen in eine lebendige Karte Ihres gesamten Wissens.",
+      "nodesMappedDaily": "TÄGLICH KARTIERTE KNOTEN",
+      "frameworksIndexed": "INDEXIERTE FRAMEWORKS",
+      "devsOnTechGraph": "ENTWICKLER AUF TECHGRAPH"
+    },
+    "otp": {
+      "title": "E-Mail bestätigen",
+      "description": "Geben Sie den sechsstelligen Code ein, der an {email} gesendet wurde",
+      "verifyEmail": "E-Mail bestätigen",
+      "verificationCode": "E-Mail-Bestätigungscode",
+      "digit": "Ziffer {number}",
+      "changeEmail": "E-Mail ändern",
+      "didNotReceive": "Code nicht erhalten?",
+      "resendIn": "Erneut senden in {seconds}s",
+      "resending": "Wird erneut gesendet...",
+      "resendNow": "Jetzt erneut senden"
+    }
+  },
+  "validation": {
+    "name": {
+      "min": "Geben Sie mindestens 3 Zeichen ein",
+      "max": "Es sind maximal 100 Zeichen erlaubt",
+      "lettersOnly": "Es sind nur Buchstaben erlaubt"
+    },
+    "email": {
+      "invalid": "Geben Sie eine gültige E-Mail-Adresse ein"
+    },
+    "password": {
+      "required": "Das Passwort darf nicht leer sein",
+      "requirements": "Mindestens 8 Zeichen, einschließlich Großbuchstaben, Kleinbuchstaben und einer Zahl.",
+      "min": "Das Passwort muss mindestens 8 Zeichen enthalten",
+      "lowercase": "Das Passwort muss mindestens einen Kleinbuchstaben enthalten",
+      "uppercase": "Das Passwort muss mindestens einen Großbuchstaben enthalten",
+      "number": "Das Passwort muss mindestens eine Zahl enthalten"
+    },
+    "confirmPassword": {
+      "required": "Bitte bestätigen Sie Ihr Passwort",
+      "mismatch": "Die Passwörter stimmen nicht überein"
+    },
+    "currentPassword": {
+      "required": "Geben Sie Ihr aktuelles Passwort ein"
+    },
+    "skills": {
+      "empty": "Das Skill-Feld darf nicht leer sein",
+      "maxLength": "Maximal {max} Zeichen pro Skill",
+      "maxCount": "Es sind maximal {max} Skills erlaubt",
+      "duplicate": "Doppelte Skills sind nicht erlaubt",
+      "alreadyExists": "Dieser Skill existiert bereits",
+      "invalid": "Ungültige Skills"
+    },
+    "profile": {
+      "jobTitleMaxLength": "Es sind maximal {max} Zeichen erlaubt",
+      "locationMaxLength": "Es sind maximal {max} Zeichen erlaubt",
+      "bioMaxLength": "Es sind maximal {max} Zeichen erlaubt"
+    }
+  }
+}

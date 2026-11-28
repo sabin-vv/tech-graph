@@ -1,0 +1,108 @@
+{
+  "common": {
+    "language": "言語"
+  },
+  "auth": {
+    "login": {
+      "title": "おかえりなさい",
+      "subtitle": "ナレッジグラフの構築を続けましょう",
+      "email": "メールアドレス",
+      "password": "パスワード",
+      "remember": "ログイン状態を保持する",
+      "forgotPassword": "パスワードをお忘れですか？",
+      "submit": "ログイン",
+      "noAccount": "アカウントをお持ちでないですか？",
+      "signUp": "アカウントを作成"
+    },
+    "signup": {
+      "title": "ワークスペースを作成",
+      "subtitle": "ナレッジグラフの構築を始めましょう",
+      "name": "氏名",
+      "email": "メールアドレス",
+      "password": "パスワード",
+      "confirmPassword": "パスワードを確認",
+      "submit": "アカウントを作成",
+      "hasAccount": "すでにアカウントをお持ちですか？",
+      "login": "ログイン"
+    },
+    "common": { "or": "または" },
+    "placeholders": {
+      "email": "namae@example.jp",
+      "name": "お名前",
+      "password": "パスワードを作成",
+      "confirmPassword": "パスワードを確認"
+    },
+    "social": {
+      "github": "GitHubで続行",
+      "google": "Googleで続行"
+    },
+    "messages": {
+      "loginSuccess": "おかえりなさい！",
+      "loginFailed": "ログインに失敗しました",
+      "accountCreated": "アカウントを作成しました",
+      "otpSent": "確認コードを送信しました",
+      "otpResent": "新しい確認コードを送信しました",
+      "otpSendFailed": "確認コードを送信できませんでした",
+      "emailVerifyFailed": "メールの確認に失敗しました",
+      "signupFailed": "登録に失敗しました。もう一度お試しください"
+    },
+    "marketing": {
+      "titlePrefix": "あなたのスタックがどのように",
+      "titleAccent": "つながるか見てみましょう。",
+      "description": "TechGraphは、散らばったドキュメントやフレームワーク、記憶に残るメモを、あなたの知識全体の生きたマップに変えます。",
+      "nodesMappedDaily": "毎日マッピングされるノード",
+      "frameworksIndexed": "インデックス済みフレームワーク",
+      "devsOnTechGraph": "TECHGRAPHの開発者"
+    },
+    "otp": {
+      "title": "メールを確認",
+      "description": "{email}に送信された6桁のコードを入力してください",
+      "verifyEmail": "メールを確認",
+      "verificationCode": "メール確認コード",
+      "digit": "数字 {number}",
+      "changeEmail": "メールを変更",
+      "didNotReceive": "コードが届きませんでしたか？",
+      "resendIn": "{seconds}秒後に再送信",
+      "resending": "再送信中...",
+      "resendNow": "今すぐ再送信"
+    }
+  },
+  "validation": {
+    "name": {
+      "min": "3文字以上で入力してください",
+      "max": "最大100文字まで入力できます",
+      "lettersOnly": "文字のみ入力できます"
+    },
+    "email": {
+      "invalid": "有効なメールアドレスを入力してください"
+    },
+    "password": {
+      "required": "パスワードを入力してください",
+      "requirements": "8文字以上で、大文字、小文字、数字をそれぞれ1文字以上含めてください。",
+      "min": "パスワードは8文字以上で入力してください",
+      "lowercase": "パスワードには小文字を1文字以上含めてください",
+      "uppercase": "パスワードには大文字を1文字以上含めてください",
+      "number": "パスワードには数字を1文字以上含めてください"
+    },
+    "confirmPassword": {
+      "required": "パスワードを再入力してください",
+      "mismatch": "パスワードが一致しません"
+    },
+    "currentPassword": {
+      "required": "現在のパスワードを入力してください"
+    },
+    "skills": {
+      "empty": "スキルを入力してください",
+      "maxLength": "各スキルは最大{max}文字まで入力できます",
+      "maxCount": "登録できるスキルは最大{max}件です",
+      "duplicate": "同じスキルを重複して登録することはできません",
+      "alreadyExists": "このスキルはすでに登録されています",
+      "invalid": "無効なスキルです"
+    },
+    "profile": {
+      "jobTitleMaxLength": "最大{max}文字まで入力できます",
+      "locationMaxLength": "最大{max}文字まで入力できます",
+      "bioMaxLength": "最大{max}文字まで入力できます"
+    }
+  }
+}

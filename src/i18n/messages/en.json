@@ -1,0 +1,110 @@
+{
+  "common": {
+    "language": "Language"
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Continue building your knowledge graph",
+      "email": "Email",
+      "password": "Password",
+      "remember": "Remember me",
+      "forgotPassword": "Forgot password?",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account?",
+      "signUp": "Create account"
+    },
+    "signup": {
+      "title": "Create your Workspace",
+      "subtitle": "Start building your knowledge graph",
+      "name": "Full Name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "submit": "Create Account",
+      "hasAccount": "Already have an account?",
+    "login": "Sign in"
+    },
+    "common": {
+      "or": "OR"
+    },
+    "placeholders": {
+      "email": "you@example.com",
+      "name": "Your name",
+      "password": "Create a password",
+      "confirmPassword": "Confirm your password"
+    },
+    "social": {
+      "github": "Continue with GitHub",
+      "google": "Continue with Google"
+    },
+    "messages": {
+      "loginSuccess": "Welcome back!",
+      "loginFailed": "Login failed",
+      "accountCreated": "Account created successfully",
+      "otpSent": "A verification code was sent",
+      "otpResent": "A new verification code was sent",
+      "otpSendFailed": "Unable to send verification code",
+      "emailVerifyFailed": "Email verification failed",
+      "signupFailed": "Signup failed. Please try again"
+    },
+    "marketing": {
+      "titlePrefix": "See how your stack",
+      "titleAccent": "connects.",
+      "description": "TechGraph turns scattered docs, frameworks, and half-remembered notes into one living map of everything you know.",
+      "nodesMappedDaily": "NODES MAPPED DAILY",
+      "frameworksIndexed": "FRAMEWORKS INDEXED",
+      "devsOnTechGraph": "DEVS ON TECHGRAPH"
+    },
+    "otp": {
+      "title": "Verify your email",
+      "description": "Enter the six-digit code sent to {email}",
+      "verifyEmail": "Verify email",
+      "verificationCode": "Email verification code",
+      "digit": "Digit {number}",
+      "changeEmail": "Change email",
+      "didNotReceive": "Didn't receive your code?",
+      "resendIn": "Resend in {seconds}s",
+      "resending": "Resending...",
+      "resendNow": "Resend now"
+    }
+  },
+  "validation": {
+    "name": {
+      "min": "Enter minimum 3 character",
+      "max": "Maximum 100 character is allowed",
+      "lettersOnly": "Only alphabets are allowed"
+    },
+    "email": {
+      "invalid": "Enter a valid email address"
+    },
+    "password": {
+      "required": "Password cannot be empty",
+      "requirements": "At least 8 characters, including uppercase, lowercase, and a number.",
+      "min": "Password contain minimum 8 characters",
+      "lowercase": "Password contain minimum 1 lowercase character",
+      "uppercase": "Password contain minimum 1 uppercase character",
+      "number": "Password contain minimum 1 number"
+    },
+    "confirmPassword": {
+      "required": "Confirm password cannot be empty",
+      "mismatch": "Passwords do not match"
+    },
+    "currentPassword": {
+      "required": "Enter your current password"
+    },
+    "skills": {
+      "empty": "Skill cannot be empty",
+      "maxLength": "Maximum {max} characters per skill",
+      "maxCount": "Maximum {max} skills allowed",
+      "duplicate": "Duplicate skills are not allowed",
+      "alreadyExists": "Skill already exists",
+      "invalid": "Invalid skills"
+    },
+    "profile": {
+      "jobTitleMaxLength": "Maximum {max} characters allowed",
+      "locationMaxLength": "Maximum {max} characters allowed",
+      "bioMaxLength": "Maximum {max} characters allowed"
+    }
+  }
+}

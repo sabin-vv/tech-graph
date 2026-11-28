@@ -1,0 +1,108 @@
+{
+  "common": {
+    "language": "Langue"
+  },
+  "auth": {
+    "login": {
+      "title": "Bon retour parmi nous",
+      "subtitle": "Continuez à construire votre graphe de connaissances",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "remember": "Se souvenir de moi",
+      "forgotPassword": "Mot de passe oublié ?",
+      "submit": "Se connecter",
+      "noAccount": "Vous n'avez pas de compte ?",
+      "signUp": "Créer un compte"
+    },
+    "signup": {
+      "title": "Créez votre espace de travail",
+      "subtitle": "Commencez à construire votre graphe de connaissances",
+      "name": "Nom complet",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "confirmPassword": "Confirmer le mot de passe",
+      "submit": "Créer un compte",
+      "hasAccount": "Vous avez déjà un compte ?",
+      "login": "Se connecter"
+    },
+    "common": { "or": "OU" },
+    "placeholders": {
+      "email": "nom@exemple.fr",
+      "name": "Votre nom",
+      "password": "Créez un mot de passe",
+      "confirmPassword": "Confirmez votre mot de passe"
+    },
+    "social": {
+      "github": "Continuer avec GitHub",
+      "google": "Continuer avec Google"
+    },
+    "messages": {
+      "loginSuccess": "Bon retour parmi nous !",
+      "loginFailed": "Échec de la connexion",
+      "accountCreated": "Compte créé avec succès",
+      "otpSent": "Un code de vérification a été envoyé",
+      "otpResent": "Un nouveau code de vérification a été envoyé",
+      "otpSendFailed": "Impossible d'envoyer le code de vérification",
+      "emailVerifyFailed": "Échec de la vérification de l'e-mail",
+      "signupFailed": "Échec de l'inscription. Veuillez réessayer"
+    },
+    "marketing": {
+      "titlePrefix": "Découvrez comment votre stack",
+      "titleAccent": "se connecte.",
+      "description": "TechGraph transforme vos documents, frameworks et notes dispersés en une carte vivante de tout ce que vous connaissez.",
+      "nodesMappedDaily": "NŒUDS CARTOGRAPHIÉS PAR JOUR",
+      "frameworksIndexed": "FRAMEWORKS INDEXÉS",
+      "devsOnTechGraph": "DÉVELOPPEURS SUR TECHGRAPH"
+    },
+    "otp": {
+      "title": "Vérifiez votre e-mail",
+      "description": "Saisissez le code à six chiffres envoyé à {email}",
+      "verifyEmail": "Vérifier l'e-mail",
+      "verificationCode": "Code de vérification de l'e-mail",
+      "digit": "Chiffre {number}",
+      "changeEmail": "Modifier l'e-mail",
+      "didNotReceive": "Vous n'avez pas reçu le code ?",
+      "resendIn": "Renvoyer dans {seconds}s",
+      "resending": "Renvoi en cours...",
+      "resendNow": "Renvoyer maintenant"
+    }
+  },
+  "validation": {
+    "name": {
+      "min": "Saisissez au moins 3 caractères",
+      "max": "100 caractères maximum sont autorisés",
+      "lettersOnly": "Seules les lettres sont autorisées"
+    },
+    "email": {
+      "invalid": "Saisissez une adresse e-mail valide"
+    },
+    "password": {
+      "required": "Le mot de passe ne peut pas être vide",
+      "requirements": "Au moins 8 caractères, avec une majuscule, une minuscule et un chiffre.",
+      "min": "Le mot de passe doit contenir au moins 8 caractères",
+      "lowercase": "Le mot de passe doit contenir au moins une lettre minuscule",
+      "uppercase": "Le mot de passe doit contenir au moins une lettre majuscule",
+      "number": "Le mot de passe doit contenir au moins un chiffre"
+    },
+    "confirmPassword": {
+      "required": "Veuillez confirmer votre mot de passe",
+      "mismatch": "Les mots de passe ne correspondent pas"
+    },
+    "currentPassword": {
+      "required": "Saisissez votre mot de passe actuel"
+    },
+    "skills": {
+      "empty": "La compétence ne peut pas être vide",
+      "maxLength": "Maximum {max} caractères par compétence",
+      "maxCount": "Maximum {max} compétences autorisées",
+      "duplicate": "Les compétences en double ne sont pas autorisées",
+      "alreadyExists": "Cette compétence existe déjà",
+      "invalid": "Compétences non valides"
+    },
+    "profile": {
+      "jobTitleMaxLength": "Maximum {max} caractères autorisés",
+      "locationMaxLength": "Maximum {max} caractères autorisés",
+      "bioMaxLength": "Maximum {max} caractères autorisés"
+    }
+  }
+}
