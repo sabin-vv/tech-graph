@@ -2,6 +2,50 @@
   "common": {
     "language": "Idioma"
   },
+  "nav": {
+    "features": "Funciones",
+    "howItWorks": "Cómo funciona",
+    "explore": "Explorar",
+    "signIn": "Iniciar sesión",
+    "getStarted": "Comenzar",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  },
+  "home": {
+    "hero": {
+      "badge": "Grafo de conocimiento personal para desarrolladores",
+      "titlePrefix": "Tu conocimiento técnico,",
+      "titleAccent": " conectado.",
+      "description": "Organiza tecnologías y conceptos, conecta ideas relacionadas y explora cómo todo encaja en un grafo de conocimiento visual.",
+      "getStarted": "Comenzar",
+      "exploreDemo": "Explorar demo"
+    },
+    "features": {
+      "title": "Todo lo que aprendes, conectado.",
+      "description": "Construye un sistema de conocimiento personal que conecta las tecnologías, conceptos y recursos que encuentres como desarrollador.",
+      "organizeTitle": "Organiza tu conocimiento",
+      "organizeDescription": "Captura tecnologías, conceptos, bibliotecas y herramientas.",
+      "connectionsTitle": "Crea conexiones",
+      "connectionsDescription": "Define relaciones significativas entre tus elementos de conocimiento.",
+      "discoverTitle": "Explora y descubre",
+      "discoverDescription": "Navega por tu conocimiento y observa el panorama completo."
+    },
+    "steps": {
+      "titlePrefix": "Construye tu grafo de conocimiento en",
+      "titleAccent": " tres pasos.",
+      "addTitle": "Añade conocimiento",
+      "addDescription": "Crea elementos de conocimiento sobre tecnologías y conceptos.",
+      "connectTitle": "Conecta ideas",
+      "connectDescription": "Enlaza conocimientos relacionados con relaciones significativas.",
+      "exploreTitle": "Explora el grafo",
+      "exploreDescription": "Navega y descubre cómo se conecta tu conocimiento."
+    },
+    "cta": {
+      "title": "Convierte lo que aprendes en conocimiento conectado.",
+      "description": "Construye un mapa visual y estructurado de tus tecnologías, conceptos, herramientas y más.",
+      "getStarted": "Comenzar"
+    }
+  },
   "auth": {
     "login": {
       "title": "Willkommen zurück",

@@ -2,6 +2,50 @@
   "common": {
     "language": "Langue"
   },
+  "nav": {
+    "features": "Fonctionnalités",
+    "howItWorks": "Comment ça marche",
+    "explore": "Explorer",
+    "signIn": "Se connecter",
+    "getStarted": "Commencer",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
+  },
+  "home": {
+    "hero": {
+      "badge": "Graphe de connaissances personnel pour développeurs",
+      "titlePrefix": "Vos connaissances techniques,",
+      "titleAccent": " connectées.",
+      "description": "Organisez technologies et concepts, reliez les idées connexes et explorez comment tout s'imbrique dans un graphe de connaissances visuel.",
+      "getStarted": "Commencer",
+      "exploreDemo": "Essayer la démo"
+    },
+    "features": {
+      "title": "Tout ce que vous apprenez, connecté.",
+      "description": "Construisez un système de connaissances personnel qui relie les technologies, concepts et ressources que vous rencontrez en tant que développeur.",
+      "organizeTitle": "Organisez vos connaissances",
+      "organizeDescription": "Capturez technologies, concepts, bibliothèques et outils.",
+      "connectionsTitle": "Créez des connexions",
+      "connectionsDescription": "Définissez des relations significatives entre vos éléments de connaissances.",
+      "discoverTitle": "Explorez et découvrez",
+      "discoverDescription": "Parcourez vos connaissances et visualisez l'ensemble."
+    },
+    "steps": {
+      "titlePrefix": "Construisez votre graphe de connaissances en",
+      "titleAccent": " trois étapes.",
+      "addTitle": "Ajoutez des connaissances",
+      "addDescription": "Créez des éléments de connaissances pour les technologies et les concepts.",
+      "connectTitle": "Reliez les idées",
+      "connectDescription": "Liez les connaissances liées par des relations significatives.",
+      "exploreTitle": "Explorez le graphe",
+      "exploreDescription": "Naviguez et découvrez comment vos connaissances sont reliées."
+    },
+    "cta": {
+      "title": "Transformez ce que vous apprenez en connaissances connectées.",
+      "description": "Construisez une carte visuelle structurée de vos technologies, concepts, outils et plus encore.",
+      "getStarted": "Commencer"
+    }
+  },
   "auth": {
     "login": {
       "title": "Bon retour parmi nous",

@@ -2,6 +2,50 @@
   "common": {
     "language": "言語"
   },
+  "nav": {
+    "features": "機能",
+    "howItWorks": "仕組み",
+    "explore": "探索",
+    "signIn": "ログイン",
+    "getStarted": "始める",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる"
+  },
+  "home": {
+    "hero": {
+      "badge": "開発者のための個人ナレッジグラフ",
+      "titlePrefix": "あなたの技術知識、",
+      "titleAccent": "つながる。",
+      "description": "技術や概念を整理し、関連するアイデアを結び、すべてがひとつのビジュアルなナレッジグラフの中でどう繋がるかを探索しましょう。",
+      "getStarted": "始める",
+      "exploreDemo": "デモを見る"
+    },
+    "features": {
+      "title": "学んだすべてを、つなげる。",
+      "description": "開発者として出会う技術・概念・リソースをつなぐ、個人の知識システムを構築しましょう。",
+      "organizeTitle": "知識を整理する",
+      "organizeDescription": "技術、概念、ライブラリ、ツールを記録します。",
+      "connectionsTitle": "つながりを作る",
+      "connectionsDescription": "知識項目の間に意味のある関係を定義します。",
+      "discoverTitle": "探索して発見する",
+      "discoverDescription": "自分の知識をナビゲートし、全体像をつかみます。"
+    },
+    "steps": {
+      "titlePrefix": "ナレッジグラフを",
+      "titleAccent": "3ステップで構築する。",
+      "addTitle": "知識を追加",
+      "addDescription": "技術や概念のナレッジ項目を作成します。",
+      "connectTitle": "アイデアを接続",
+      "connectDescription": "関連する知識を意味のある関係でリンクします。",
+      "exploreTitle": "グラフを探索",
+      "exploreDescription": "知識がどう繋がっているかをナビゲートして発見します。"
+    },
+    "cta": {
+      "title": "学んだものを、つながった知識に。",
+      "description": "技術・概念・ツールなどの構造化されたビジュアルマップを構築しましょう。",
+      "getStarted": "始める"
+    }
+  },
   "auth": {
     "login": {
       "title": "おかえりなさい",

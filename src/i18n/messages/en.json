@@ -2,6 +2,50 @@
   "common": {
     "language": "Language"
   },
+  "nav": {
+    "features": "Features",
+    "howItWorks": "How it works",
+    "explore": "Explore",
+    "signIn": "Sign in",
+    "getStarted": "Get started",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "home": {
+    "hero": {
+      "badge": "Personal knowledge graph for developer",
+      "titlePrefix": "Your technical knowledge,",
+      "titleAccent": " connected.",
+      "description": "Organize technologies and concepts, connect related ideas and explore how everything fits in one visual knowledge graph.",
+      "getStarted": "Get started",
+      "exploreDemo": "Explore demo"
+    },
+    "features": {
+      "title": "Everything you learn, connected.",
+      "description": "Build a personal knowledge system that connects the technologies, concepts, and resources you encounter as a developer.",
+      "organizeTitle": "Organize knowledge",
+      "organizeDescription": "Capture technologies, concepts, libraries and tools.",
+      "connectionsTitle": "Build connections",
+      "connectionsDescription": "Define meaningful relationships between knowledge items.",
+      "discoverTitle": "Explore & discover",
+      "discoverDescription": "Navigate your knowledge and see the bigger picture."
+    },
+    "steps": {
+      "titlePrefix": "Build your knowledge graph in",
+      "titleAccent": " three steps.",
+      "addTitle": "Add knowledge",
+      "addDescription": "Create knowledge items for technologies and concepts.",
+      "connectTitle": "Connect ideas",
+      "connectDescription": "Link related knowledge with meaningful relationships.",
+      "exploreTitle": "Explore the graph",
+      "exploreDescription": "Navigate and discover how your knowledge is connected."
+    },
+    "cta": {
+      "title": "Turn what you learn into connected knowledge.",
+      "description": "Build a structured, visual map of your technologies, concepts, tools and more.",
+      "getStarted": "Get started"
+    }
+  },
   "auth": {
     "login": {
       "title": "Welcome back",

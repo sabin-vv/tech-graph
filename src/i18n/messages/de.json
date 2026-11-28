@@ -2,6 +2,50 @@
   "common": {
     "language": "Sprache"
   },
+  "nav": {
+    "features": "Funktionen",
+    "howItWorks": "So funktioniert's",
+    "explore": "Entdecken",
+    "signIn": "Anmelden",
+    "getStarted": "Loslegen",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen"
+  },
+  "home": {
+    "hero": {
+      "badge": "Persönlicher Wissensgraph für Entwickler",
+      "titlePrefix": "Dein technisches Wissen,",
+      "titleAccent": " verbunden.",
+      "description": "Organisiere Technologien und Konzepte, verbinde verwandte Ideen und entdecke, wie alles in einen visuellen Wissensgraph passt.",
+      "getStarted": "Loslegen",
+      "exploreDemo": "Demo ansehen"
+    },
+    "features": {
+      "title": "Alles, was du lernst, verbunden.",
+      "description": "Baue ein persönliches Wissenssystem, das die Technologien, Konzepte und Ressourcen verbindet, denen du als Entwickler begegnest.",
+      "organizeTitle": "Wissen organisieren",
+      "organizeDescription": "Erfasse Technologien, Konzepte, Bibliotheken und Tools.",
+      "connectionsTitle": "Verbindungen herstellen",
+      "connectionsDescription": "Definiere bedeutungsvolle Beziehungen zwischen deinen Wissenseinträgen.",
+      "discoverTitle": "Entdecken & erkunden",
+      "discoverDescription": "Navigiere durch dein Wissen und erkenne das große Ganze."
+    },
+    "steps": {
+      "titlePrefix": "Baue deinen Wissensgraph in",
+      "titleAccent": " drei Schritten.",
+      "addTitle": "Wissen hinzufügen",
+      "addDescription": "Erstelle Wissenseinträge für Technologien und Konzepte.",
+      "connectTitle": "Ideen verbinden",
+      "connectDescription": "Verknüpfe verwandtes Wissen mit bedeutungsvollen Beziehungen.",
+      "exploreTitle": "Graph erkunden",
+      "exploreDescription": "Navigiere und entdecke, wie dein Wissen zusammenhängt."
+    },
+    "cta": {
+      "title": "Mache aus dem, was du lernst, verbundenes Wissen.",
+      "description": "Erstelle eine strukturierte visuelle Karte deiner Technologien, Konzepte, Tools und mehr.",
+      "getStarted": "Loslegen"
+    }
+  },
   "auth": {
     "login": {
       "title": "Willkommen zurück",
