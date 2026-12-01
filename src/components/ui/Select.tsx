@@ -1,6 +1,7 @@
 "use client"
 
 import { Check,ChevronDown } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { forwardRef, ReactNode,useEffect, useRef, useState } from "react"
 
 export interface SelectOption {
@@ -28,7 +29,7 @@ const Select = forwardRef<HTMLButtonElement, SelectProps>(
       error,
       helperText,
       options = [],
-      placeholder = "Select an option",
+      placeholder,
       value,
       onChange,
       className = "",
@@ -38,6 +39,7 @@ const Select = forwardRef<HTMLButtonElement, SelectProps>(
     },
     ref,
   ) => {
+    const t = useTranslations("common.ui")
     const inputId = id || label?.toLowerCase().replace(/\s+/g, "-")
     const [open, setOpen] = useState(false)
     const containerRef = useRef<HTMLDivElement>(null)
@@ -110,7 +112,7 @@ const Select = forwardRef<HTMLButtonElement, SelectProps>(
               </div>
             )}
             <span className={selectedOption ? "" : "text-text-muted"}>
-              {selectedOption ? selectedOption.label : placeholder}
+              {selectedOption ? selectedOption.label : placeholder ?? t("selectOption")}
             </span>
             <ChevronDown
               className={`text-text-secondary h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}

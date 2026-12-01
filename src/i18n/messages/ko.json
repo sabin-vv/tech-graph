@@ -1,6 +1,18 @@
 {
   "common": {
-    "language": "언어"
+    "language": "언어",
+    "ui": {
+      "closeDialog": "대화 상자 닫기",
+      "showPassword": "비밀번호 표시",
+      "hidePassword": "비밀번호 숨기기",
+      "search": "검색...",
+      "clearSearch": "검색 지우기",
+      "removeSelected": "{value} 삭제",
+      "selectOption": "옵션 선택",
+      "loading": "로드 중...",
+      "noSuggestions": "추천 항목 없음",
+      "suggestionsError": "추천 항목을 불러오지 못했습니다"
+    }
   },
   "nav": {
     "features": "기능",

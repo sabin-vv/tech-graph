@@ -1,6 +1,7 @@
 "use client"
 
 import { Loader2,Search, X } from "lucide-react"
+import { useTranslations } from "next-intl"
 import {
   forwardRef,
   InputHTMLAttributes,
@@ -33,7 +34,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
       onRemoveSelected,
       onClear,
       fetchSuggestions,
-      placeholder = "Search...",
+      placeholder,
       debounceMs = 300,
       className = "",
       disabled,
@@ -41,6 +42,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
     },
     ref,
   ) => {
+    const t = useTranslations("common.ui")
     const [internalValue, setInternalValue] = useState<string>("")
     const [selected, setSelected] = useState<string>("")
     const [suggestions, setSuggestions] = useState<string[]>([])
@@ -122,7 +124,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
           }
         } catch {
           if (!controller.signal.aborted) {
-            setError("Failed to fetch suggestions")
+            setError(t("suggestionsError"))
             setSuggestions([])
             setOpen(true)
           }
@@ -138,7 +140,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
           clearTimeout(debounceRef.current)
         }
       }
-    }, [value, fetchSuggestions, debounceMs])
+    }, [value, fetchSuggestions, debounceMs, t])
 
     useEffect(() => {
       const handleClickOutside = (event: MouseEvent) => {
@@ -166,7 +168,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
                 type="button"
                 onClick={handleRemoveSelected}
                 className="text-text-secondary hover:text-foreground cursor-pointer rounded p-0.5 transition-colors"
-                aria-label={`Remove ${selected}`}
+                aria-label={t("removeSelected", { value: selected })}
               >
                 <X className="h-3 w-3" />
               </button>
@@ -186,7 +188,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
             onFocus={() => {
               if (suggestions.length > 0) setOpen(true)
             }}
-            placeholder={placeholder}
+            placeholder={placeholder ?? t("search")}
             disabled={disabled}
             className="border-border bg-background-secondary text-foreground placeholder:text-text-muted focus:border-primary focus:ring-primary h-10 w-full rounded-md border py-2 pr-10 pl-10 text-sm shadow-sm transition-colors duration-150 focus:ring-2 focus:ring-offset-0 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             {...props}
@@ -201,7 +203,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
                 type="button"
                 onClick={handleClearInput}
                 className="text-text-secondary hover:text-foreground absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded p-1 transition-colors duration-150"
-                aria-label="Clear search"
+                aria-label={t("clearSearch")}
               >
                 <X className="h-4 w-4" />
               </button>
@@ -215,7 +217,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
             >
               {loading && (
                 <li className="text-text-muted px-3 py-2 text-sm">
-                  Loading...
+                  {t("loading")}
                 </li>
               )}
               {!loading && error && (
@@ -223,7 +225,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
               )}
               {!loading && !error && suggestions.length === 0 && (
                 <li className="text-text-muted px-3 py-2 text-sm">
-                  No suggestions
+                  {t("noSuggestions")}
                 </li>
               )}
               {!loading &&

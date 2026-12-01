@@ -1,6 +1,18 @@
 {
   "common": {
-    "language": "भाषा"
+    "language": "भाषा",
+    "ui": {
+      "closeDialog": "डायलॉग बंद करें",
+      "showPassword": "पासवर्ड दिखाएँ",
+      "hidePassword": "पासवर्ड छिपाएँ",
+      "search": "खोजें...",
+      "clearSearch": "खोज साफ़ करें",
+      "removeSelected": "{value} हटाएँ",
+      "selectOption": "एक विकल्प चुनें",
+      "loading": "लोड हो रहा है...",
+      "noSuggestions": "कोई सुझाव नहीं",
+      "suggestionsError": "सुझाव प्राप्त नहीं किए जा सके"
+    }
   },
   "nav": {
     "features": "विशेषताएँ",

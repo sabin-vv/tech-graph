@@ -1,6 +1,7 @@
 "use client"
 
 import { Eye, EyeOff } from "lucide-react"
+import { useTranslations } from "next-intl"
 import {
   forwardRef,
   InputHTMLAttributes,
@@ -23,6 +24,7 @@ const Password = forwardRef<HTMLInputElement, PasswordProps>(
     { label, error, helperText, className = "", id, disabled, ...props },
     forwardedRef,
   ) => {
+    const t = useTranslations("common.ui")
     const { ref: fieldRef, ...inputProps } = props as {
       ref?: React.Ref<HTMLInputElement>
     }
@@ -76,7 +78,7 @@ const Password = forwardRef<HTMLInputElement, PasswordProps>(
             type="button"
             onClick={() => setVisible((prev) => !prev)}
             disabled={disabled}
-            aria-label="Show password"
+            aria-label={visible ? t("hidePassword") : t("showPassword")}
             aria-pressed={visible}
             className="text-text-muted hover:text-text-secondary absolute top-0 right-0 flex h-10 w-10 cursor-pointer items-center justify-center transition-colors disabled:cursor-not-allowed"
           >

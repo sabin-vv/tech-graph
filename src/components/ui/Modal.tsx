@@ -1,6 +1,7 @@
 "use client"
 
 import { X } from "lucide-react"
+import { useTranslations } from "next-intl"
 import type { ReactNode } from "react"
 import { useEffect, useId, useRef } from "react"
 
@@ -39,6 +40,7 @@ const Modal = ({
   showCloseButton = true,
   className = "",
 }: ModalProps) => {
+  const t = useTranslations("common.ui")
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const descriptionId = useId()
@@ -89,7 +91,7 @@ const Modal = ({
               type="button"
               variant="ghost"
               size="sm"
-              aria-label="Close dialog"
+              aria-label={t("closeDialog")}
               onClick={onClose}
               className="shrink-0 px-2"
             >

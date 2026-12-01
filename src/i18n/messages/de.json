@@ -1,6 +1,18 @@
 {
   "common": {
-    "language": "Sprache"
+    "language": "Sprache",
+    "ui": {
+      "closeDialog": "Dialog schließen",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort ausblenden",
+      "search": "Suchen...",
+      "clearSearch": "Suche löschen",
+      "removeSelected": "{value} entfernen",
+      "selectOption": "Option auswählen",
+      "loading": "Wird geladen...",
+      "noSuggestions": "Keine Vorschläge",
+      "suggestionsError": "Vorschläge konnten nicht geladen werden"
+    }
   },
   "nav": {
     "features": "Funktionen",

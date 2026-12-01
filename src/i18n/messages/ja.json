@@ -1,6 +1,18 @@
 {
   "common": {
-    "language": "言語"
+    "language": "言語",
+    "ui": {
+      "closeDialog": "ダイアログを閉じる",
+      "showPassword": "パスワードを表示",
+      "hidePassword": "パスワードを非表示",
+      "search": "検索...",
+      "clearSearch": "検索をクリア",
+      "removeSelected": "{value}を削除",
+      "selectOption": "オプションを選択",
+      "loading": "読み込み中...",
+      "noSuggestions": "候補がありません",
+      "suggestionsError": "候補を取得できませんでした"
+    }
   },
   "nav": {
     "features": "機能",

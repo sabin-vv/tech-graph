@@ -1,6 +1,18 @@
 {
   "common": {
-    "language": "Language"
+    "language": "Language",
+    "ui": {
+      "closeDialog": "Close dialog",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "search": "Search...",
+      "clearSearch": "Clear search",
+      "removeSelected": "Remove {value}",
+      "selectOption": "Select an option",
+      "loading": "Loading...",
+      "noSuggestions": "No suggestions",
+      "suggestionsError": "Failed to fetch suggestions"
+    }
   },
   "nav": {
     "features": "Features",
