@@ -23,6 +23,39 @@
     "openMenu": "メニューを開く",
     "closeMenu": "メニューを閉じる"
   },
+  "explore": {
+    "title": "ナレッジを探索",
+    "description": "コレクション内のナレッジを検索して探索します",
+    "searchLabel": "ナレッジを検索",
+    "searchPlaceholder": "技術、概念を検索...",
+    "sortLabel": "並べ替え",
+    "typeLabel": "種類",
+    "tagLabel": "タグ",
+    "allTags": "すべてのタグ",
+    "activeFilters": "適用中のフィルター：",
+    "searchFilter": "検索：「{value}」",
+    "removeSearchFilter": "検索フィルターを削除：{value}",
+    "removeTypeFilter": "種類フィルターを削除：{value}",
+    "removeTagFilter": "タグフィルターを削除：{value}",
+    "clearFilters": "フィルターをクリア",
+    "loading": "ナレッジを読み込み中...",
+    "loadError": "ナレッジを読み込めませんでした",
+    "tryAgain": "再試行",
+    "empty": "ナレッジが見つかりません。コレクションの探索を始めるには項目を追加してください。",
+    "noResults": "検索とフィルターに一致する結果はありません。",
+    "types": {
+      "all": "すべての種類",
+      "technology": "技術",
+      "concept": "概念",
+      "algorithm": "アルゴリズム",
+      "database": "データベース"
+    },
+    "sort": {
+      "recentlyUpdated": "最近更新された順",
+      "titleAsc": "タイトル：AからZ",
+      "titleDesc": "タイトル：ZからA"
+    }
+  },
   "home": {
     "hero": {
       "badge": "開発者のための個人ナレッジグラフ",

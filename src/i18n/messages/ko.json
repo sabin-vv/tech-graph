@@ -23,6 +23,39 @@
     "openMenu": "메뉴 열기",
     "closeMenu": "메뉴 닫기"
   },
+  "explore": {
+    "title": "지식 탐색",
+    "description": "컬렉션의 지식을 검색하고 탐색하세요",
+    "searchLabel": "지식 검색",
+    "searchPlaceholder": "기술, 개념 검색...",
+    "sortLabel": "정렬 기준",
+    "typeLabel": "유형",
+    "tagLabel": "태그",
+    "allTags": "모든 태그",
+    "activeFilters": "활성 필터:",
+    "searchFilter": "검색: “{value}”",
+    "removeSearchFilter": "검색 필터 삭제: {value}",
+    "removeTypeFilter": "유형 필터 삭제: {value}",
+    "removeTagFilter": "태그 필터 삭제: {value}",
+    "clearFilters": "필터 지우기",
+    "loading": "지식을 불러오는 중...",
+    "loadError": "지식을 불러오지 못했습니다",
+    "tryAgain": "다시 시도",
+    "empty": "지식을 찾을 수 없습니다. 컬렉션 탐색을 시작하려면 항목을 추가하세요.",
+    "noResults": "검색 및 필터와 일치하는 결과가 없습니다.",
+    "types": {
+      "all": "모든 유형",
+      "technology": "기술",
+      "concept": "개념",
+      "algorithm": "알고리즘",
+      "database": "데이터베이스"
+    },
+    "sort": {
+      "recentlyUpdated": "최근 업데이트순",
+      "titleAsc": "제목: A부터 Z",
+      "titleDesc": "제목: Z부터 A"
+    }
+  },
   "home": {
     "hero": {
       "badge": "개발자를 위한 개인 지식 그래프",

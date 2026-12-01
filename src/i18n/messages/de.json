@@ -23,6 +23,39 @@
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen"
   },
+  "explore": {
+    "title": "Wissen erkunden",
+    "description": "Durchsuche und entdecke Wissen in deiner Sammlung",
+    "searchLabel": "Wissen durchsuchen",
+    "searchPlaceholder": "Technologien, Konzepte durchsuchen...",
+    "sortLabel": "Sortieren nach",
+    "typeLabel": "Typ",
+    "tagLabel": "Tag",
+    "allTags": "Alle Tags",
+    "activeFilters": "Aktive Filter:",
+    "searchFilter": "Suche: „{value}“",
+    "removeSearchFilter": "Suchfilter entfernen: {value}",
+    "removeTypeFilter": "Typfilter entfernen: {value}",
+    "removeTagFilter": "Tagfilter entfernen: {value}",
+    "clearFilters": "Filter löschen",
+    "loading": "Wissen wird geladen...",
+    "loadError": "Wissen konnte nicht geladen werden",
+    "tryAgain": "Erneut versuchen",
+    "empty": "Kein Wissen gefunden. Füge ein Element hinzu, um deine Sammlung zu erkunden.",
+    "noResults": "Keine Ergebnisse passen zu deiner Suche und deinen Filtern.",
+    "types": {
+      "all": "Alle Typen",
+      "technology": "Technologie",
+      "concept": "Konzept",
+      "algorithm": "Algorithmus",
+      "database": "Datenbank"
+    },
+    "sort": {
+      "recentlyUpdated": "Zuletzt aktualisiert",
+      "titleAsc": "Titel: A bis Z",
+      "titleDesc": "Titel: Z bis A"
+    }
+  },
   "home": {
     "hero": {
       "badge": "Persönlicher Wissensgraph für Entwickler",

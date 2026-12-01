@@ -23,6 +23,39 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
+  "explore": {
+    "title": "Explore Knowledge",
+    "description": "Search and discover knowledge in your collection",
+    "searchLabel": "Search knowledge",
+    "searchPlaceholder": "Search technologies, concepts...",
+    "sortLabel": "Sort by",
+    "typeLabel": "Type",
+    "tagLabel": "Tag",
+    "allTags": "All tags",
+    "activeFilters": "Active filters:",
+    "searchFilter": "Search: “{value}”",
+    "removeSearchFilter": "Remove search filter: {value}",
+    "removeTypeFilter": "Remove type filter: {value}",
+    "removeTagFilter": "Remove tag filter: {value}",
+    "clearFilters": "Clear filters",
+    "loading": "Loading knowledge...",
+    "loadError": "Unable to load knowledge",
+    "tryAgain": "Try again",
+    "empty": "No knowledge found. Add an item to start exploring your collection.",
+    "noResults": "No results match your search and filters.",
+    "types": {
+      "all": "All types",
+      "technology": "Technology",
+      "concept": "Concept",
+      "algorithm": "Algorithm",
+      "database": "Database"
+    },
+    "sort": {
+      "recentlyUpdated": "Recently updated",
+      "titleAsc": "Title: A to Z",
+      "titleDesc": "Title: Z to A"
+    }
+  },
   "home": {
     "hero": {
       "badge": "Personal knowledge graph for developer",

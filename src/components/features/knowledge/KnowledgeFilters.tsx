@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "next-intl"
+
 import Select, { type SelectOption } from "@/components/ui/Select"
 import type { KnowledgeType } from "@/generated/graphql/graphql"
 
@@ -13,14 +15,6 @@ interface KnowledgeFiltersProps {
   onTagChange: (tag: string) => void
 }
 
-const typeOptions: SelectOption[] = [
-  { label: "All types", value: "all" },
-  { label: "Technology", value: "technology" },
-  { label: "Concept", value: "concept" },
-  { label: "Algorithm", value: "algorithm" },
-  { label: "Database", value: "database" },
-]
-
 const KnowledgeFilters = ({
   type,
   tag,
@@ -28,8 +22,16 @@ const KnowledgeFilters = ({
   onTypeChange,
   onTagChange,
 }: KnowledgeFiltersProps) => {
+  const t = useTranslations("explore")
+  const typeOptions: SelectOption[] = [
+    { label: t("types.all"), value: "all" },
+    { label: t("types.technology"), value: "technology" },
+    { label: t("types.concept"), value: "concept" },
+    { label: t("types.algorithm"), value: "algorithm" },
+    { label: t("types.database"), value: "database" },
+  ]
   const tagOptions: SelectOption[] = [
-    { label: "All tags", value: "" },
+    { label: t("allTags"), value: "" },
     ...tags.map((value) => ({ label: value, value })),
   ]
 
@@ -37,7 +39,7 @@ const KnowledgeFilters = ({
     <div className="flex flex-col gap-3 sm:flex-row">
       <div className="w-full sm:w-48">
         <Select
-          label="Type"
+          label={t("typeLabel")}
           options={typeOptions}
           value={type}
           onChange={(value) => onTypeChange(value as KnowledgeTypeFilter)}
@@ -45,7 +47,7 @@ const KnowledgeFilters = ({
       </div>
       <div className="w-full sm:w-56">
         <Select
-          label="Tag"
+          label={t("tagLabel")}
           options={tagOptions}
           value={tag}
           onChange={onTagChange}

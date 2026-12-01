@@ -23,6 +23,39 @@
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú"
   },
+  "explore": {
+    "title": "Explorar conocimientos",
+    "description": "Busca y descubre conocimientos en tu colección",
+    "searchLabel": "Buscar conocimientos",
+    "searchPlaceholder": "Buscar tecnologías, conceptos...",
+    "sortLabel": "Ordenar por",
+    "typeLabel": "Tipo",
+    "tagLabel": "Etiqueta",
+    "allTags": "Todas las etiquetas",
+    "activeFilters": "Filtros activos:",
+    "searchFilter": "Búsqueda: “{value}”",
+    "removeSearchFilter": "Eliminar filtro de búsqueda: {value}",
+    "removeTypeFilter": "Eliminar filtro de tipo: {value}",
+    "removeTagFilter": "Eliminar filtro de etiqueta: {value}",
+    "clearFilters": "Borrar filtros",
+    "loading": "Cargando conocimientos...",
+    "loadError": "No se pudieron cargar los conocimientos",
+    "tryAgain": "Intentar de nuevo",
+    "empty": "No se encontraron conocimientos. Añade un elemento para empezar a explorar tu colección.",
+    "noResults": "Ningún resultado coincide con tu búsqueda y tus filtros.",
+    "types": {
+      "all": "Todos los tipos",
+      "technology": "Tecnología",
+      "concept": "Concepto",
+      "algorithm": "Algoritmo",
+      "database": "Base de datos"
+    },
+    "sort": {
+      "recentlyUpdated": "Actualizados recientemente",
+      "titleAsc": "Título: A a Z",
+      "titleDesc": "Título: Z a A"
+    }
+  },
   "home": {
     "hero": {
       "badge": "Grafo de conocimiento personal para desarrolladores",

@@ -23,6 +23,39 @@
     "openMenu": "मेनू खोलें",
     "closeMenu": "मेनू बंद करें"
   },
+  "explore": {
+    "title": "ज्ञान का अन्वेषण करें",
+    "description": "अपने संग्रह में ज्ञान खोजें और जानें",
+    "searchLabel": "ज्ञान खोजें",
+    "searchPlaceholder": "तकनीक, अवधारणाएँ खोजें...",
+    "sortLabel": "क्रमबद्ध करें",
+    "typeLabel": "प्रकार",
+    "tagLabel": "टैग",
+    "allTags": "सभी टैग",
+    "activeFilters": "सक्रिय फ़िल्टर:",
+    "searchFilter": "खोज: “{value}”",
+    "removeSearchFilter": "खोज फ़िल्टर हटाएँ: {value}",
+    "removeTypeFilter": "प्रकार फ़िल्टर हटाएँ: {value}",
+    "removeTagFilter": "टैग फ़िल्टर हटाएँ: {value}",
+    "clearFilters": "फ़िल्टर साफ़ करें",
+    "loading": "ज्ञान लोड हो रहा है...",
+    "loadError": "ज्ञान लोड नहीं किया जा सका",
+    "tryAgain": "फिर कोशिश करें",
+    "empty": "कोई ज्ञान नहीं मिला। अपने संग्रह का अन्वेषण शुरू करने के लिए एक आइटम जोड़ें।",
+    "noResults": "आपकी खोज और फ़िल्टर से कोई परिणाम मेल नहीं खाता।",
+    "types": {
+      "all": "सभी प्रकार",
+      "technology": "तकनीक",
+      "concept": "अवधारणा",
+      "algorithm": "एल्गोरिदम",
+      "database": "डेटाबेस"
+    },
+    "sort": {
+      "recentlyUpdated": "हाल ही में अपडेट किया गया",
+      "titleAsc": "शीर्षक: A से Z",
+      "titleDesc": "शीर्षक: Z से A"
+    }
+  },
   "home": {
     "hero": {
       "badge": "डेवलपर्स के लिए व्यक्तिगत ज्ञान ग्राफ़",

@@ -23,6 +23,39 @@
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu"
   },
+  "explore": {
+    "title": "Explorer les connaissances",
+    "description": "Recherchez et découvrez les connaissances de votre collection",
+    "searchLabel": "Rechercher des connaissances",
+    "searchPlaceholder": "Rechercher des technologies, concepts...",
+    "sortLabel": "Trier par",
+    "typeLabel": "Type",
+    "tagLabel": "Étiquette",
+    "allTags": "Toutes les étiquettes",
+    "activeFilters": "Filtres actifs :",
+    "searchFilter": "Recherche : « {value} »",
+    "removeSearchFilter": "Supprimer le filtre de recherche : {value}",
+    "removeTypeFilter": "Supprimer le filtre de type : {value}",
+    "removeTagFilter": "Supprimer le filtre d’étiquette : {value}",
+    "clearFilters": "Effacer les filtres",
+    "loading": "Chargement des connaissances...",
+    "loadError": "Impossible de charger les connaissances",
+    "tryAgain": "Réessayer",
+    "empty": "Aucune connaissance trouvée. Ajoutez un élément pour commencer à explorer votre collection.",
+    "noResults": "Aucun résultat ne correspond à votre recherche et à vos filtres.",
+    "types": {
+      "all": "Tous les types",
+      "technology": "Technologie",
+      "concept": "Concept",
+      "algorithm": "Algorithme",
+      "database": "Base de données"
+    },
+    "sort": {
+      "recentlyUpdated": "Récemment mis à jour",
+      "titleAsc": "Titre : A à Z",
+      "titleDesc": "Titre : Z à A"
+    }
+  },
   "home": {
     "hero": {
       "badge": "Graphe de connaissances personnel pour développeurs",
