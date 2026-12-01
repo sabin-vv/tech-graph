@@ -266,6 +266,10 @@
       "resendNow": "지금 재전송"
     }
   },
+  "profile": {
+    "loading": "프로필을 불러오는 중...", "loadError": "프로필을 불러오지 못했습니다. 다시 시도해 주세요.", "retry": "다시 시도", "avatarAlt": "{name}의 프로필 사진", "initialsAlt": "{name}의 프로필 이니셜", "changePicture": "프로필 사진 변경", "edit": "편집", "knowledgeItems": "지식 항목", "resources": "리소스", "about": "소개", "cancel": "취소", "save": "저장", "uploadingPicture": "사진 업로드 중...", "updateSuccess": "프로필이 업데이트되었습니다", "updateError": "프로필을 업데이트할 수 없습니다", "avatarPrepareError": "아바타 업로드를 준비할 수 없습니다", "avatarUploadError": "아바타를 업로드할 수 없습니다", "avatarSaveError": "아바타를 저장할 수 없습니다", "avatarSuccess": "프로필 사진이 업데이트되었습니다", "removeSkill": "{skill} 삭제", "skillLimitReached": "한도에 도달했습니다", "addSkill": "기술 추가",
+    "fields": { "name": { "label": "이름", "placeholder": "예: Sabin vv" }, "title": { "label": "직함", "placeholder": "예: 풀스택 개발자" }, "email": { "label": "이메일", "placeholder": "예: user@email.com" }, "location": { "label": "위치", "placeholder": "예: 인도" }, "bio": { "label": "소개", "placeholder": "다른 사람들에게 자신을 간단히 소개해 주세요..." }, "skills": { "label": "기술" } }
+  },
   "validation": {
     "name": {
       "min": "최소 3자 이상 입력해 주세요",

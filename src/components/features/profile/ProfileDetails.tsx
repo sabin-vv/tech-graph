@@ -2,6 +2,7 @@
 import { useQuery } from "@apollo/client/react"
 import { Camera, Mail, MapPin, Pen } from "lucide-react"
 import Image from "next/image"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 
 import Button from "@/components/ui/Button"
@@ -32,6 +33,7 @@ const StatCard = ({ label, value, loading }: StatCardProps) => (
 )
 
 const ProfileDetails = () => {
+  const t = useTranslations("profile")
   const [editForm, setEditForm] = useState<boolean>(false)
   const {
     user,
@@ -47,21 +49,21 @@ const ProfileDetails = () => {
     useQuery(GET_RESOURCES)
 
   if (userLoading) {
-    return <p className="text-text-secondary text-sm">Loading Profile...</p>
+    return <p className="text-text-secondary text-sm">{t("loading")}</p>
   }
 
   if (userError || !user) {
     return (
       <div className="flex items-center gap-3">
         <p className="text-danger text-sm">
-          Failed to load profile. Please try again.
+          {t("loadError")}
         </p>
         <Button
           variant="outline"
           size="sm"
           onClick={() => void refreshUser().catch(() => {})}
         >
-          Retry
+          {t("retry")}
         </Button>
       </div>
     )
@@ -86,7 +88,7 @@ const ProfileDetails = () => {
             <Image
               className="border-border bg-surface-elevated shrink-0 rounded-full border object-cover"
               src={user.avatarUrl}
-              alt={`${user.name}'s profile picture`}
+              alt={t("avatarAlt", { name: user.name })}
               width={96}
               height={96}
               sizes="96px"
@@ -96,7 +98,7 @@ const ProfileDetails = () => {
           ) : (
             <div
               className="border-border bg-primary-muted text-primary flex h-24 w-24 shrink-0 items-center justify-center rounded-full border text-2xl font-semibold"
-              aria-label={`${user.name}'s profile initials`}
+              aria-label={t("initialsAlt", { name: user.name })}
               role="img"
             >
               {avatarInitials}
@@ -105,8 +107,8 @@ const ProfileDetails = () => {
 
           <label
             htmlFor="avatar"
-            aria-label="Change profile picture"
-            title="Change profile picture"
+            aria-label={t("changePicture")}
+            title={t("changePicture")}
             className="border-border bg-surface-elevated text-text-secondary hover:border-primary hover:text-primary absolute right-0 bottom-0 z-10 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border transition-colors"
           >
             <Camera size={14} aria-hidden="true" />
@@ -161,7 +163,7 @@ const ProfileDetails = () => {
                 className="gap-2 self-start text-base"
               >
                 <Pen size={16} aria-hidden="true" />
-                Edit
+                {t("edit")}
               </Button>
             </div>
           </>
@@ -170,12 +172,12 @@ const ProfileDetails = () => {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
         <StatCard
-          label="Knowledge Items"
+          label={t("knowledgeItems")}
           value={knowledgeCount}
           loading={knowledgeLoading}
         />
         <StatCard
-          label="Resources"
+          label={t("resources")}
           value={resourceCount}
           loading={resourceLoading}
         />

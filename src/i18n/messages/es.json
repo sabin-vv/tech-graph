@@ -266,6 +266,11 @@
       "resendNow": "Reenviar ahora"
     }
   },
+  "profile": {
+    "loading": "Cargando perfil...", "loadError": "No se pudo cargar el perfil. Inténtalo de nuevo.", "retry": "Reintentar",
+    "avatarAlt": "Foto de perfil de {name}", "initialsAlt": "Iniciales del perfil de {name}", "changePicture": "Cambiar foto de perfil", "edit": "Editar", "knowledgeItems": "Elementos de conocimiento", "resources": "Recursos", "about": "Acerca de", "cancel": "Cancelar", "save": "Guardar", "uploadingPicture": "Subiendo imagen...", "updateSuccess": "Perfil actualizado correctamente", "updateError": "No se pudo actualizar tu perfil", "avatarPrepareError": "No se pudo preparar la carga del avatar", "avatarUploadError": "No se pudo subir el avatar", "avatarSaveError": "No se pudo guardar el avatar", "avatarSuccess": "Foto de perfil actualizada", "removeSkill": "Eliminar {skill}", "skillLimitReached": "Límite alcanzado", "addSkill": "Añadir habilidad",
+    "fields": { "name": { "label": "Nombre", "placeholder": "p. ej., Sabin vv" }, "title": { "label": "Título", "placeholder": "p. ej., desarrollador full stack" }, "email": { "label": "Correo electrónico", "placeholder": "p. ej., usuario@email.com" }, "location": { "label": "Ubicación", "placeholder": "p. ej., India" }, "bio": { "label": "Biografía", "placeholder": "Cuéntales a otros un poco sobre ti..." }, "skills": { "label": "Habilidades" } }
+  },
   "validation": {
     "name": {
       "min": "Geben Sie mindestens 3 Zeichen ein",

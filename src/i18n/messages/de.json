@@ -266,6 +266,10 @@
       "resendNow": "Jetzt erneut senden"
     }
   },
+  "profile": {
+    "loading": "Profil wird geladen...", "loadError": "Profil konnte nicht geladen werden. Bitte versuchen Sie es erneut.", "retry": "Erneut versuchen", "avatarAlt": "Profilbild von {name}", "initialsAlt": "Profilinitialen von {name}", "changePicture": "Profilbild ändern", "edit": "Bearbeiten", "knowledgeItems": "Wissenseinträge", "resources": "Ressourcen", "about": "Über mich", "cancel": "Abbrechen", "save": "Speichern", "uploadingPicture": "Bild wird hochgeladen...", "updateSuccess": "Profil erfolgreich aktualisiert", "updateError": "Profil konnte nicht aktualisiert werden", "avatarPrepareError": "Avatar-Upload konnte nicht vorbereitet werden", "avatarUploadError": "Avatar konnte nicht hochgeladen werden", "avatarSaveError": "Avatar konnte nicht gespeichert werden", "avatarSuccess": "Profilbild aktualisiert", "removeSkill": "{skill} entfernen", "skillLimitReached": "Limit erreicht", "addSkill": "Skill hinzufügen",
+    "fields": { "name": { "label": "Name", "placeholder": "z. B. Sabin vv" }, "title": { "label": "Titel", "placeholder": "z. B. Full-Stack-Entwickler" }, "email": { "label": "E-Mail", "placeholder": "z. B. nutzer@email.com" }, "location": { "label": "Ort", "placeholder": "z. B. Indien" }, "bio": { "label": "Biografie", "placeholder": "Erzählen Sie anderen etwas über sich..." }, "skills": { "label": "Fähigkeiten" } }
+  },
   "validation": {
     "name": {
       "min": "Geben Sie mindestens 3 Zeichen ein",

@@ -43,6 +43,7 @@ interface EditProfileProps {
 
 const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
   const { updateUser } = useAuth()
+  const t = useTranslations("profile")
   const validation = useTranslations("validation")
   const validationMessages = getAuthValidationMessages(validation)
   const profileSchema = createUpdateProfileSchema(validationMessages)
@@ -133,10 +134,10 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
           },
         },
       })
-      if (!data?.updateProfile) throw new Error("Unable to update your profile")
+      if (!data?.updateProfile) throw new Error(t("updateError"))
       updateUser(data.updateProfile)
       editStatus(false)
-      toast.success("Profile updated successfully")
+      toast.success(t("updateSuccess"))
     } catch (error) {
       toast.error(AppError(error).message)
     }
@@ -154,7 +155,7 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
       })
 
       const upload = uploadData?.createAvatarUploadUrl
-      if (!upload) throw new Error("Unable to prepare avatar upload")
+      if (!upload) throw new Error(t("avatarPrepareError"))
 
       const uploadResponse = await fetch(upload.uploadUrl, {
         method: "PUT",
@@ -162,18 +163,18 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
         body: file,
       })
 
-      if (!uploadResponse.ok) throw new Error("Unable to upload avatar")
+      if (!uploadResponse.ok) throw new Error(t("avatarUploadError"))
 
       const { data: confirmedData } = await confirmAvatarUpload({
         variables: { objectKey: upload.objectKey },
       })
 
       if (!confirmedData?.confirmAvatarUpload) {
-        throw new Error("Unable to save avatar")
+        throw new Error(t("avatarSaveError"))
       }
 
       updateUser(confirmedData.confirmAvatarUpload)
-      toast.success("Profile picture updated")
+      toast.success(t("avatarSuccess"))
     } catch (error) {
       toast.error(AppError(error).message)
     }
@@ -186,15 +187,15 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
-          About
+          {t("about")}
         </h1>
 
         <div className="flex gap-3">
           <Button variant="outline" onClick={() => editStatus(false)}>
-            Cancel
+            {t("cancel")}
           </Button>
           <Button type="submit" loading={profileSaving}>
-            Save
+            {t("save")}
           </Button>
         </div>
       </div>
@@ -214,38 +215,38 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
           />
           {avatarSaving && (
             <span className="text-text-muted ml-3 text-xs">
-              Uploading picture…
+              {t("uploadingPicture")}
             </span>
           )}
         </div>
 
         <Input
-          label="Name"
-          placeholder="e.g., Sabin vv"
+          label={t("fields.name.label")}
+          placeholder={t("fields.name.placeholder")}
           {...register("name")}
           error={errors.name && errors.name.message}
         />
         <Input
-          label="Title"
-          placeholder="e.g., Full stack developer"
+          label={t("fields.title.label")}
+          placeholder={t("fields.title.placeholder")}
           {...register("jobTitle")}
           error={errors.jobTitle && errors.jobTitle.message}
         />
         <Input
-          label="Email"
-          placeholder="e.g., user@email.com"
+          label={t("fields.email.label")}
+          placeholder={t("fields.email.placeholder")}
           {...register("email")}
           error={errors.email && errors.email.message}
         />
         <Input
-          label="Location"
-          placeholder="e.g., India"
+          label={t("fields.location.label")}
+          placeholder={t("fields.location.placeholder")}
           {...register("location")}
           error={errors.location && errors.location.message}
         />
         <Textarea
-          label="Bio"
-          placeholder="Tell others a little about yourself..."
+          label={t("fields.bio.label")}
+          placeholder={t("fields.bio.placeholder")}
           {...register("bio")}
           error={errors.bio && errors.bio.message}
         />
@@ -255,7 +256,7 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
             htmlFor="skills"
             className="text-text-secondary mb-1 block text-sm font-medium"
           >
-            Skills
+            {t("fields.skills.label")}
           </label>
 
           <div className="border-border bg-background-secondary focus-within:ring-primary flex flex-wrap items-center gap-2 rounded-md border px-3 py-2 focus-within:ring-2 focus-within:ring-offset-0 focus-within:outline-none">
@@ -267,7 +268,7 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
                   onClick={() =>
                     setSkills(skills.filter((_, i) => i !== index))
                   }
-                  aria-label={`Remove ${skill}`}
+                  aria-label={t("removeSkill", { skill })}
                   className="hover:text-danger cursor-pointer"
                 >
                   <X size={12} aria-hidden="true" />
@@ -286,7 +287,9 @@ const EditProfile = ({ editStatus, userData }: EditProfileProps) => {
               onKeyDown={handleSkillKeyDown}
               onBlur={addSkill}
               placeholder={
-                skills.length >= MAX_SKILL_COUNT ? "Limit reached" : "Add skill"
+                skills.length >= MAX_SKILL_COUNT
+                  ? t("skillLimitReached")
+                  : t("addSkill")
               }
               disabled={skills.length >= MAX_SKILL_COUNT}
               className="placeholder-text-muted min-w-24 flex-1 border-none bg-transparent text-base focus-within:outline-hidden"

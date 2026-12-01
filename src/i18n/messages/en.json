@@ -338,6 +338,38 @@
       "resendNow": "Resend now"
     }
   },
+  "profile": {
+    "loading": "Loading profile...",
+    "loadError": "Failed to load profile. Please try again.",
+    "retry": "Retry",
+    "avatarAlt": "{name}'s profile picture",
+    "initialsAlt": "{name}'s profile initials",
+    "changePicture": "Change profile picture",
+    "edit": "Edit",
+    "knowledgeItems": "Knowledge Items",
+    "resources": "Resources",
+    "about": "About",
+    "cancel": "Cancel",
+    "save": "Save",
+    "uploadingPicture": "Uploading picture...",
+    "updateSuccess": "Profile updated successfully",
+    "updateError": "Unable to update your profile",
+    "avatarPrepareError": "Unable to prepare avatar upload",
+    "avatarUploadError": "Unable to upload avatar",
+    "avatarSaveError": "Unable to save avatar",
+    "avatarSuccess": "Profile picture updated",
+    "removeSkill": "Remove {skill}",
+    "skillLimitReached": "Limit reached",
+    "addSkill": "Add skill",
+    "fields": {
+      "name": { "label": "Name", "placeholder": "e.g., Sabin vv" },
+      "title": { "label": "Title", "placeholder": "e.g., Full stack developer" },
+      "email": { "label": "Email", "placeholder": "e.g., user@email.com" },
+      "location": { "label": "Location", "placeholder": "e.g., India" },
+      "bio": { "label": "Bio", "placeholder": "Tell others a little about yourself..." },
+      "skills": { "label": "Skills" }
+    }
+  },
   "validation": {
     "name": {
       "min": "Enter minimum 3 character",
