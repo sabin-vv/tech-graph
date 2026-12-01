@@ -1,6 +1,5 @@
 "use client"
 import { LogOut, Plus, Settings } from "lucide-react"
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useTranslations } from "next-intl"
@@ -27,16 +26,8 @@ const Sidebar = () => {
   }
 
   return (
-    <div className="bg-surface border-border ml-6 flex h-full min-h-0 w-[min(13rem,calc(100vw-3rem))] flex-col justify-between overflow-y-auto rounded-lg border p-2 lg:my-6 lg:h-[calc(100dvh-3rem)]">
-      <div className="space-y-2">
-        <Image
-          src="/image/brandLogo.png"
-          alt="Logo"
-          width={160}
-          height={56}
-          className="h-auto w-full max-w-40"
-        />
-
+    <div className="bg-surface border-border flex h-full max-h-full min-h-0 w-[min(13rem,calc(100vw-3rem))] flex-col overflow-hidden rounded-lg border">
+      <div className="flex-1 min-h-0 space-y-2 overflow-y-auto p-2">
         <Link href="/knowledge/new" className="my-4 flex justify-center">
           <Button>
             <Plus size={16} />
@@ -57,7 +48,7 @@ const Sidebar = () => {
           </Link>
         ))}
       </div>
-      <div className="border-border mt-2 border-t">
+      <div className="border-border shrink-0 border-t p-2">
         <Link
           href="/settings"
           className={navLinkClass("/settings")}

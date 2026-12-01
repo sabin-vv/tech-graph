@@ -1,11 +1,12 @@
 "use client"
 
 import { Loader } from "lucide-react"
-import { type ReactNode, useEffect, useState } from "react"
+import { type ReactNode, useEffect } from "react"
 
 import { useAuth } from "@/context/AuthContext"
 import { isAuthenticationError } from "@/lib/error"
 
+import BottomNav from "./BottomNav"
 import Navbar from "./Navbar"
 import Sidebar from "./Sidebar"
 
@@ -14,7 +15,6 @@ interface DashBoardProps {
 }
 
 const DashboardLayout = ({ children }: DashBoardProps) => {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
   const { user, loading, error, refreshUser, logout } = useAuth()
 
   useEffect(() => {
@@ -62,30 +62,20 @@ const DashboardLayout = ({ children }: DashBoardProps) => {
   }
 
   return (
-    <div className="flex h-dvh w-full">
-      {sidebarOpen && (
-        <button
-          type="button"
-          aria-label="Close navigation"
-          className="fixed inset-0 z-40 cursor-default bg-black/50 lg:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
-      <div
-        className={`fixed top-22 bottom-6 left-0 z-40 w-[min(14.5rem,calc(100vw-1.5rem))] transition-transform duration-200 lg:static lg:z-auto lg:w-auto lg:translate-x-0 ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <Sidebar />
-      </div>
-      <div className="flex w-full flex-col overflow-hidden">
-        <div className="shrink-0">
-          <Navbar onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
-        </div>
-        <main className="flex flex-1 flex-col gap-5 overflow-y-auto px-6 pb-6">
+    <div className="m-3 flex h-[calc(100dvh-1.5rem)] min-h-0 flex-col gap-3 sm:m-4 sm:h-[calc(100dvh-2rem)] sm:gap-4 lg:m-6 lg:h-[calc(100dvh-3rem)] lg:gap-6">
+      <Navbar />
+
+      <div className="flex min-h-0 flex-1 overflow-hidden">
+        <aside className="hidden min-h-0 overflow-y-auto lg:block">
+          <Sidebar />
+        </aside>
+
+        <main className="min-h-0 min-w-0 flex-1 space-y-5 overflow-y-auto pb-24 lg:pb-0 lg:pl-8">
           {children}
         </main>
       </div>
+
+      <BottomNav />
     </div>
   )
 }

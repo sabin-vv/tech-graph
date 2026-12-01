@@ -1,14 +1,8 @@
 "use client"
 
 import { useQuery } from "@apollo/client/react"
-import {
-  ChevronDown,
-  ChevronRight,
-  Home,
-  LogOut,
-  Menu,
-  Search,
-} from "lucide-react"
+import { ChevronDown, ChevronRight, Home, LogOut, Search } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
@@ -19,11 +13,7 @@ import { GET_KNOWLEDGE_FOR_EXPLORE } from "@/graphql/knowledge/queries"
 
 import SearchInput from "../ui/SearchInput"
 
-type NavbarProps = {
-  onMenuClick?: () => void
-}
-
-const Navbar = ({ onMenuClick }: NavbarProps) => {
+const Navbar = () => {
   const t = useTranslations("layout")
   const [profileOpen, setProfileOpen] = useState(false)
   const profileMenuRef = useRef<HTMLDivElement>(null)
@@ -69,21 +59,20 @@ const Navbar = ({ onMenuClick }: NavbarProps) => {
   }, [profileOpen])
 
   return (
-    <header className="border-border bg-surface/80 relative z-50 mx-6 my-6 flex h-14 items-center rounded-lg border px-4 backdrop-blur sm:px-6">
-      <div className="flex w-full min-w-0 items-center justify-between gap-2 sm:gap-4">
-        <div className="flex min-w-0 flex-1 items-center gap-2">
-          <button
-            type="button"
-            onClick={onMenuClick}
-            aria-label={t("openNavigation")}
-            className="text-text-secondary hover:bg-surface-hover rounded-lg p-2 lg:hidden"
-          >
-            <Menu className="h-5 w-5" />
-          </button>
+    <header className="border-border bg-surface/80 sticky top-0 z-50 flex w-full flex-col rounded-lg border-b px-2 py-1.5 backdrop-blur sm:min-h-14 sm:flex-row sm:items-center sm:py-0">
+      <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-2 sm:flex-nowrap sm:gap-4">
+        <div className="contents sm:flex sm:min-w-0 sm:flex-1 sm:items-center sm:gap-2">
+          <Image
+            src="/image/brandLogo.png"
+            alt="Logo"
+            width={160}
+            height={56}
+            className="h-auto w-full max-w-32 sm:max-w-40"
+          />
 
           <nav
             aria-label={t("breadcrumb")}
-            className="flex min-w-0 items-center gap-1 overflow-hidden text-sm"
+            className="text-text-secondary order-3 -mx-3 mt-1 flex min-w-0 basis-full items-center gap-1 overflow-hidden px-3 py-1 text-xs sm:order-0 sm:m-0 sm:flex-none sm:basis-auto sm:p-0 sm:text-sm"
           >
             <Link
               href="/"
