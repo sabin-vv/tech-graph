@@ -94,6 +94,32 @@
       "extends": "확장"
     }
   },
+  "knowledge": {
+    "title": "내 지식",
+    "description": "컬렉션의 개념, 기술 및 아이디어를 관리하세요.",
+    "addKnowledge": "지식 추가",
+    "loading": "지식을 불러오는 중...",
+    "loadError": "지식을 불러오지 못했습니다. 다시 시도해 주세요.",
+    "tryAgain": "다시 시도",
+    "emptyTitle": "컬렉션이 비어 있습니다",
+    "emptyDescription": "첫 번째 개념, 기술 또는 아이디어를 추가해 시작하세요.",
+    "itemCount": "{count, plural, one {#개 항목} other {#개 항목}}",
+    "deleteTitle": "지식 삭제",
+    "deleteDescription": "이 지식 항목을 삭제하시겠습니까?",
+    "cancel": "취소",
+    "deleting": "삭제 중...",
+    "delete": "삭제",
+    "deleted": "지식이 성공적으로 삭제되었습니다",
+    "edit": "{title} 편집",
+    "deleteItem": "{title} 삭제",
+    "open": "{title} 열기",
+    "types": {
+      "technology": "기술",
+      "concept": "개념",
+      "algorithm": "알고리즘",
+      "database": "데이터베이스"
+    }
+  },
   "home": {
     "hero": {
       "badge": "개발자를 위한 개인 지식 그래프",

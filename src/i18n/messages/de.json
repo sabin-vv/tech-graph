@@ -94,6 +94,32 @@
       "extends": "erweitert"
     }
   },
+  "knowledge": {
+    "title": "Mein Wissen",
+    "description": "Verwalte die Konzepte, Technologien und Ideen in deiner Sammlung.",
+    "addKnowledge": "Wissen hinzufügen",
+    "loading": "Dein Wissen wird geladen...",
+    "loadError": "Dein Wissen konnte nicht geladen werden. Bitte versuche es erneut.",
+    "tryAgain": "Erneut versuchen",
+    "emptyTitle": "Deine Sammlung ist leer",
+    "emptyDescription": "Füge dein erstes Konzept, deine erste Technologie oder Idee hinzu.",
+    "itemCount": "{count, plural, one {# Element} other {# Elemente}}",
+    "deleteTitle": "Wissen löschen",
+    "deleteDescription": "Möchtest du dieses Wissenselement wirklich löschen?",
+    "cancel": "Abbrechen",
+    "deleting": "Wird gelöscht...",
+    "delete": "Löschen",
+    "deleted": "Wissen erfolgreich gelöscht",
+    "edit": "{title} bearbeiten",
+    "deleteItem": "{title} löschen",
+    "open": "{title} öffnen",
+    "types": {
+      "technology": "Technologie",
+      "concept": "Konzept",
+      "algorithm": "Algorithmus",
+      "database": "Datenbank"
+    }
+  },
   "home": {
     "hero": {
       "badge": "Persönlicher Wissensgraph für Entwickler",

@@ -94,6 +94,32 @@
       "extends": "拡張"
     }
   },
+  "knowledge": {
+    "title": "マイナレッジ",
+    "description": "コレクション内の概念、技術、アイデアを管理します。",
+    "addKnowledge": "ナレッジを追加",
+    "loading": "ナレッジを読み込み中...",
+    "loadError": "ナレッジを読み込めませんでした。もう一度お試しください。",
+    "tryAgain": "再試行",
+    "emptyTitle": "コレクションは空です",
+    "emptyDescription": "最初の概念、技術、またはアイデアを追加して始めましょう。",
+    "itemCount": "{count, plural, one {# 件} other {# 件}}",
+    "deleteTitle": "ナレッジを削除",
+    "deleteDescription": "このナレッジ項目を削除してもよろしいですか？",
+    "cancel": "キャンセル",
+    "deleting": "削除中...",
+    "delete": "削除",
+    "deleted": "ナレッジを削除しました",
+    "edit": "{title}を編集",
+    "deleteItem": "{title}を削除",
+    "open": "{title}を開く",
+    "types": {
+      "technology": "技術",
+      "concept": "概念",
+      "algorithm": "アルゴリズム",
+      "database": "データベース"
+    }
+  },
   "home": {
     "hero": {
       "badge": "開発者のための個人ナレッジグラフ",

@@ -94,6 +94,32 @@
       "extends": "extends"
     }
   },
+  "knowledge": {
+    "title": "My Knowledge",
+    "description": "Manage the concepts, technologies, and ideas in your collection.",
+    "addKnowledge": "Add knowledge",
+    "loading": "Loading your knowledge...",
+    "loadError": "Unable to load your knowledge. Please try again.",
+    "tryAgain": "Try again",
+    "emptyTitle": "Your collection is empty",
+    "emptyDescription": "Add your first concept, technology, or idea to get started.",
+    "itemCount": "{count, plural, one {# item} other {# items}}",
+    "deleteTitle": "Delete knowledge",
+    "deleteDescription": "Are you sure you want to delete this knowledge item?",
+    "cancel": "Cancel",
+    "deleting": "Deleting...",
+    "delete": "Delete",
+    "deleted": "Knowledge deleted successfully",
+    "edit": "Edit {title}",
+    "deleteItem": "Delete {title}",
+    "open": "Open {title}",
+    "types": {
+      "technology": "Technology",
+      "concept": "Concept",
+      "algorithm": "Algorithm",
+      "database": "Database"
+    }
+  },
   "home": {
     "hero": {
       "badge": "Personal knowledge graph for developer",

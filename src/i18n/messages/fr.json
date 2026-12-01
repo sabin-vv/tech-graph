@@ -94,6 +94,32 @@
       "extends": "étend"
     }
   },
+  "knowledge": {
+    "title": "Mes connaissances",
+    "description": "Gérez les concepts, technologies et idées de votre collection.",
+    "addKnowledge": "Ajouter une connaissance",
+    "loading": "Chargement de vos connaissances...",
+    "loadError": "Impossible de charger vos connaissances. Veuillez réessayer.",
+    "tryAgain": "Réessayer",
+    "emptyTitle": "Votre collection est vide",
+    "emptyDescription": "Ajoutez votre premier concept, technologie ou idée pour commencer.",
+    "itemCount": "{count, plural, one {# élément} other {# éléments}}",
+    "deleteTitle": "Supprimer la connaissance",
+    "deleteDescription": "Voulez-vous vraiment supprimer cet élément de connaissance ?",
+    "cancel": "Annuler",
+    "deleting": "Suppression...",
+    "delete": "Supprimer",
+    "deleted": "Connaissance supprimée avec succès",
+    "edit": "Modifier {title}",
+    "deleteItem": "Supprimer {title}",
+    "open": "Ouvrir {title}",
+    "types": {
+      "technology": "Technologie",
+      "concept": "Concept",
+      "algorithm": "Algorithme",
+      "database": "Base de données"
+    }
+  },
   "home": {
     "hero": {
       "badge": "Graphe de connaissances personnel pour développeurs",

@@ -7,9 +7,10 @@ import {
   Pencil,
   Trash2,
 } from "lucide-react"
-import Link from "next/link"
+import { useTranslations } from "next-intl"
 
 import type { GetKnowledgeQuery } from "@/generated/graphql/graphql"
+import { Link } from "@/i18n/navigation"
 
 type KnowledgeItem = GetKnowledgeQuery["knowledge"][number]
 
@@ -21,29 +22,25 @@ interface KnowledgeCardProps {
 
 const typeStyles: Record<
   KnowledgeItem["type"],
-  { icon: typeof Code2; label: string; accent: string; iconStyle: string }
+  { icon: typeof Code2; accent: string; iconStyle: string }
 > = {
   technology: {
     icon: Code2,
-    label: "Technology",
     accent: "bg-cyan",
     iconStyle: "bg-cyan/10 text-cyan",
   },
   concept: {
     icon: Lightbulb,
-    label: "Concept",
     accent: "bg-primary",
     iconStyle: "bg-primary/10 text-primary",
   },
   algorithm: {
     icon: Network,
-    label: "Algorithm",
     accent: "bg-yellow",
     iconStyle: "bg-yellow/10 text-yellow",
   },
   database: {
     icon: Database,
-    label: "Database",
     accent: "bg-green",
     iconStyle: "bg-green/10 text-green",
   },
@@ -54,9 +51,9 @@ const KnowledgeCard = ({
   management = false,
   onDelete,
 }: KnowledgeCardProps) => {
+  const t = useTranslations("knowledge")
   const {
     icon: TypeIcon,
-    label,
     accent,
     iconStyle,
   } = typeStyles[knowledge.type]
@@ -73,7 +70,7 @@ const KnowledgeCard = ({
                 <TypeIcon size={18} aria-hidden="true" />
               </span>
               <span className="text-text-muted pt-1 text-sm font-medium tracking-wide uppercase">
-                {label}
+                {t(`types.${knowledge.type}`)}
               </span>
             </div>
             {management && (
@@ -81,7 +78,7 @@ const KnowledgeCard = ({
                 <Link
                   href={`/knowledge/${knowledge.id}/edit`}
                   className="text-text-secondary hover:bg-background-secondary hover:text-foreground rounded-md p-1.5"
-                  aria-label={`Edit ${knowledge.title}`}
+                  aria-label={t("edit", { title: knowledge.title })}
                 >
                   <Pencil size={14} aria-hidden="true" />
                 </Link>
@@ -89,7 +86,7 @@ const KnowledgeCard = ({
                   type="button"
                   onClick={() => onDelete?.(knowledge.id)}
                   className="text-text-secondary rounded-md p-1.5 hover:bg-red-500/10 hover:text-red-400"
-                  aria-label={`Delete ${knowledge.title}`}
+                  aria-label={t("deleteItem", { title: knowledge.title })}
                 >
                   <Trash2 size={14} aria-hidden="true" />
                 </button>
@@ -128,7 +125,7 @@ const KnowledgeCard = ({
             <Link
               href={`/knowledge/${knowledge.id}`}
               className="text-text-muted hover:text-primary shrink-0 transition"
-              aria-label={`Open ${knowledge.title}`}
+              aria-label={t("open", { title: knowledge.title })}
             >
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>

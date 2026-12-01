@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery } from "@apollo/client/react"
 import { Plus } from "lucide-react"
-import Link from "next/link"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { toast } from "sonner"
 
@@ -11,12 +11,13 @@ import DashboardLayout from "@/components/layout/DashboardLayout"
 import PageHeader from "@/components/layout/PageHeader"
 import Button from "@/components/ui/Button"
 import Modal from "@/components/ui/Modal"
-import { KNOWLEDGE_MESSAGE } from "@/constants/knowledgeMessages"
 import { DELETE_KNOWLEDGE } from "@/graphql/knowledge/mutation"
 import { GET_KNOWLEDGE } from "@/graphql/knowledge/queries"
+import { Link } from "@/i18n/navigation"
 import { AppError } from "@/lib/error"
 
 const KnowledgePage = () => {
+  const t = useTranslations("knowledge")
   const { data, loading, error, refetch } = useQuery(GET_KNOWLEDGE)
   const [deleteKnowledge, { loading: deleting }] = useMutation(DELETE_KNOWLEDGE)
   const knowledge = data?.knowledge ?? []
@@ -38,7 +39,7 @@ const KnowledgePage = () => {
 
     try {
       await deleteKnowledge({ variables: { id: knowledgeToDelete } })
-      toast.success(KNOWLEDGE_MESSAGE.KNOWLEDGE_DELETED)
+      toast.success(t("deleted"))
       await refetch()
     } catch (deleteError) {
       toast.error(AppError(deleteError).message)
@@ -48,48 +49,48 @@ const KnowledgePage = () => {
   return (
     <DashboardLayout>
       <PageHeader
-        title="My Knowledge"
-        description="Manage the concepts, technologies, and ideas in your collection."
+        title={t("title")}
+        description={t("description")}
         actions={
           <Link
             href="/knowledge/new"
             className="bg-primary hover:bg-primary-hover inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-white transition-colors"
           >
             <Plus size={16} aria-hidden="true" />
-            Add knowledge
+            {t("addKnowledge")}
           </Link>
         }
       />
 
       {loading && (
         <p className="text-text-secondary" role="status">
-          Loading your knowledge...
+          {t("loading")}
         </p>
       )}
 
       {error && (
         <div className="flex flex-wrap items-center gap-3" role="alert">
           <p className="text-red-400">
-            Unable to load your knowledge. Please try again.
+            {t("loadError")}
           </p>
           <Button variant="outline" onClick={() => void refetch()}>
-            Try again
+            {t("tryAgain")}
           </Button>
         </div>
       )}
 
       {!loading && !error && knowledge.length === 0 && (
         <section className="border-border bg-surface rounded-xl border p-8 text-center">
-          <h2 className="text-lg font-semibold">Your collection is empty</h2>
+          <h2 className="text-lg font-semibold">{t("emptyTitle")}</h2>
           <p className="text-text-secondary mt-2 text-sm">
-            Add your first concept, technology, or idea to get started.
+            {t("emptyDescription")}
           </p>
           <Link
             href="/knowledge/new"
             className="bg-primary hover:bg-primary-hover mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-white transition-colors"
           >
             <Plus size={16} aria-hidden="true" />
-            Add knowledge
+            {t("addKnowledge")}
           </Link>
         </section>
       )}
@@ -97,7 +98,7 @@ const KnowledgePage = () => {
       {!loading && !error && knowledge.length > 0 && (
         <>
           <p className="text-text-secondary text-sm" aria-live="polite">
-            {knowledge.length} {knowledge.length === 1 ? "item" : "items"}
+            {t("itemCount", { count: knowledge.length })}
           </p>
           <KnowledgeCardGrid
             knowledge={knowledge}
@@ -113,11 +114,11 @@ const KnowledgePage = () => {
           setShowDeleteModal(false)
           setKnowledgeToDelete(null)
         }}
-        title="Delete knowledge"
+        title={t("deleteTitle")}
         size="sm"
       >
         <p className="text-text-secondary text-center align-middle text-sm">
-          Are you sure you want to delete this knowledge item?
+          {t("deleteDescription")}
         </p>
         <div className="mt-4 flex justify-center gap-2">
           <Button
@@ -128,7 +129,7 @@ const KnowledgePage = () => {
               setKnowledgeToDelete(null)
             }}
           >
-            Cancel
+            {t("cancel")}
           </Button>
           <Button
             type="button"
@@ -136,7 +137,7 @@ const KnowledgePage = () => {
             onClick={handleConfirmDelete}
             disabled={deleting}
           >
-            {deleting ? "Deleting..." : "Delete"}
+            {deleting ? t("deleting") : t("delete")}
           </Button>
         </div>
       </Modal>
