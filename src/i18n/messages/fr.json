@@ -56,6 +56,44 @@
       "titleDesc": "Titre : Z à A"
     }
   },
+  "graph": {
+    "title": "Graphe de connaissances",
+    "description": "Explorez les relations entre vos connaissances.",
+    "addKnowledge": "Ajouter une connaissance",
+    "loading": "Chargement du graphe de connaissances...",
+    "loadError": "Impossible de charger le graphe de connaissances.",
+    "emptyTitle": "Aucune connaissance trouvée",
+    "emptyDescription": "Créez des nœuds de connaissances pour construire votre graphe.",
+    "searchPlaceholder": "Rechercher des connaissances...",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "fitView": "Ajuster la vue",
+    "selectNode": "Sélectionnez un nœud pour afficher ses informations.",
+    "closeInfo": "Fermer les informations sur la connaissance",
+    "incoming": "Entrantes",
+    "outgoing": "Sortantes",
+    "overview": "Aperçu",
+    "noDescription": "Aucune description disponible.",
+    "relatedKnowledge": "Connaissances associées",
+    "viewAll": "Tout afficher",
+    "noRelatedKnowledge": "Aucune connaissance associée pour le moment.",
+    "addConnection": "Ajouter une connexion",
+    "openKnowledge": "Ouvrir la connaissance",
+    "types": {
+      "technology": "Technologie",
+      "concept": "Concept",
+      "algorithm": "Algorithme",
+      "database": "Base de données"
+    },
+    "relations": {
+      "uses": "utilise",
+      "related_to": "associé à",
+      "part_of": "fait partie de",
+      "depends_on": "dépend de",
+      "built_with": "créé avec",
+      "extends": "étend"
+    }
+  },
   "home": {
     "hero": {
       "badge": "Graphe de connaissances personnel pour développeurs",

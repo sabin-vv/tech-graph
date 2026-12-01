@@ -56,6 +56,44 @@
       "titleDesc": "タイトル：ZからA"
     }
   },
+  "graph": {
+    "title": "ナレッジグラフ",
+    "description": "ナレッジ間の関係を探索します。",
+    "addKnowledge": "ナレッジを追加",
+    "loading": "ナレッジグラフを読み込み中...",
+    "loadError": "ナレッジグラフを読み込めませんでした。",
+    "emptyTitle": "ナレッジが見つかりません",
+    "emptyDescription": "ナレッジノードを作成してグラフを構築してください。",
+    "searchPlaceholder": "ナレッジを検索...",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "fitView": "ビューに合わせる",
+    "selectNode": "情報を表示するノードを選択してください。",
+    "closeInfo": "ナレッジ情報を閉じる",
+    "incoming": "入力",
+    "outgoing": "出力",
+    "overview": "概要",
+    "noDescription": "説明はありません。",
+    "relatedKnowledge": "関連するナレッジ",
+    "viewAll": "すべて表示",
+    "noRelatedKnowledge": "関連するナレッジはまだありません。",
+    "addConnection": "接続を追加",
+    "openKnowledge": "ナレッジを開く",
+    "types": {
+      "technology": "技術",
+      "concept": "概念",
+      "algorithm": "アルゴリズム",
+      "database": "データベース"
+    },
+    "relations": {
+      "uses": "使用",
+      "related_to": "関連",
+      "part_of": "一部",
+      "depends_on": "依存",
+      "built_with": "構築",
+      "extends": "拡張"
+    }
+  },
   "home": {
     "hero": {
       "badge": "開発者のための個人ナレッジグラフ",

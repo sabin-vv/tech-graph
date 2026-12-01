@@ -56,6 +56,44 @@
       "titleDesc": "제목: Z부터 A"
     }
   },
+  "graph": {
+    "title": "지식 그래프",
+    "description": "지식 간의 관계를 탐색하세요.",
+    "addKnowledge": "지식 추가",
+    "loading": "지식 그래프를 불러오는 중...",
+    "loadError": "지식 그래프를 불러오지 못했습니다.",
+    "emptyTitle": "지식을 찾을 수 없습니다",
+    "emptyDescription": "지식 노드를 만들어 그래프를 구성하세요.",
+    "searchPlaceholder": "지식 검색...",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
+    "fitView": "화면에 맞추기",
+    "selectNode": "정보를 보려면 노드를 선택하세요.",
+    "closeInfo": "지식 정보 닫기",
+    "incoming": "들어오는 연결",
+    "outgoing": "나가는 연결",
+    "overview": "개요",
+    "noDescription": "설명이 없습니다.",
+    "relatedKnowledge": "관련 지식",
+    "viewAll": "모두 보기",
+    "noRelatedKnowledge": "아직 관련 지식이 없습니다.",
+    "addConnection": "연결 추가",
+    "openKnowledge": "지식 열기",
+    "types": {
+      "technology": "기술",
+      "concept": "개념",
+      "algorithm": "알고리즘",
+      "database": "데이터베이스"
+    },
+    "relations": {
+      "uses": "사용",
+      "related_to": "관련",
+      "part_of": "일부",
+      "depends_on": "의존",
+      "built_with": "구축",
+      "extends": "확장"
+    }
+  },
   "home": {
     "hero": {
       "badge": "개발자를 위한 개인 지식 그래프",

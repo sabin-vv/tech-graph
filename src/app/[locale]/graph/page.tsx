@@ -1,8 +1,9 @@
 "use client"
 
 import { useQuery } from "@apollo/client/react"
-import { Maximize, Minus,Plus } from "lucide-react"
+import { Maximize, Minus, Plus } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { useMemo, useRef, useState } from "react"
 
 import GraphDetailsPanel from "@/components/features/graph/GraphDetailsPanel"
@@ -17,6 +18,7 @@ import { GET_CONNECTIONS } from "@/graphql/connection/queries"
 import { GET_GRAPH_KNOWLEDGE } from "@/graphql/graph/queries"
 
 const GraphPage = () => {
+  const t = useTranslations("graph")
   const router = useRouter()
 
   const graphRef = useRef<KnowledgeGraphRef>(null)
@@ -59,11 +61,11 @@ const GraphPage = () => {
   return (
     <DashboardLayout>
       <PageHeader
-        title="Knowledge Graph"
-        description="Explore relationships between your knowledge."
+        title={t("title")}
+        description={t("description")}
         actions={
           <Button onClick={() => router.push("/knowledge/new")} size="md">
-            <Plus size={15} /> Add knowledge
+            <Plus size={15} /> {t("addKnowledge")}
           </Button>
         }
       />
@@ -71,27 +73,23 @@ const GraphPage = () => {
       <div className="relative flex-1">
         {loading && (
           <div className="border-border bg-surface flex h-full flex-1 items-center justify-center rounded-lg border">
-            <p className="text-text-secondary text-sm">
-              Loading knowledge graph...
-            </p>
+            <p className="text-text-secondary text-sm">{t("loading")}</p>
           </div>
         )}
 
         {error && (
           <div className="border-border bg-surface flex h-full flex-1 items-center justify-center rounded-lg border">
-            <p className="text-sm text-red-400">
-              Failed to load knowledge graph.
-            </p>
+            <p className="text-sm text-red-400">{t("loadError")}</p>
           </div>
         )}
 
         {!loading && !error && knowledge.length === 0 && (
           <div className="border-border bg-surface flex h-full flex-1 items-center justify-center rounded-lg border">
             <div className="text-center">
-              <h2 className="text-lg font-medium">No knowledge found</h2>
+              <h2 className="text-lg font-medium">{t("emptyTitle")}</h2>
 
               <p className="text-text-secondary mt-1 text-sm">
-                Create knowledge nodes to build your graph.
+                {t("emptyDescription")}
               </p>
             </div>
           </div>
@@ -104,7 +102,7 @@ const GraphPage = () => {
                 <SearchInput
                   value={search}
                   onChange={setSearch}
-                  placeholder="Search knowledge..."
+                  placeholder={t("searchPlaceholder")}
                   className="bg-transparent px-2 py-2 text-sm outline-none focus:outline-none focus-visible:outline-none"
                   style={{ outline: "none" }}
                 />
@@ -124,7 +122,7 @@ const GraphPage = () => {
                   type="button"
                   onClick={() => graphRef.current?.zoomIn()}
                   className="border-border bg-surface text-foreground hover:bg-background flex h-8 w-8 items-center justify-center rounded-md border shadow-sm transition"
-                  aria-label="Zoom in"
+                  aria-label={t("zoomIn")}
                 >
                   <Plus size={14} />
                 </button>
@@ -133,7 +131,7 @@ const GraphPage = () => {
                   type="button"
                   onClick={() => graphRef.current?.zoomOut()}
                   className="border-border bg-surface text-foreground hover:bg-background flex h-8 w-8 items-center justify-center rounded-md border shadow-sm transition"
-                  aria-label="Zoom out"
+                  aria-label={t("zoomOut")}
                 >
                   <Minus size={14} />
                 </button>
@@ -142,7 +140,7 @@ const GraphPage = () => {
                   type="button"
                   onClick={() => graphRef.current?.fitView()}
                   className="border-border bg-surface text-foreground hover:bg-background flex h-8 w-8 items-center justify-center rounded-md border shadow-sm transition"
-                  aria-label="Fit view"
+                  aria-label={t("fitView")}
                 >
                   <Maximize size={14} />
                 </button>

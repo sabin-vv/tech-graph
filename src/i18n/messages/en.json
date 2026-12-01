@@ -56,6 +56,44 @@
       "titleDesc": "Title: Z to A"
     }
   },
+  "graph": {
+    "title": "Knowledge Graph",
+    "description": "Explore relationships between your knowledge.",
+    "addKnowledge": "Add knowledge",
+    "loading": "Loading knowledge graph...",
+    "loadError": "Failed to load knowledge graph.",
+    "emptyTitle": "No knowledge found",
+    "emptyDescription": "Create knowledge nodes to build your graph.",
+    "searchPlaceholder": "Search knowledge...",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fitView": "Fit view",
+    "selectNode": "Select a node to view its information.",
+    "closeInfo": "Close knowledge information",
+    "incoming": "Incoming",
+    "outgoing": "Outgoing",
+    "overview": "Overview",
+    "noDescription": "No description available.",
+    "relatedKnowledge": "Related Knowledge",
+    "viewAll": "View All",
+    "noRelatedKnowledge": "No related knowledge yet.",
+    "addConnection": "Add Connection",
+    "openKnowledge": "Open Knowledge",
+    "types": {
+      "technology": "Technology",
+      "concept": "Concept",
+      "algorithm": "Algorithm",
+      "database": "Database"
+    },
+    "relations": {
+      "uses": "uses",
+      "related_to": "related to",
+      "part_of": "part of",
+      "depends_on": "depends on",
+      "built_with": "built with",
+      "extends": "extends"
+    }
+  },
   "home": {
     "hero": {
       "badge": "Personal knowledge graph for developer",

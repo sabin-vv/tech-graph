@@ -1,6 +1,7 @@
 "use client"
 
 import { ArrowRight, ExternalLink, X } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import Button from "@/components/ui/Button"
 import type { GetConnectionsQuery } from "@/generated/graphql/graphql"
@@ -20,20 +21,19 @@ interface GraphDetailsPanelProps {
   onViewKnowledge: (id: string) => void
 }
 
-const formatType = (type: GraphKnowledge["type"]) =>
-  type.charAt(0).toUpperCase() + type.slice(1)
-
 const GraphDetailsPanel = ({
   knowledge,
   connections,
   onClose,
   onViewKnowledge,
 }: GraphDetailsPanelProps) => {
+  const t = useTranslations("graph")
+
   if (!knowledge) {
     return (
       <aside className="bg-surface border-border flex min-h-64 w-full flex-1 items-center justify-center rounded-lg border p-6 text-center">
         <p className="text-text-secondary text-sm">
-          Select a node to view its information.
+          {t("selectNode")}
         </p>
       </aside>
     )
@@ -54,7 +54,7 @@ const GraphDetailsPanel = ({
   )
 
   const primaryTags =
-    knowledge.tags.length > 0 ? knowledge.tags : [formatType(knowledge.type)]
+    knowledge.tags.length > 0 ? knowledge.tags : [t(`types.${knowledge.type}`)]
 
   return (
     <aside className="bg-surface border-border flex w-full flex-col rounded-md border-l shadow-xl">
@@ -62,7 +62,7 @@ const GraphDetailsPanel = ({
         <div className="min-w-0 space-y-3">
           <div className="text-text-secondary flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] uppercase">
             <span className="bg-primary inline-block h-2 w-2 rounded-full" />
-            {formatType(knowledge.type)}
+            {t(`types.${knowledge.type}`)}
           </div>
 
           <div>
@@ -87,7 +87,7 @@ const GraphDetailsPanel = ({
           type="button"
           onClick={onClose}
           className="text-text-secondary hover:text-foreground rounded-md p-1"
-          aria-label="Close knowledge information"
+          aria-label={t("closeInfo")}
         >
           <X size={18} />
         </button>
@@ -97,7 +97,7 @@ const GraphDetailsPanel = ({
         <div className="grid grid-cols-2 gap-2">
           <div className="bg-background-secondary border-border rounded-md border p-3">
             <p className="text-text-secondary text-[10px] font-medium tracking-[0.08em] uppercase">
-              Incoming
+              {t("incoming")}
             </p>
             <p className="text-foreground mt-1 text-lg font-semibold">
               {incomingConnections.length}
@@ -106,7 +106,7 @@ const GraphDetailsPanel = ({
 
           <div className="bg-background-secondary border-border rounded-md border p-3">
             <p className="text-text-secondary text-[10px] font-medium tracking-[0.08em] uppercase">
-              Outgoing
+              {t("outgoing")}
             </p>
             <p className="text-foreground mt-1 text-lg font-semibold">
               {outgoingConnections.length}
@@ -116,31 +116,33 @@ const GraphDetailsPanel = ({
 
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-foreground text-sm font-semibold">Overview</h3>
+            <h3 className="text-foreground text-sm font-semibold">
+              {t("overview")}
+            </h3>
           </div>
 
           <p className="text-text-secondary text-sm leading-6">
-            {knowledge.description || "No description available."}
+            {knowledge.description || t("noDescription")}
           </p>
         </section>
 
         <section>
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-foreground text-sm font-semibold">
-              Related Knowledge
+              {t("relatedKnowledge")}
             </h3>
             <button
               type="button"
               onClick={() => onViewKnowledge(knowledge.id)}
               className="text-primary text-xs hover:underline"
             >
-              View All
+              {t("viewAll")}
             </button>
           </div>
 
           {relatedConnections.length === 0 ? (
             <div className="border-border bg-background-secondary text-text-secondary rounded-md border p-3 text-sm">
-              No related knowledge yet.
+              {t("noRelatedKnowledge")}
             </div>
           ) : (
             <div className="space-y-2">
@@ -167,7 +169,7 @@ const GraphDetailsPanel = ({
                           {connectedKnowledge.title}
                         </span>
                         <span className="text-text-secondary mt-0.5 block text-[10px] tracking-[0.08em] uppercase">
-                          {connection.relation.replaceAll("_", " ")}
+                          {t(`relations.${connection.relation}`)}
                         </span>
                       </span>
                     </span>
@@ -189,13 +191,13 @@ const GraphDetailsPanel = ({
             onClick={() => onViewKnowledge(knowledge.id)}
             className="w-full"
           >
-            Add Connection
+            {t("addConnection")}
           </Button>
           <Button
             onClick={() => onViewKnowledge(knowledge.id)}
             className="flex w-full items-center justify-center gap-2"
           >
-            Open Knowledge
+            {t("openKnowledge")}
             <ExternalLink size={15} />
           </Button>
         </div>

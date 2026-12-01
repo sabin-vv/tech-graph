@@ -56,6 +56,44 @@
       "titleDesc": "शीर्षक: Z से A"
     }
   },
+  "graph": {
+    "title": "ज्ञान ग्राफ",
+    "description": "अपने ज्ञान के बीच संबंधों का अन्वेषण करें।",
+    "addKnowledge": "ज्ञान जोड़ें",
+    "loading": "ज्ञान ग्राफ लोड हो रहा है...",
+    "loadError": "ज्ञान ग्राफ लोड नहीं किया जा सका।",
+    "emptyTitle": "कोई ज्ञान नहीं मिला",
+    "emptyDescription": "अपना ग्राफ बनाने के लिए ज्ञान नोड बनाएँ।",
+    "searchPlaceholder": "ज्ञान खोजें...",
+    "zoomIn": "ज़ूम इन",
+    "zoomOut": "ज़ूम आउट",
+    "fitView": "दृश्य में फिट करें",
+    "selectNode": "जानकारी देखने के लिए एक नोड चुनें।",
+    "closeInfo": "ज्ञान की जानकारी बंद करें",
+    "incoming": "आने वाले",
+    "outgoing": "जाने वाले",
+    "overview": "अवलोकन",
+    "noDescription": "कोई विवरण उपलब्ध नहीं है।",
+    "relatedKnowledge": "संबंधित ज्ञान",
+    "viewAll": "सभी देखें",
+    "noRelatedKnowledge": "अभी कोई संबंधित ज्ञान नहीं है।",
+    "addConnection": "कनेक्शन जोड़ें",
+    "openKnowledge": "ज्ञान खोलें",
+    "types": {
+      "technology": "तकनीक",
+      "concept": "अवधारणा",
+      "algorithm": "एल्गोरिदम",
+      "database": "डेटाबेस"
+    },
+    "relations": {
+      "uses": "उपयोग करता है",
+      "related_to": "से संबंधित",
+      "part_of": "का हिस्सा",
+      "depends_on": "पर निर्भर",
+      "built_with": "के साथ बनाया गया",
+      "extends": "विस्तारित करता है"
+    }
+  },
   "home": {
     "hero": {
       "badge": "डेवलपर्स के लिए व्यक्तिगत ज्ञान ग्राफ़",

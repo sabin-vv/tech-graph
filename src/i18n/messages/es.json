@@ -56,6 +56,44 @@
       "titleDesc": "Título: Z a A"
     }
   },
+  "graph": {
+    "title": "Grafo de conocimiento",
+    "description": "Explora las relaciones entre tus conocimientos.",
+    "addKnowledge": "Añadir conocimiento",
+    "loading": "Cargando el grafo de conocimiento...",
+    "loadError": "No se pudo cargar el grafo de conocimiento.",
+    "emptyTitle": "No se encontraron conocimientos",
+    "emptyDescription": "Crea nodos de conocimiento para construir tu grafo.",
+    "searchPlaceholder": "Buscar conocimientos...",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "fitView": "Ajustar vista",
+    "selectNode": "Selecciona un nodo para ver su información.",
+    "closeInfo": "Cerrar información del conocimiento",
+    "incoming": "Entrantes",
+    "outgoing": "Salientes",
+    "overview": "Resumen",
+    "noDescription": "No hay descripción disponible.",
+    "relatedKnowledge": "Conocimientos relacionados",
+    "viewAll": "Ver todos",
+    "noRelatedKnowledge": "Aún no hay conocimientos relacionados.",
+    "addConnection": "Añadir conexión",
+    "openKnowledge": "Abrir conocimiento",
+    "types": {
+      "technology": "Tecnología",
+      "concept": "Concepto",
+      "algorithm": "Algoritmo",
+      "database": "Base de datos"
+    },
+    "relations": {
+      "uses": "usa",
+      "related_to": "relacionado con",
+      "part_of": "parte de",
+      "depends_on": "depende de",
+      "built_with": "construido con",
+      "extends": "extiende"
+    }
+  },
   "home": {
     "hero": {
       "badge": "Grafo de conocimiento personal para desarrolladores",

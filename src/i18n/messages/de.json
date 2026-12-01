@@ -56,6 +56,44 @@
       "titleDesc": "Titel: Z bis A"
     }
   },
+  "graph": {
+    "title": "Wissensgraph",
+    "description": "Erkunde die Beziehungen zwischen deinem Wissen.",
+    "addKnowledge": "Wissen hinzufügen",
+    "loading": "Wissensgraph wird geladen...",
+    "loadError": "Wissensgraph konnte nicht geladen werden.",
+    "emptyTitle": "Kein Wissen gefunden",
+    "emptyDescription": "Erstelle Wissensknoten, um deinen Graphen aufzubauen.",
+    "searchPlaceholder": "Wissen durchsuchen...",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "fitView": "Ansicht anpassen",
+    "selectNode": "Wähle einen Knoten aus, um seine Informationen anzuzeigen.",
+    "closeInfo": "Wissensinformationen schließen",
+    "incoming": "Eingehend",
+    "outgoing": "Ausgehend",
+    "overview": "Übersicht",
+    "noDescription": "Keine Beschreibung verfügbar.",
+    "relatedKnowledge": "Verwandtes Wissen",
+    "viewAll": "Alle anzeigen",
+    "noRelatedKnowledge": "Noch kein verwandtes Wissen.",
+    "addConnection": "Verbindung hinzufügen",
+    "openKnowledge": "Wissen öffnen",
+    "types": {
+      "technology": "Technologie",
+      "concept": "Konzept",
+      "algorithm": "Algorithmus",
+      "database": "Datenbank"
+    },
+    "relations": {
+      "uses": "verwendet",
+      "related_to": "bezogen auf",
+      "part_of": "Teil von",
+      "depends_on": "hängt ab von",
+      "built_with": "erstellt mit",
+      "extends": "erweitert"
+    }
+  },
   "home": {
     "hero": {
       "badge": "Persönlicher Wissensgraph für Entwickler",
