@@ -28,6 +28,7 @@ const EMPTY_PASSWORD_FORM: PasswordFormValues = {
 }
 
 const PrivacyAndDataForm = () => {
+  const t = useTranslations("settings.privacy")
   const validation = useTranslations("validation")
   const validationMessages = getAuthValidationMessages(validation)
   const changePasswordSchema = createChangePasswordSchema(validationMessages)
@@ -96,18 +97,18 @@ const PrivacyAndDataForm = () => {
   return (
     <section className="border-border bg-surface rounded-xl border p-5 sm:p-6">
       <div className="mb-6">
-        <h2 className="text-lg font-semibold">Privacy &amp; data</h2>
+        <h2 className="text-lg font-semibold">{t("title")}</h2>
         <p className="text-text-secondary mt-1 text-sm">
-          Preview account security and data controls.
+          {t("description")}
         </p>
       </div>
 
       <div className="space-y-3">
         <div className="border-border flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-sm font-medium">Change password</h3>
+            <h3 className="text-sm font-medium">{t("changePassword")}</h3>
             <p className="text-text-secondary mt-1 text-sm">
-              Manage your account password.
+              {t("passwordDescription")}
             </p>
           </div>
           <Button
@@ -118,25 +119,25 @@ const PrivacyAndDataForm = () => {
               setIsPasswordModalOpen(true)
             }}
           >
-            Change Password
+            {t("changePassword")}
           </Button>
         </div>
 
         <div className="flex flex-col gap-3 rounded-lg border border-red-500/30 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-sm font-medium">
-              Delete account
+              {t("deleteAccount")}
               <span className="text-danger ml-2 rounded-md border-2 p-1 text-[12px]">
-                Danger zone
+                {t("dangerZone")}
               </span>
             </h3>
 
             <p className="text-text-secondary mt-1 text-sm">
-              Preview the account deletion warning.
+              {t("deleteDescription")}
             </p>
           </div>
           <Button type="button" variant="destructive">
-            Delete Account
+            {t("deleteAccount")}
           </Button>
         </div>
       </div>
@@ -144,14 +145,14 @@ const PrivacyAndDataForm = () => {
       <Modal
         open={isPasswordModalOpen}
         onClose={closePasswordModal}
-        title="Change password"
-        description="Enter your current password and choose a new one."
+        title={t("changePassword")}
+        description={t("passwordModalDescription")}
         size="sm"
         footer={
           <div className="flex justify-end">
             {passwordChanged ? (
               <Button type="button" onClick={closePasswordModal}>
-                Done
+                {t("done")}
               </Button>
             ) : (
               <div className="flex justify-end gap-2">
@@ -161,14 +162,14 @@ const PrivacyAndDataForm = () => {
                   onClick={closePasswordModal}
                   disabled={savingPassword}
                 >
-                  Cancel
+                  {t("cancel")}
                 </Button>
                 <Button
                   type="submit"
                   form="change-password-form"
                   loading={savingPassword}
                 >
-                  Update password
+                  {t("updatePassword")}
                 </Button>
               </div>
             )}
@@ -177,7 +178,7 @@ const PrivacyAndDataForm = () => {
       >
         {passwordChanged ? (
           <p className="text-sm text-green-400" role="status">
-            Your password has been updated.
+            {t("passwordUpdated")}
           </p>
         ) : (
           <form
@@ -186,7 +187,7 @@ const PrivacyAndDataForm = () => {
             className="space-y-4"
           >
             <Password
-              label="Current password"
+              label={t("currentPassword")}
               autoComplete="current-password"
               value={passwordValues.currentPassword}
               error={passwordErrors.currentPassword}
@@ -204,7 +205,7 @@ const PrivacyAndDataForm = () => {
               }}
             />
             <Password
-              label="New password"
+              label={t("newPassword")}
               autoComplete="new-password"
               helperText={validationMessages.password.requirements}
               value={passwordValues.newPassword}
@@ -223,7 +224,7 @@ const PrivacyAndDataForm = () => {
               }}
             />
             <Password
-              label="Confirm new password"
+              label={t("confirmPassword")}
               autoComplete="new-password"
               value={passwordValues.confirmPassword}
               error={passwordErrors.confirmPassword}

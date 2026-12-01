@@ -270,6 +270,19 @@
     "loading": "プロフィールを読み込み中...", "loadError": "プロフィールを読み込めませんでした。もう一度お試しください。", "retry": "再試行", "avatarAlt": "{name}のプロフィール画像", "initialsAlt": "{name}のプロフィールイニシャル", "changePicture": "プロフィール画像を変更", "edit": "編集", "knowledgeItems": "ナレッジ項目", "resources": "リソース", "about": "概要", "cancel": "キャンセル", "save": "保存", "uploadingPicture": "画像をアップロード中...", "updateSuccess": "プロフィールを更新しました", "updateError": "プロフィールを更新できませんでした", "avatarPrepareError": "アバターのアップロードを準備できませんでした", "avatarUploadError": "アバターをアップロードできませんでした", "avatarSaveError": "アバターを保存できませんでした", "avatarSuccess": "プロフィール画像を更新しました", "removeSkill": "{skill}を削除", "skillLimitReached": "上限に達しました", "addSkill": "スキルを追加",
     "fields": { "name": { "label": "名前", "placeholder": "例: Sabin vv" }, "title": { "label": "タイトル", "placeholder": "例: フルスタック開発者" }, "email": { "label": "メールアドレス", "placeholder": "例: user@email.com" }, "location": { "label": "場所", "placeholder": "例: インド" }, "bio": { "label": "自己紹介", "placeholder": "あなたについて少し紹介してください..." }, "skills": { "label": "スキル" } }
   },
+  "settings": {
+    "title": "Settings", "description": "Customize your TechGraph experience and knowledge workflow", "sectionsLabel": "Settings sections",
+    "nav": { "General": "General", "Appearance": "Appearance", "Notifications": "Notifications", "Privacy & Data": "Privacy & Data" },
+    "general": {
+      "title": "General preferences", "description": "Set the formats used for your TechGraph experience.", "language": "Language", "timeZone": "Time zone", "dateFormat": "Date format", "loading": "Loading account preferences...", "saved": "Preferences are saved to your account.", "reset": "Reset", "saving": "Saving...", "save": "Save changes",
+      "languages": { "en": "English", "es": "Spanish", "ko": "Korean", "ja": "Japanese", "hi": "Hindi", "fr": "French", "de": "German" },
+      "timeZones": { "local": "Use device time zone", "Asia/Kolkata": "India Standard Time (IST)", "UTC": "Coordinated Universal Time (UTC)", "America/New_York": "Eastern Time (US)", "America/Los_Angeles": "Pacific Time (US)", "Europe/London": "United Kingdom", "Europe/Berlin": "Central European Time", "Asia/Tokyo": "Japan Standard Time" },
+      "dateFormats": { "yyyy-MM-dd": "YYYY-MM-DD (2026-11-06)", "MM/dd/yyyy": "MM/DD/YYYY (11/06/2026)", "dd/MM/yyyy": "DD/MM/YYYY (06/11/2026)", "dd MMM yyyy": "DD MMM YYYY (06 Nov 2026)" }
+    },
+    "appearance": { "title": "Appearance", "description": "Preview the available theme and accent styles.", "preview": "Preview", "theme": "Interface theme", "accentColor": "Accent color", "selected": "Selected", "loading": "Loading account preferences...", "saved": "Selections are previewed here and saved to your account.", "reset": "Reset", "saving": "Saving...", "save": "Save changes", "themes": { "light": "Light", "dark": "Dark" }, "accents": { "violet": "Violet", "blue": "Blue", "teal": "Teal", "amber": "Amber" } },
+    "notifications": { "title": "Notifications", "description": "Choose which notification preferences to enable.", "inApp": { "title": "In-app notifications", "description": "Updates and activity shown inside TechGraph." }, "email": { "title": "Email notifications", "description": "Important updates sent to your email address." } },
+    "privacy": { "title": "Privacy & data", "description": "Preview account security and data controls.", "changePassword": "Change password", "passwordDescription": "Manage your account password.", "deleteAccount": "Delete account", "dangerZone": "Danger zone", "deleteDescription": "Preview the account deletion warning.", "passwordModalDescription": "Enter your current password and choose a new one.", "done": "Done", "cancel": "Cancel", "updatePassword": "Update password", "passwordUpdated": "Your password has been updated.", "currentPassword": "Current password", "newPassword": "New password", "confirmPassword": "Confirm new password" }
+  },
   "validation": {
     "name": {
       "min": "3文字以上で入力してください",

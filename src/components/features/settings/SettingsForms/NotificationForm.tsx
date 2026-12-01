@@ -1,6 +1,7 @@
 "use client"
 
 import { useMutation, useQuery } from "@apollo/client/react"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { toast } from "sonner"
 
@@ -25,19 +26,20 @@ const notificationOptions: {
 }[] = [
   {
     id: "in-app-notifications",
-    title: "In-app notifications",
-    description: "Updates and activity shown inside TechGraph.",
+    title: "inApp.title",
+    description: "inApp.description",
     field: "inAppNotifications",
   },
   {
     id: "email-notifications",
-    title: "Email notifications",
-    description: "Important updates sent to your email address.",
+    title: "email.title",
+    description: "email.description",
     field: "emailNotifications",
   },
 ]
 
 const NotificationForm = () => {
+  const t = useTranslations("settings.notifications")
   const { data, loading, error: queryError } = useQuery(USER_SETTINGS)
   const [updateUserSettings, { loading: saving }] =
     useMutation(UPDATE_USER_SETTINGS)
@@ -76,9 +78,9 @@ const NotificationForm = () => {
   return (
     <section className="border-border bg-surface rounded-xl border p-5 sm:p-6">
       <div className="mb-5">
-        <h2 className="text-lg font-semibold">Notifications</h2>
+        <h2 className="text-lg font-semibold">{t("title")}</h2>
         <p className="text-text-secondary mt-1 text-sm">
-          Choose which notification preferences to enable.
+          {t("description")}
         </p>
       </div>
 
@@ -90,9 +92,11 @@ const NotificationForm = () => {
             className="border-border hover:bg-surface-hover flex cursor-pointer items-center justify-between gap-4 rounded-lg border p-4 transition-colors"
           >
             <span>
-              <span className="block text-sm font-medium">{item.title}</span>
+              <span className="block text-sm font-medium">
+                {t(item.title as Parameters<typeof t>[0])}
+              </span>
               <span className="text-text-secondary mt-1 block text-sm">
-                {item.description}
+                {t(item.description as Parameters<typeof t>[0])}
               </span>
             </span>
             <Toggler

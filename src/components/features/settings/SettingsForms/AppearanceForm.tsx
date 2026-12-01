@@ -1,6 +1,7 @@
 "use client"
 
 import { useMutation, useQuery } from "@apollo/client/react"
+import { useTranslations } from "next-intl"
 import type { SubmitEvent } from "react"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -36,6 +37,7 @@ const accentColors = [
 ]
 
 const AppearanceForm = () => {
+  const t = useTranslations("settings.appearance")
   const { data, loading, error: queryError } = useQuery(USER_SETTINGS)
   const [updateUserSettings, { loading: saving }] =
     useMutation(UPDATE_USER_SETTINGS)
@@ -79,7 +81,6 @@ const AppearanceForm = () => {
 
   const handleCancel = () => {
     setDraftPreferences(null)
-
   }
 
   const hasChanges = draftPreferences !== null
@@ -88,19 +89,17 @@ const AppearanceForm = () => {
     <section className="border-border bg-surface rounded-xl border p-5 sm:p-6">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold">Appearance</h2>
-          <p className="text-text-secondary mt-1 text-sm">
-            Preview the available theme and accent styles.
-          </p>
+          <h2 className="text-lg font-semibold">{t("title")}</h2>
+          <p className="text-text-secondary mt-1 text-sm">{t("description")}</p>
         </div>
         <span className="border-border text-text-secondary rounded-full border px-2.5 py-1 text-xs">
-          Preview
+          {t("preview")}
         </span>
       </div>
 
       <form onSubmit={handleSave} className="space-y-6">
         <section>
-          <h3 className="mb-3 text-sm font-medium">Interface theme</h3>
+          <h3 className="mb-3 text-sm font-medium">{t("theme")}</h3>
           <div className="grid gap-3 sm:grid-cols-2">
             {themePreviews.map((theme) => (
               <button
@@ -112,7 +111,6 @@ const AppearanceForm = () => {
                     ...(current ?? preferences),
                     theme: theme.value,
                   }))
-
                 }}
                 className={`border-border hover:bg-surface-hover focus-visible:outline-primary w-full rounded-lg border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
                   selectedTheme === theme.value
@@ -137,9 +135,13 @@ const AppearanceForm = () => {
                   </div>
                 </div>
                 <div className="mt-3 flex items-center justify-between">
-                  <span className="text-sm font-medium">{theme.name}</span>
+                  <span className="text-sm font-medium">
+                    {t(`themes.${theme.value}` as Parameters<typeof t>[0])}
+                  </span>
                   {selectedTheme === theme.value && (
-                    <span className="text-primary text-xs">Selected</span>
+                    <span className="text-primary text-xs">
+                      {t("selected")}
+                    </span>
                   )}
                 </div>
               </button>
@@ -148,7 +150,7 @@ const AppearanceForm = () => {
         </section>
 
         <section>
-          <h3 className="mb-3 text-sm font-medium">Accent color</h3>
+          <h3 className="mb-3 text-sm font-medium">{t("accentColor")}</h3>
           <div className="flex flex-wrap gap-2">
             {accentColors.map((color) => (
               <button
@@ -160,7 +162,6 @@ const AppearanceForm = () => {
                     ...(current ?? preferences),
                     accentColor: color.value,
                   }))
-
                 }}
                 className={`focus-visible:outline-primary inline-flex items-center gap-2 rounded-lg border px-3 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
                   selectedAccent === color.value
@@ -172,7 +173,9 @@ const AppearanceForm = () => {
                   className={`h-4 w-4 rounded-full ${color.swatch}`}
                   aria-hidden="true"
                 />
-                <span className="text-sm">{color.name}</span>
+                <span className="text-sm">
+                  {t(`accents.${color.value}` as Parameters<typeof t>[0])}
+                </span>
               </button>
             ))}
           </div>
@@ -185,9 +188,7 @@ const AppearanceForm = () => {
               </p>
             ) : (
               <p className="text-text-muted text-xs">
-                {loading
-                  ? "Loading account preferences…"
-                  : "Selections are previewed here and saved to your account."}
+                {loading ? t("loading") : t("saved")}
               </p>
             )}
           </div>
@@ -198,10 +199,10 @@ const AppearanceForm = () => {
               onClick={handleCancel}
               disabled={!hasChanges}
             >
-              Reset
+              {t("reset")}
             </Button>
             <Button type="submit" disabled={!hasChanges || saving || loading}>
-              {saving ? "Saving…" : "Save changes"}
+              {saving ? t("saving") : t("save")}
             </Button>
           </div>
         </div>

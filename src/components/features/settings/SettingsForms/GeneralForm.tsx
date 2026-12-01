@@ -1,6 +1,7 @@
 "use client"
 
 import { useMutation, useQuery } from "@apollo/client/react"
+import { useTranslations } from "next-intl"
 import type { SubmitEvent } from "react"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -53,6 +54,7 @@ const DEFAULT_PREFERENCES: GeneralPreferences = {
 }
 
 const GeneralForm = () => {
+  const t = useTranslations("settings.general")
   const { data, loading, error: queryError } = useQuery(USER_SETTINGS)
   const [updateUserSettings, { loading: saving }] =
     useMutation(UPDATE_USER_SETTINGS)
@@ -70,6 +72,18 @@ const GeneralForm = () => {
         }
       : DEFAULT_PREFERENCES)
   const accountError = queryError ? AppError(queryError).message : ""
+  const translatedLanguageOptions = languageOptions.map((option) => ({
+    ...option,
+    label: t(`languages.${option.value}` as Parameters<typeof t>[0]),
+  }))
+  const translatedTimeZoneOptions = timeZoneOptions.map((option) => ({
+    ...option,
+    label: t(`timeZones.${option.value}` as Parameters<typeof t>[0]),
+  }))
+  const translatedDateFormatOptions = dateFormatOptions.map((option) => ({
+    ...option,
+    label: t(`dateFormats.${option.value}` as Parameters<typeof t>[0]),
+  }))
 
   const handleSave = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -99,17 +113,15 @@ const GeneralForm = () => {
   return (
     <section className="border-border bg-surface rounded-xl border p-5 sm:p-6">
       <div className="mb-6">
-        <h2 className="text-lg font-semibold">General preferences</h2>
-        <p className="text-text-secondary mt-1 text-sm">
-          Set the formats used for your TechGraph experience.
-        </p>
+        <h2 className="text-lg font-semibold">{t("title")}</h2>
+        <p className="text-text-secondary mt-1 text-sm">{t("description")}</p>
       </div>
 
       <form onSubmit={handleSave} className="space-y-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <Select
-            label="Language"
-            options={languageOptions}
+            label={t("language")}
+            options={translatedLanguageOptions}
             value={preferences.language}
             onChange={(language) => {
               setDraftPreferences((current) => ({
@@ -120,8 +132,8 @@ const GeneralForm = () => {
           />
 
           <Select
-            label="Time zone"
-            options={timeZoneOptions}
+            label={t("timeZone")}
+            options={translatedTimeZoneOptions}
             value={preferences.timeZone}
             onChange={(timeZone) => {
               setDraftPreferences((current) => ({
@@ -133,8 +145,8 @@ const GeneralForm = () => {
 
           <div className="sm:col-span-2 sm:max-w-md">
             <Select
-              label="Date format"
-              options={dateFormatOptions}
+              label={t("dateFormat")}
+              options={translatedDateFormatOptions}
               value={preferences.dateFormat}
               onChange={(dateFormat) => {
                 setDraftPreferences((current) => ({
@@ -158,9 +170,7 @@ const GeneralForm = () => {
               </p>
             ) : (
               <p className="text-text-muted text-xs">
-                {loading
-                  ? "Loading account preferences…"
-                  : "Preferences are saved to your account."}
+                {loading ? t("loading") : t("saved")}
               </p>
             )}
           </div>
@@ -171,10 +181,10 @@ const GeneralForm = () => {
               onClick={handleCancel}
               disabled={!hasChanges}
             >
-              Reset
+              {t("reset")}
             </Button>
             <Button type="submit" disabled={!hasChanges || saving}>
-              {saving ? "Saving…" : "Save changes"}
+              {saving ? t("saving") : t("save")}
             </Button>
           </div>
         </div>

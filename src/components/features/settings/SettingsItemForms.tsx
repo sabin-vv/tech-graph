@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 
 import Button from "@/components/ui/Button"
@@ -18,13 +19,14 @@ const formMap: Record<string, React.ComponentType> = {
 }
 
 const SettingsItemForms = () => {
+  const t = useTranslations("settings")
   const [selectedSection, setSelectedSection] = useState("General")
   const ActiveForm = formMap[selectedSection]
 
   return (
     <section className="min-w-0">
       <nav
-        aria-label="Settings sections"
+        aria-label={t("sectionsLabel")}
         className="border-border flex gap-1 overflow-x-auto border-b px-2"
       >
         {settingsNavItems.map((item) => (
@@ -42,7 +44,7 @@ const SettingsItemForms = () => {
             }`}
           >
             <item.icon size={18} aria-hidden="true" />
-            {item.title}
+            {t(`nav.${item.title}` as Parameters<typeof t>[0])}
           </Button>
         ))}
       </nav>
