@@ -15,6 +15,7 @@ import {
 } from "@xyflow/react"
 import { MoveRight } from "lucide-react"
 import Link from "next/link"
+import { useTranslations } from "next-intl"
 import { useEffect, useMemo, useState } from "react"
 
 import SectionHeader from "@/components/layout/SectionHeader"
@@ -229,6 +230,7 @@ function GraphPreviewCanvas({
   knowledge: KnowledgeItem[]
   connections: ConnectionItem[]
 }) {
+  const t = useTranslations("dashboard.graph")
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const { fitView, zoomIn, zoomOut } = useReactFlow()
   const { nodes, edges } = useMemo(
@@ -270,8 +272,8 @@ function GraphPreviewCanvas({
         <button
           type="button"
           onClick={() => void zoomIn({ duration: 200 })}
-          aria-label="Zoom in"
-          title="Zoom in"
+          aria-label={t("zoomIn")}
+          title={t("zoomIn")}
           className="border-border bg-surface text-foreground hover:bg-background flex h-8 w-8 items-center justify-center rounded-md border shadow-sm transition"
         >
           +
@@ -279,8 +281,8 @@ function GraphPreviewCanvas({
         <button
           type="button"
           onClick={() => void zoomOut({ duration: 200 })}
-          aria-label="Zoom out"
-          title="Zoom out"
+          aria-label={t("zoomOut")}
+          title={t("zoomOut")}
           className="border-border bg-surface text-foreground hover:bg-background flex h-8 w-8 items-center justify-center rounded-md border shadow-sm transition"
         >
           −
@@ -288,11 +290,11 @@ function GraphPreviewCanvas({
         <button
           type="button"
           onClick={() => void fitView({ padding: 0.2, duration: 250 })}
-          aria-label="Fit graph to preview"
-          title="Fit graph"
+          aria-label={t("fit")}
+          title={t("fit")}
           className="border-border bg-surface text-foreground hover:bg-background flex h-8 items-center justify-center rounded-md border px-2 text-xs shadow-sm transition"
         >
-          Fit
+          {t("fit")}
         </button>
       </div>
     </div>
@@ -300,6 +302,7 @@ function GraphPreviewCanvas({
 }
 
 export default function GraphPreview() {
+  const t = useTranslations("dashboard.graph")
   const {
     data: knowledgeData,
     loading: knowledgeLoading,
@@ -320,14 +323,14 @@ export default function GraphPreview() {
     <section className="border-border bg-surface h-full overflow-hidden rounded-xl border">
       <style>{hiddenHandleStyle}</style>
       <SectionHeader
-        title="Knowledge Graph"
-        description="Click a node to view its connections"
+        title={t("title")}
+        description={t("description")}
         action={
           <Link
             href="/graph"
             className="border-border text-primary hover:bg-surface-hover inline-flex h-10 items-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors"
           >
-            Open Graph View <MoveRight size={16} />
+            {t("openGraph")} <MoveRight size={16} />
           </Link>
         }
       />
@@ -335,21 +338,21 @@ export default function GraphPreview() {
       {loading && (
         <div className="bg-background flex h-105 items-center justify-center">
           <p className="text-text-secondary text-sm">
-            Loading graph preview...
+            {t("loading")}
           </p>
         </div>
       )}
 
       {error && (
         <div className="bg-background flex h-105 items-center justify-center">
-          <p className="text-danger text-sm">Failed to load graph preview.</p>
+          <p className="text-danger text-sm">{t("loadError")}</p>
         </div>
       )}
 
       {!loading && !error && knowledge.length === 0 && (
         <div className="bg-background flex h-105 items-center justify-center">
           <p className="text-text-secondary text-sm">
-            Add knowledge to build your graph.
+            {t("empty")}
           </p>
         </div>
       )}

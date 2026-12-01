@@ -2,6 +2,7 @@
 
 import { Network } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { useSyncExternalStore } from "react"
 
 import GraphPreview from "@/components/features/dashboard/GraphPreview"
@@ -29,6 +30,7 @@ const subscribeToGreeting = (callback: () => void) => {
 const getServerGreeting = () => "Welcome"
 
 const DashboardPage = () => {
+  const t = useTranslations("dashboard")
   const router = useRouter()
   const { user } = useAuth()
   const greeting = useSyncExternalStore(
@@ -42,7 +44,7 @@ const DashboardPage = () => {
     <DashboardLayout>
       <PageHeader
         title={`${greeting}${name ? `, ${name}` : ""}`}
-        description="Ready to expand your knowledge network today?"
+        description={t("description")}
         actions={
           <Button
             className="flex items-center justify-center gap-2"
@@ -50,7 +52,7 @@ const DashboardPage = () => {
             onClick={() => router.replace("/graph")}
           >
             <Network size={18} />
-            Explore Graph
+            {t("exploreGraph")}
           </Button>
         }
       />

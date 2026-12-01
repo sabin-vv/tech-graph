@@ -1,12 +1,14 @@
 "use client"
 import { useQuery } from "@apollo/client/react"
 import { BookOpen, Brain, Network, Tags } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import Button from "@/components/ui/Button"
 import StatCard from "@/components/ui/StatCard"
 import { GET_DASHBOARD_SUMMARY } from "@/graphql/dashboard/queries"
 
 const KnowledgeMetrics = () => {
+  const t = useTranslations("dashboard.metrics")
   const { data, loading, error, refetch } = useQuery(GET_DASHBOARD_SUMMARY)
 
   const metrics = data?.dashboardSummary
@@ -17,14 +19,14 @@ const KnowledgeMetrics = () => {
   }
 
   return (
-    <section aria-label="Knowledge metrics" aria-busy={loading}>
+    <section aria-label={t("ariaLabel")} aria-busy={loading}>
       {error && (
         <div
           className="mb-4 flex flex-wrap items-center gap-3"
           role="alert"
         >
           <p className="text-sm text-red-400">
-            Unable to load dashboard metrics.
+            {t("loadError")}
           </p>
           <Button
             type="button"
@@ -32,35 +34,35 @@ const KnowledgeMetrics = () => {
             size="sm"
             onClick={() => void refetch()}
           >
-            Try again
+            {t("retry")}
           </Button>
         </div>
       )}
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
-          label="Knowledge Items"
+          label={t("knowledge")}
           value={getValue(metrics?.knowledgeCount)}
           icon={<Brain />}
-          footer="Everything you've saved"
+          footer={t("knowledgeFooter")}
         />
         <StatCard
-          label="Connections"
+          label={t("connections")}
           value={getValue(metrics?.connectionCount)}
           icon={<Network />}
-          footer="Relationships between knowledge items"
+          footer={t("connectionsFooter")}
         />
         <StatCard
-          label="Resources saved"
+          label={t("resources")}
           value={getValue(metrics?.resourceCount)}
           icon={<BookOpen />}
-          footer="Articles, videos, documentation and more"
+          footer={t("resourcesFooter")}
         />
         <StatCard
-          label="Unique tags"
+          label={t("tags")}
           value={getValue(metrics?.uniqueTagCount)}
           icon={<Tags />}
-          footer="Topics used to organize knowledge"
+          footer={t("tagsFooter")}
         />
       </div>
     </section>

@@ -370,6 +370,12 @@
       "skills": { "label": "Skills" }
     }
   },
+  "dashboard": {
+    "description": "Ready to expand your knowledge network today?", "exploreGraph": "Explore Graph",
+    "graph": { "title": "Knowledge Graph", "description": "Click a node to view its connections", "openGraph": "Open Graph View", "zoomIn": "Zoom in", "zoomOut": "Zoom out", "fit": "Fit graph", "loading": "Loading graph preview...", "loadError": "Failed to load graph preview.", "empty": "Add knowledge to build your graph." },
+    "metrics": { "ariaLabel": "Knowledge metrics", "loadError": "Unable to load dashboard metrics.", "retry": "Try again", "knowledge": "Knowledge Items", "knowledgeFooter": "Everything you've saved", "connections": "Connections", "connectionsFooter": "Relationships between knowledge items", "resources": "Resources saved", "resourcesFooter": "Articles, videos, documentation and more", "tags": "Unique tags", "tagsFooter": "Topics used to organize knowledge" },
+    "activity": { "title": "Recent Activity", "description": "Your latest knowledge updates", "viewAll": "View all", "loading": "Loading recent activity...", "loadError": "Unable to load recent activity.", "retry": "Try again", "empty": "Your activity will appear here as you add or update knowledge." }
+  },
   "activity": {
     "title": "Activity", "description": "A history of your knowledge, connections, and resources.", "loading": "Loading activity...", "loadError": "Unable to load activity. Please try again.", "retry": "Try again", "empty": "No activity yet. Actions you take on knowledge, connections, and resources will appear here.", "loadMoreError": "Unable to load more activity. Please try again.", "loadMore": "Load more",
     "actions": { "added": "Added", "updated": "Updated", "deleted": "Deleted", "created": "Created" },
