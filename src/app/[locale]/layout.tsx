@@ -1,6 +1,6 @@
 import "./../globals.css"
 
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { notFound } from "next/navigation"
 import { NextIntlClientProvider } from "next-intl"
@@ -22,6 +22,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "TechGraph",
   description: "Explore how your technology stack connects.",
+}
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
 }
 
 interface RootLayoutProps {
