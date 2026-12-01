@@ -6,6 +6,7 @@ import { gql } from "@apollo/client"
 import { useMutation, useQuery } from "@apollo/client/react"
 import { X } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
@@ -13,7 +14,6 @@ import Button from "@/components/ui/Button"
 import Input from "@/components/ui/Input"
 import Select, { SelectOption } from "@/components/ui/Select"
 import Textarea from "@/components/ui/Textarea"
-import { KNOWLEDGE_MESSAGE } from "@/constants/knowledgeMessages"
 import type { KnowledgeType } from "@/generated/graphql/graphql"
 import { GET_KNOWLEDGE_BY_ID } from "@/graphql/knowledge/queries"
 import { AppError } from "@/lib/error"
@@ -57,6 +57,7 @@ interface KnowledgeFormProps {
 }
 
 const KnowledgeForm = ({ knowledgeId }: KnowledgeFormProps) => {
+  const t = useTranslations("knowledge.form")
   const router = useRouter()
   const isEditing = Boolean(knowledgeId)
   const [title, setTitle] = useState("")
@@ -89,10 +90,10 @@ const KnowledgeForm = ({ knowledgeId }: KnowledgeFormProps) => {
   }, [existingData])
 
   const typeOptions: SelectOption[] = [
-    { label: "Technology", value: "technology" },
-    { label: "Concept", value: "concept" },
-    { label: "Algorithm", value: "algorithm" },
-    { label: "Database", value: "database" },
+    { label: t("types.technology"), value: "technology" },
+    { label: t("types.concept"), value: "concept" },
+    { label: t("types.algorithm"), value: "algorithm" },
+    { label: t("types.database"), value: "database" },
   ]
 
   const handleTypeChange = (value: string) => {
@@ -109,17 +110,17 @@ const KnowledgeForm = ({ knowledgeId }: KnowledgeFormProps) => {
     }
 
     if (trimmed.length > MAX_TAG_LENGTH) {
-      setTagError(`Tag must be ${MAX_TAG_LENGTH} characters or less`)
+      setTagError(t("tagTooLong", { max: MAX_TAG_LENGTH }))
       return
     }
 
     if (tags.length >= MAX_TAG_COUNT) {
-      setTagError(`Maximum ${MAX_TAG_COUNT} tags allowed`)
+      setTagError(t("maxTags", { max: MAX_TAG_COUNT }))
       return
     }
 
     if (tags.some((t) => t.toLowerCase() === trimmed.toLowerCase())) {
-      setTagError("Tag already exists")
+      setTagError(t("tagExists"))
       return
     }
 
@@ -136,7 +137,7 @@ const KnowledgeForm = ({ knowledgeId }: KnowledgeFormProps) => {
     setError(null)
 
     if (!title || !type || !description) {
-      setError("Please fill in all required fields")
+      setError(t("requiredFields"))
       return
     }
 
@@ -151,7 +152,7 @@ const KnowledgeForm = ({ knowledgeId }: KnowledgeFormProps) => {
             input: { title, description, type, tags },
           },
         })
-        toast.success(KNOWLEDGE_MESSAGE.KNOWLEDGE_UPDATED)
+        toast.success(t("updated"))
         resultId = data?.updateKnowledge.id
       } else {
         const { data } = await createKnowledge({
@@ -159,7 +160,7 @@ const KnowledgeForm = ({ knowledgeId }: KnowledgeFormProps) => {
             input: { title, description, type, tags },
           },
         })
-        toast.success(KNOWLEDGE_MESSAGE.KNOWLEDGE_CREATED)
+        toast.success(t("created"))
         resultId = data?.createKnowledge?.id
       }
 
@@ -174,7 +175,7 @@ const KnowledgeForm = ({ knowledgeId }: KnowledgeFormProps) => {
   }
 
   if (loadingKnowledge) {
-    return <p className="text-text-secondary">Loading knowledge...</p>
+    return <p className="text-text-secondary">{t("loading")}</p>
   }
 
   return (
@@ -188,19 +189,19 @@ const KnowledgeForm = ({ knowledgeId }: KnowledgeFormProps) => {
 
         <div className="border-border bg-surface rounded-lg border p-4">
           <h1 className="border-border mb-7 border-b-2 py-4 text-2xl">
-            Basic Information
+            {t("basicInformation")}
           </h1>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <Input
               className="bg-background-secondary"
-              label="Knowledge Name"
-              placeholder="e.g., React, Event Sourcing, Kubernetes"
+              label={t("knowledgeName")}
+              placeholder={t("knowledgeNamePlaceholder")}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
             />
 
             <Select
-              label="Type"
+              label={t("type")}
               options={typeOptions}
               value={type}
               onChange={handleTypeChange}
@@ -210,25 +211,25 @@ const KnowledgeForm = ({ knowledgeId }: KnowledgeFormProps) => {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <div className="border-border bg-surface rounded-lg border p-4">
             <h1 className="border-border mb-7 border-b-2 py-4 text-2xl">
-              Description
+              {t("description")}
             </h1>
             <Textarea
               className="bg-background-secondary"
-              placeholder="Briefly describe this knowledge node..."
+              placeholder={t("descriptionPlaceholder")}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
           </div>
           <div className="border-border bg-surface rounded-lg border p-4">
             <h1 className="border-border mb-7 border-b-2 py-4 text-2xl">
-              Tags
+              {t("tags")}
             </h1>
 
             <div>
               <div>
                 <Input
                   className="bg-background-secondary"
-                  placeholder="Add tag..."
+                  placeholder={t("tagPlaceholder")}
                   value={tagInput}
                   onChange={(e) => setTagInput(e.target.value)}
                   disabled={tags.length >= MAX_TAG_COUNT}
@@ -246,7 +247,7 @@ const KnowledgeForm = ({ knowledgeId }: KnowledgeFormProps) => {
                     <span />
                   )}
                   <span className="text-text-muted">
-                    {tags.length}/{MAX_TAG_COUNT} tags
+                    {t("tagCount", { count: tags.length, max: MAX_TAG_COUNT })}
                   </span>
                 </div>
               </div>
@@ -276,10 +277,10 @@ const KnowledgeForm = ({ knowledgeId }: KnowledgeFormProps) => {
 
         <div className="mt-7 mb-7 flex flex-row-reverse gap-3">
           <Button type="submit" loading={loading} disabled={loading}>
-            {isEditing ? "Save Changes" : "Create Knowledge"}
+            {isEditing ? t("saveChanges") : t("createKnowledge")}
           </Button>
           <Button type="button" variant="outline" onClick={() => router.back()}>
-            Cancel
+            {t("cancel")}
           </Button>
         </div>
       </form>

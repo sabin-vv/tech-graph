@@ -118,6 +118,64 @@
       "concept": "Concept",
       "algorithm": "Algorithm",
       "database": "Database"
+    },
+    "form": {
+      "pageTitle": "Add Knowledge",
+      "pageDescription": "Capture a concept, technology, tool, or idea and add it to your knowledge graph.",
+      "loading": "Loading knowledge...",
+      "basicInformation": "Basic Information",
+      "knowledgeName": "Knowledge Name",
+      "knowledgeNamePlaceholder": "e.g., React, Event Sourcing, Kubernetes",
+      "type": "Type",
+      "description": "Description",
+      "descriptionPlaceholder": "Briefly describe this knowledge node...",
+      "tags": "Tags",
+      "tagPlaceholder": "Add tag...",
+      "tagCount": "{count}/{max} tags",
+      "tagTooLong": "Tag must be {max} characters or less",
+      "maxTags": "Maximum {max} tags allowed",
+      "tagExists": "Tag already exists",
+      "requiredFields": "Please fill in all required fields",
+      "saveChanges": "Save Changes",
+      "createKnowledge": "Create Knowledge",
+      "cancel": "Cancel",
+      "created": "Knowledge created successfully",
+      "updated": "Knowledge updated successfully",
+      "types": {
+        "technology": "Technology",
+        "concept": "Concept",
+        "algorithm": "Algorithm",
+        "database": "Database"
+      }
+    },
+    "preview": {
+      "preview": "Preview",
+      "untitledKnowledge": "Untitled knowledge",
+      "knowledge": "Knowledge",
+      "noTags": "No tags yet",
+      "connections": "Connections",
+      "resources": "Resources",
+      "mapPreview": "Map Preview",
+      "loading": "Loading",
+      "links": "{count} links",
+      "untitled": "Untitled",
+      "loadingConnections": "Loading connections...",
+      "noConnectedKnowledge": "No connected knowledge yet",
+      "connectionsWillAppear": "Connections will appear here as your map grows.",
+      "types": {
+        "technology": "Technology",
+        "concept": "Concept",
+        "algorithm": "Algorithm",
+        "database": "Database"
+      },
+      "relations": {
+        "uses": "uses",
+        "related_to": "related to",
+        "part_of": "part of",
+        "depends_on": "depends on",
+        "built_with": "built with",
+        "extends": "extends"
+      }
     }
   },
   "home": {

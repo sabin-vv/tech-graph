@@ -9,6 +9,7 @@ import {
   Network,
   PackageOpen,
 } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import type { KnowledgeType } from "@/generated/graphql/graphql"
 import { GET_CONNECTIONS_BY_KNOWLEDGE } from "@/graphql/connection/queries"
@@ -23,28 +24,24 @@ interface KnowledgePreviewProps {
 
 const typeStyles: Record<
   KnowledgeType,
-  { label: string; accent: string; iconStyle: string; icon: typeof Code2 }
+  { accent: string; iconStyle: string; icon: typeof Code2 }
 > = {
   technology: {
-    label: "Technology",
     accent: "bg-cyan",
     iconStyle: "bg-cyan/10 text-cyan",
     icon: Code2,
   },
   concept: {
-    label: "Concept",
     accent: "bg-primary",
     iconStyle: "bg-primary/10 text-primary",
     icon: Lightbulb,
   },
   algorithm: {
-    label: "Algorithm",
     accent: "bg-yellow",
     iconStyle: "bg-yellow/10 text-yellow",
     icon: Network,
   },
   database: {
-    label: "Database",
     accent: "bg-green",
     iconStyle: "bg-green/10 text-green",
     icon: Database,
@@ -57,6 +54,7 @@ const KnowledgePreview = ({
   type,
   tags,
 }: KnowledgePreviewProps) => {
+  const t = useTranslations("knowledge.preview")
   const { data: connectionData, loading: connectionsLoading } = useQuery(
     GET_CONNECTIONS_BY_KNOWLEDGE,
     {
@@ -80,7 +78,7 @@ const KnowledgePreview = ({
     return {
       id: connection.id,
       title: connected.title,
-      relation: connection.relation.replaceAll("_", " "),
+      relation: t(`relations.${connection.relation}`),
       isSource,
     }
   })
@@ -93,7 +91,7 @@ const KnowledgePreview = ({
       <section className="border-border bg-surface overflow-hidden rounded-lg border">
         <div className="border-border text-text-muted flex items-center gap-1.5 border-b px-3 py-2 text-[10px] font-semibold tracking-wider uppercase">
           <Eye size={12} aria-hidden="true" />
-          Preview
+          {t("preview")}
         </div>
 
         <div className="flex items-center gap-2.5 px-3 py-2.5">
@@ -108,10 +106,12 @@ const KnowledgePreview = ({
           </div>
           <div className="min-w-0">
             <h2 className="truncate text-sm font-medium">
-              {title.trim() || "Untitled knowledge"}
+              {title.trim() || t("untitledKnowledge")}
             </h2>
             <p className="text-text-muted truncate text-[11px]">
-              {style?.label ?? "Knowledge"}
+              {style
+                ? t(`types.${type as KnowledgeType}`)
+                : t("knowledge")}
               {tags[0] ? ` • ${tags[0]}` : ""}
             </p>
           </div>
@@ -128,7 +128,7 @@ const KnowledgePreview = ({
               </span>
             ))
           ) : (
-            <span className="text-text-muted text-[10px]">No tags yet</span>
+            <span className="text-text-muted text-[10px]">{t("noTags")}</span>
           )}
           {tags.length > visibleTags.length && (
             <span className="text-text-muted px-1 py-0.5 text-[10px]">
@@ -143,7 +143,7 @@ const KnowledgePreview = ({
               {connectionsLoading ? "—" : connections.length}
             </p>
             <p className="text-text-muted text-[9px] tracking-wide uppercase">
-              Connections
+              {t("connections")}
             </p>
           </div>
           <div className="border-border bg-background-secondary rounded border px-2 py-1.5 text-center">
@@ -153,7 +153,7 @@ const KnowledgePreview = ({
                 : (resourceData?.resourcesByKnowledge.length ?? 0)}
             </p>
             <p className="text-text-muted text-[9px] tracking-wide uppercase">
-              Resources
+              {t("resources")}
             </p>
           </div>
         </div>
@@ -164,11 +164,13 @@ const KnowledgePreview = ({
           <div className="flex items-center gap-1.5">
             <Network size={13} className="text-primary" aria-hidden="true" />
             <h2 className="text-text-secondary text-xs font-medium">
-              Map Preview
+              {t("mapPreview")}
             </h2>
           </div>
           <span className="text-text-muted text-[10px] uppercase">
-            {connectionsLoading ? "Loading" : `${connections.length} links`}
+            {connectionsLoading
+              ? t("loading")
+              : t("links", { count: connections.length })}
           </span>
         </div>
         <div className="bg-background-secondary relative h-56 overflow-hidden bg-[radial-gradient(var(--border-hover)_0.8px,transparent_0.8px)] bg-size-[16px_16px]">
@@ -258,7 +260,7 @@ const KnowledgePreview = ({
                   <PackageOpen size={14} aria-hidden="true" />
                 )}
                 <span className="truncate text-[11px] font-semibold">
-                  {title.trim() || "Untitled"}
+                  {title.trim() || t("untitled")}
                 </span>
               </div>
             </>
@@ -270,11 +272,11 @@ const KnowledgePreview = ({
               <div>
                 <p className="text-foreground text-xs font-medium">
                   {connectionsLoading
-                    ? "Loading connections..."
-                    : "No connected knowledge yet"}
+                    ? t("loadingConnections")
+                    : t("noConnectedKnowledge")}
                 </p>
                 <p className="text-text-muted mt-1 text-[10px]">
-                  Connections will appear here as your map grows.
+                  {t("connectionsWillAppear")}
                 </p>
               </div>
             </div>
