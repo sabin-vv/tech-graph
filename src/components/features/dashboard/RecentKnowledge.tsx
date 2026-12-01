@@ -11,6 +11,7 @@ import {
   Tag,
 } from "lucide-react"
 import Link from "next/link"
+import { useTranslations } from "next-intl"
 import { useMemo, useState } from "react"
 
 import SectionHeader from "@/components/layout/SectionHeader"
@@ -40,7 +41,6 @@ import {
   sortKnowledgeItems,
   type SortState,
   TYPE_COLORS,
-  TYPE_LABELS,
 } from "./recentKnowledgeUtils"
 
 function SortableHeader({
@@ -95,11 +95,12 @@ function SortableHeader({
 }
 
 function KnowledgeTypeBadge({ type }: { type: KnowledgeType }) {
+  const t = useTranslations("recentKnowledge")
   return (
     <span
       className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${TYPE_COLORS[type]}`}
     >
-      {TYPE_LABELS[type]}
+      {t(`types.${type}` as Parameters<typeof t>[0])}
     </span>
   )
 }
@@ -217,6 +218,7 @@ function MobileCard({
   resourceCount: number
   updatedAt: string
 }) {
+  const t = useTranslations("recentKnowledge")
   return (
     <article className="border-border bg-surface hover:bg-surface-hover rounded-lg border p-4 transition-colors">
       <div className="flex items-start justify-between gap-3">
@@ -235,13 +237,13 @@ function MobileCard({
           <div className="flex items-center gap-1">
             <GitBranch size={14} aria-hidden="true" />
             <span>
-              {connectionCount} connection{connectionCount !== 1 ? "s" : ""}
+              {connectionCount} {t("connections")}
             </span>
           </div>
           <div className="flex items-center gap-1">
             <BookOpen size={14} aria-hidden="true" />
             <span>
-              {resourceCount} resource{resourceCount !== 1 ? "s" : ""}
+              {resourceCount} {t("resources")}
             </span>
           </div>
           <div className="flex items-center gap-1">
@@ -298,16 +300,17 @@ function LoadingSkeleton() {
 }
 
 function EmptyState() {
+  const t = useTranslations("recentKnowledge")
   return (
     <div className="py-12 text-center">
       <div className="bg-surface-elevated text-text-tertiary mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full">
         <GitBranch size={24} />
       </div>
       <h3 className="text-foreground text-sm font-medium">
-        No knowledge added yet
+        {t("emptyTitle")}
       </h3>
       <p className="text-text-secondary mt-1 text-xs">
-        Start building your knowledge graph by adding your first item.
+        {t("emptyDescription")}
       </p>
     </div>
   )
@@ -320,6 +323,7 @@ function ErrorState({
   message: string
   onRetry: () => void
 }) {
+  const t = useTranslations("recentKnowledge")
   return (
     <div className="py-8 text-center">
       <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-600">
@@ -339,17 +343,18 @@ function ErrorState({
         </svg>
       </div>
       <h3 className="text-foreground text-sm font-medium">
-        Failed to load knowledge
+        {t("loadError")}
       </h3>
       <p className="text-text-secondary mt-1 text-xs">{message}</p>
       <Button variant="outline" size="sm" onClick={onRetry} className="mt-4">
-        Try Again
+        {t("retry")}
       </Button>
     </div>
   )
 }
 
 export default function RecentKnowledge() {
+  const t = useTranslations("recentKnowledge")
   const [sortState, setSortState] = useState<SortState>({
     field: "updated",
     direction: "desc",
@@ -445,22 +450,22 @@ export default function RecentKnowledge() {
       <section
         className="border-border rounded-lg border"
         aria-busy="true"
-        aria-label="Loading recent knowledge"
+        aria-label={t("loading")}
       >
         <SectionHeader
-          title="Recently Added Knowledge"
-          description="Your most recently updated knowledge items"
+          title={t("title")}
+          description={t("description")}
         />
         <div className="overflow-x-auto">
           <SharedTable role="table" className="min-w-205 table-fixed">
             <TableHeader className="bg-background-secondary/40">
               <SharedTableRow>
-                <TableHead className="w-1/6">Knowledge</TableHead>
-                <TableHead className="w-1/6">Type</TableHead>
-                <TableHead className="w-1/6">Tags</TableHead>
-                <TableHead className="w-1/6 text-center">Connections</TableHead>
-                <TableHead className="w-1/6 text-center">Resources</TableHead>
-                <TableHead className="w-1/6 text-center">Updated</TableHead>
+                <TableHead className="w-1/6">{t("knowledge")}</TableHead>
+                <TableHead className="w-1/6">{t("type")}</TableHead>
+                <TableHead className="w-1/6">{t("tags")}</TableHead>
+                <TableHead className="w-1/6 text-center">{t("connections")}</TableHead>
+                <TableHead className="w-1/6 text-center">{t("resources")}</TableHead>
+                <TableHead className="w-1/6 text-center">{t("updated")}</TableHead>
               </SharedTableRow>
             </TableHeader>
             <LoadingSkeleton />
@@ -474,8 +479,8 @@ export default function RecentKnowledge() {
     return (
       <section className="border-border rounded-lg border" aria-live="polite">
         <SectionHeader
-          title="Recently Added Knowledge"
-          description="Your most recently updated knowledge items"
+          title={t("title")}
+          description={t("description")}
         />
         <ErrorState message={error.message} onRetry={handleRetry} />
       </section>
@@ -486,8 +491,8 @@ export default function RecentKnowledge() {
     return (
       <section className="border-border rounded-lg border">
         <SectionHeader
-          title="Recently Added Knowledge"
-          description="Your most recently updated knowledge items"
+          title={t("title")}
+          description={t("description")}
         />
         <EmptyState />
       </section>
@@ -500,14 +505,14 @@ export default function RecentKnowledge() {
       aria-labelledby="recent-knowledge-heading"
     >
       <SectionHeader
-        title="Recently Added Knowledge"
-        description="Your most recently updated knowledge items"
+        title={t("title")}
+        description={t("description")}
         action={
           <Link
             href="/knowledge"
             className="border-border hover:bg-surface inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors"
           >
-            View All
+            {t("viewAll")}
             <ChevronRight size={14} aria-hidden="true" />
           </Link>
         }
@@ -516,33 +521,33 @@ export default function RecentKnowledge() {
       <div className="hidden overflow-x-auto md:block">
         <SharedTable role="table" className="min-w-205 table-fixed">
           <TableCaption id="recent-knowledge-heading" className="sr-only">
-            Recently added knowledge items
+            {t("caption")}
           </TableCaption>
           <TableHeader className="bg-background-secondary/40">
             <SharedTableRow>
               <SortableHeader
-                label="Knowledge"
+                label={t("knowledge")}
                 field="title"
                 currentSort={sortState}
                 onSort={handleSort}
                 className="w-1/6"
               />
               <SortableHeader
-                label="Type"
+                label={t("type")}
                 field="type"
                 currentSort={sortState}
                 onSort={handleSort}
                 className="w-1/6"
               />
               <SortableHeader
-                label="Tags"
+                label={t("tags")}
                 field="tags"
                 currentSort={sortState}
                 onSort={handleSort}
                 className="w-1/6"
               />
               <SortableHeader
-                label="Connections"
+                label={t("connections")}
                 field="connections"
                 currentSort={sortState}
                 onSort={handleSort}
@@ -550,7 +555,7 @@ export default function RecentKnowledge() {
                 align="center"
               />
               <SortableHeader
-                label="Resources"
+                label={t("resources")}
                 field="resources"
                 currentSort={sortState}
                 onSort={handleSort}
@@ -558,7 +563,7 @@ export default function RecentKnowledge() {
                 align="center"
               />
               <SortableHeader
-                label="Updated"
+                label={t("updated")}
                 field="updated"
                 currentSort={sortState}
                 onSort={handleSort}

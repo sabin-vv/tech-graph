@@ -281,6 +281,9 @@
     "actions": { "added": "Added", "updated": "Updated", "deleted": "Deleted", "created": "Created" },
     "entities": { "knowledge": "knowledge", "connection": "connection", "resource": "resource", "profile": "profile" }
   },
+  "recentKnowledge": {
+    "title": "Recently Added Knowledge", "description": "Your most recently updated knowledge items", "loading": "Loading recent knowledge", "loadError": "Failed to load knowledge", "retry": "Try again", "emptyTitle": "No knowledge added yet", "emptyDescription": "Start building your knowledge graph by adding your first item.", "viewAll": "View All", "caption": "Recently added knowledge items", "knowledge": "Knowledge", "type": "Type", "tags": "Tags", "connections": "Connections", "resources": "Resources", "updated": "Updated", "types": { "technology": "Technology", "concept": "Concept", "algorithm": "Algorithm", "database": "Database" }
+  },
   "settings": {
     "title": "Settings", "description": "Customize your TechGraph experience and knowledge workflow", "sectionsLabel": "Settings sections",
     "nav": { "General": "General", "Appearance": "Appearance", "Notifications": "Notifications", "Privacy & Data": "Privacy & Data" },
