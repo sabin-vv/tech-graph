@@ -1,4 +1,5 @@
 import { BookOpen, Clock, Edit, GitBranch, Plus, Trash2 } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import type { GetRecentActivityQuery } from "@/generated/graphql/graphql"
 import { formatDate } from "@/utils/date"
@@ -44,14 +45,16 @@ interface ActivityListProps {
   activities: ActivityItem[]
 }
 
-const ActivityList = ({ activities }: ActivityListProps) => (
-  <ol className="divide-border divide-y">
+const ActivityList = ({ activities }: ActivityListProps) => {
+  const t = useTranslations("activity")
+
+  return <ol className="divide-border divide-y">
     {activities.map((activity) => {
       const Icon = getActivityIcon(activity)
-      const actionLabel =
+      const actionKey =
         activity.action === "created" && activity.entityType === "connection"
-          ? "Created"
-          : actionLabels[activity.action]
+          ? "created"
+          : actionLabels[activity.action].toLowerCase()
 
       return (
         <li
@@ -67,7 +70,7 @@ const ActivityList = ({ activities }: ActivityListProps) => (
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium">
               <span className="block font-semibold">
-                {actionLabel} {entityLabels[activity.entityType]}
+                {t(`actions.${actionKey}` as Parameters<typeof t>[0])} {t(`entities.${entityLabels[activity.entityType]}` as Parameters<typeof t>[0])}
               </span>
               <span className="text-text-secondary mt-0.5 block wrap-break-word">
                 {activity.summary}
@@ -91,6 +94,6 @@ const ActivityList = ({ activities }: ActivityListProps) => (
       )
     })}
   </ol>
-)
+}
 
 export default ActivityList

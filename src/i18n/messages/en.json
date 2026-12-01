@@ -370,6 +370,11 @@
       "skills": { "label": "Skills" }
     }
   },
+  "activity": {
+    "title": "Activity", "description": "A history of your knowledge, connections, and resources.", "loading": "Loading activity...", "loadError": "Unable to load activity. Please try again.", "retry": "Try again", "empty": "No activity yet. Actions you take on knowledge, connections, and resources will appear here.", "loadMoreError": "Unable to load more activity. Please try again.", "loadMore": "Load more",
+    "actions": { "added": "Added", "updated": "Updated", "deleted": "Deleted", "created": "Created" },
+    "entities": { "knowledge": "knowledge", "connection": "connection", "resource": "resource", "profile": "profile" }
+  },
   "settings": {
     "title": "Settings", "description": "Customize your TechGraph experience and knowledge workflow", "sectionsLabel": "Settings sections",
     "nav": { "General": "General", "Appearance": "Appearance", "Notifications": "Notifications", "Privacy & Data": "Privacy & Data" },

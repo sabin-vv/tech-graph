@@ -1,6 +1,7 @@
 "use client"
 
 import { useQuery } from "@apollo/client/react"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 
 import ActivityList from "@/components/features/activity/ActivityList"
@@ -12,6 +13,7 @@ import { GET_RECENT_ACTIVITY } from "@/graphql/activity/queries"
 const PAGE_SIZE = 20
 
 const ActivityPage = () => {
+  const t = useTranslations("activity")
   const [loadingMore, setLoadingMore] = useState(false)
   const [loadMoreError, setLoadMoreError] = useState("")
   const { data, loading, error, refetch, fetchMore } = useQuery(
@@ -51,7 +53,7 @@ const ActivityPage = () => {
       })
     } catch (loadError) {
       console.error("Unable to load more activity", loadError)
-      setLoadMoreError("Unable to load more activity. Please try again.")
+      setLoadMoreError(t("loadMoreError"))
     } finally {
       setLoadingMore(false)
     }
@@ -60,14 +62,14 @@ const ActivityPage = () => {
   return (
     <DashboardLayout>
       <PageHeader
-        title="Activity"
-        description="A history of your knowledge, connections, and resources."
+        title={t("title")}
+        description={t("description")}
       />
 
       <section className="border-border bg-surface overflow-hidden rounded-xl border">
         {loading && !data && (
           <p className="text-text-secondary px-5 py-8 text-sm" role="status">
-            Loading activity...
+            {t("loading")}
           </p>
         )}
 
@@ -77,22 +79,21 @@ const ActivityPage = () => {
             role="alert"
           >
             <p className="text-sm text-red-400">
-              Unable to load activity. Please try again.
+              {t("loadError")}
             </p>
             <Button
               type="button"
               variant="outline"
               onClick={() => void refetch()}
             >
-              Try again
+              {t("retry")}
             </Button>
           </div>
         )}
 
         {!loading && !error && activityPage?.items.length === 0 && (
           <p className="text-text-secondary px-5 py-8 text-sm">
-            No activity yet. Actions you take on knowledge, connections, and
-            resources will appear here.
+            {t("empty")}
           </p>
         )}
 
@@ -116,7 +117,7 @@ const ActivityPage = () => {
             loading={loadingMore}
             disabled={loadingMore}
           >
-            Load more
+            {t("loadMore")}
           </Button>
         </div>
       )}
