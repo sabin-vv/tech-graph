@@ -1,8 +1,87 @@
 {
-  "layout": { "addKnowledge": "Add Knowledge", "main": "MAIN", "settings": "Settings", "logout": "Logout", "loggingOut": "Logging out...", "account": "Account", "profile": "Profile", "openNavigation": "Open navigation", "breadcrumb": "Breadcrumb", "searchPlaceholder": "Search knowledge...", "searchKnowledge": "Search knowledge", "openProfileMenu": "Open profile menu", "nav": { "Dashboard": "Dashboard", "My Knowledge": "My Knowledge", "Explore": "Explore", "Graph view": "Graph view", "Activity": "Activity" } },
+  "layout": {
+    "addKnowledge": "Add Knowledge",
+    "main": "MAIN",
+    "settings": "Settings",
+    "logout": "Logout",
+    "loggingOut": "Logging out...",
+    "account": "Account",
+    "profile": "Profile",
+    "openNavigation": "Open navigation",
+    "breadcrumb": "Breadcrumb",
+    "searchPlaceholder": "Search knowledge...",
+    "searchKnowledge": "Search knowledge",
+    "openProfileMenu": "Open profile menu",
+    "nav": {
+      "knowledgeShort": "Knowledge",
+      "graphShort": "Graph",
+      "Dashboard": "Dashboard",
+      "My Knowledge": "My Knowledge",
+      "Explore": "Explore",
+      "Graph view": "Graph view",
+      "Activity": "Activity"
+    }
+  },
   "drawer": {
-    "connection": { "editTitle": "Edit Connection", "addTitle": "Add Connection", "description": "Connect this knowledge to another node.", "close": "Close drawer", "knowledge": "Knowledge", "loadingKnowledge": "Loading knowledge...", "selectKnowledge": "Select knowledge", "relation": "Relation", "preview": "Connection preview", "cancel": "Cancel", "updating": "Updating", "adding": "Adding...", "update": "Update Connection", "add": "Add Connection", "selectRelationError": "Please select a relation", "selectKnowledgeError": "Please select a knowledge", "relations": { "uses": "Uses", "related_to": "Related to", "part_of": "Part of", "depends_on": "Depends on", "built_with": "Built with", "extends": "Extends" } },
-    "resource": { "editTitle": "Edit Resource", "addTitle": "Add Resource", "editDescription": "Update this reference for your knowledge.", "addDescription": "Add a useful reference for this knowledge.", "close": "Close drawer", "title": "Title", "titlePlaceholder": "e.g., Node.js Documentation", "url": "URL", "urlPlaceholder": "https://example.com", "type": "Type", "typePlaceholder": "Select resource type", "description": "Description", "descriptionPlaceholder": "Briefly describe this resource...", "cancel": "Cancel", "updating": "Updating", "adding": "Adding...", "update": "Update Resource", "add": "Add Resource", "titleRequired": "Please enter a resource title", "urlRequired": "Please enter a resource URL", "typeRequired": "Please select a resource type", "descriptionRequired": "Please enter a resource description", "urlInvalid": "Please enter a valid URL", "types": { "article": "Article", "video": "Video", "documentation": "Documentation", "course": "Course", "github": "GitHub", "other": "Other" } }
+    "connection": {
+      "editTitle": "Edit Connection",
+      "addTitle": "Add Connection",
+      "description": "Connect this knowledge to another node.",
+      "close": "Close drawer",
+      "knowledge": "Knowledge",
+      "loadingKnowledge": "Loading knowledge...",
+      "selectKnowledge": "Select knowledge",
+      "relation": "Relation",
+      "preview": "Connection preview",
+      "cancel": "Cancel",
+      "updating": "Updating",
+      "adding": "Adding...",
+      "update": "Update Connection",
+      "add": "Add Connection",
+      "selectRelationError": "Please select a relation",
+      "selectKnowledgeError": "Please select a knowledge",
+      "relations": {
+        "uses": "Uses",
+        "related_to": "Related to",
+        "part_of": "Part of",
+        "depends_on": "Depends on",
+        "built_with": "Built with",
+        "extends": "Extends"
+      }
+    },
+    "resource": {
+      "editTitle": "Edit Resource",
+      "addTitle": "Add Resource",
+      "editDescription": "Update this reference for your knowledge.",
+      "addDescription": "Add a useful reference for this knowledge.",
+      "close": "Close drawer",
+      "title": "Title",
+      "titlePlaceholder": "e.g., Node.js Documentation",
+      "url": "URL",
+      "urlPlaceholder": "https://example.com",
+      "type": "Type",
+      "typePlaceholder": "Select resource type",
+      "description": "Description",
+      "descriptionPlaceholder": "Briefly describe this resource...",
+      "cancel": "Cancel",
+      "updating": "Updating",
+      "adding": "Adding...",
+      "update": "Update Resource",
+      "add": "Add Resource",
+      "titleRequired": "Please enter a resource title",
+      "urlRequired": "Please enter a resource URL",
+      "typeRequired": "Please select a resource type",
+      "descriptionRequired": "Please enter a resource description",
+      "urlInvalid": "Please enter a valid URL",
+      "types": {
+        "article": "Article",
+        "video": "Video",
+        "documentation": "Documentation",
+        "course": "Course",
+        "github": "GitHub",
+        "other": "Other"
+      }
+    }
   },
   "common": {
     "language": "Sprache",
@@ -147,7 +226,12 @@
       "created": "Wissen erfolgreich erstellt",
       "updated": "Wissen erfolgreich aktualisiert",
       "editPageTitle": "Wissen bearbeiten",
-      "types": { "technology": "Technologie", "concept": "Konzept", "algorithm": "Algorithmus", "database": "Datenbank" }
+      "types": {
+        "technology": "Technologie",
+        "concept": "Konzept",
+        "algorithm": "Algorithmus",
+        "database": "Datenbank"
+      }
     },
     "preview": {
       "preview": "Vorschau",
@@ -163,13 +247,78 @@
       "loadingConnections": "Verbindungen werden geladen...",
       "noConnectedKnowledge": "Noch kein verbundenes Wissen",
       "connectionsWillAppear": "Verbindungen erscheinen hier, wenn dein Graph wächst.",
-      "types": { "technology": "Technologie", "concept": "Konzept", "algorithm": "Algorithmus", "database": "Datenbank" },
-      "relations": { "uses": "verwendet", "related_to": "bezogen auf", "part_of": "Teil von", "depends_on": "hängt ab von", "built_with": "erstellt mit", "extends": "erweitert" }
+      "types": {
+        "technology": "Technologie",
+        "concept": "Konzept",
+        "algorithm": "Algorithmus",
+        "database": "Datenbank"
+      },
+      "relations": {
+        "uses": "verwendet",
+        "related_to": "bezogen auf",
+        "part_of": "Teil von",
+        "depends_on": "hängt ab von",
+        "built_with": "erstellt mit",
+        "extends": "erweitert"
+      }
     },
-    "details": { "loading": "Wissen wird geladen...", "loadError": "Wissen konnte nicht geladen werden", "notFound": "Wissen nicht gefunden.", "edit": "Bearbeiten" },
-    "metrics": { "title": "WISSENSMETRIKEN", "connections": "Verbindungen", "resources": "Ressourcen", "tags": "Tags", "lastUpdated": "Zuletzt aktualisiert" },
-    "resources": { "title": "Ressourcen", "add": "Ressource hinzufügen", "loading": "Ressourcen werden geladen...", "loadError": "Ressourcen konnten nicht geladen werden.", "empty": "Noch keine Ressourcen hinzugefügt.", "emptyDescription": "Füge Dokumentation, Artikel, Videos und andere nützliche Referenzen hinzu.", "open": "{title} öffnen", "deleteTitle": "Ressource löschen", "deleteDescription": "Möchtest du diese Ressource wirklich löschen?", "cancel": "Abbrechen", "deleting": "Wird gelöscht...", "delete": "Löschen", "deleted": "Ressource erfolgreich gelöscht" },
-    "connections": { "title": "Graphverbindung", "add": "Verbindung hinzufügen", "source": "Quelle", "loading": "Verbindungen werden geladen...", "loadError": "Verbindungen konnten nicht geladen werden. Bitte versuche es erneut.", "tryAgain": "Erneut versuchen", "empty": "Noch keine Verbindungen. Füge eine Verbindung hinzu, um dieses Wissen mit einem anderen Element zu verknüpfen.", "deleteFor": "Verbindung zu {title} löschen", "deleteTitle": "Verbindung löschen", "deleteDescription": "Möchtest du diese Verbindung wirklich löschen?", "cancel": "Abbrechen", "deleting": "Wird gelöscht...", "delete": "Löschen", "deleted": "Verbindung erfolgreich gelöscht", "relations": { "uses": "VERWENDET", "usedBy": "VERWENDET VON", "relatedTo": "BEZOGEN AUF", "partOf": "TEIL VON", "contains": "ENTHÄLT", "dependsOn": "HÄNGT AB VON", "requiredBy": "ERFORDERLICH FÜR", "builtWith": "ERSTELLT MIT", "usedToBuild": "VERWENDET ZUM ERSTELLEN", "extends": "ERWEITERT", "extendedBy": "ERWEITERT VON" } }
+    "details": {
+      "loading": "Wissen wird geladen...",
+      "loadError": "Wissen konnte nicht geladen werden",
+      "notFound": "Wissen nicht gefunden.",
+      "edit": "Bearbeiten"
+    },
+    "metrics": {
+      "title": "WISSENSMETRIKEN",
+      "connections": "Verbindungen",
+      "resources": "Ressourcen",
+      "tags": "Tags",
+      "lastUpdated": "Zuletzt aktualisiert"
+    },
+    "resources": {
+      "title": "Ressourcen",
+      "add": "Ressource hinzufügen",
+      "loading": "Ressourcen werden geladen...",
+      "loadError": "Ressourcen konnten nicht geladen werden.",
+      "empty": "Noch keine Ressourcen hinzugefügt.",
+      "emptyDescription": "Füge Dokumentation, Artikel, Videos und andere nützliche Referenzen hinzu.",
+      "open": "{title} öffnen",
+      "deleteTitle": "Ressource löschen",
+      "deleteDescription": "Möchtest du diese Ressource wirklich löschen?",
+      "cancel": "Abbrechen",
+      "deleting": "Wird gelöscht...",
+      "delete": "Löschen",
+      "deleted": "Ressource erfolgreich gelöscht"
+    },
+    "connections": {
+      "title": "Graphverbindung",
+      "add": "Verbindung hinzufügen",
+      "source": "Quelle",
+      "loading": "Verbindungen werden geladen...",
+      "loadError": "Verbindungen konnten nicht geladen werden. Bitte versuche es erneut.",
+      "tryAgain": "Erneut versuchen",
+      "empty": "Noch keine Verbindungen. Füge eine Verbindung hinzu, um dieses Wissen mit einem anderen Element zu verknüpfen.",
+      "deleteFor": "Verbindung zu {title} löschen",
+      "deleteTitle": "Verbindung löschen",
+      "deleteDescription": "Möchtest du diese Verbindung wirklich löschen?",
+      "cancel": "Abbrechen",
+      "deleting": "Wird gelöscht...",
+      "delete": "Löschen",
+      "deleted": "Verbindung erfolgreich gelöscht",
+      "relations": {
+        "uses": "VERWENDET",
+        "usedBy": "VERWENDET VON",
+        "relatedTo": "BEZOGEN AUF",
+        "partOf": "TEIL VON",
+        "contains": "ENTHÄLT",
+        "dependsOn": "HÄNGT AB VON",
+        "requiredBy": "ERFORDERLICH FÜR",
+        "builtWith": "ERSTELLT MIT",
+        "usedToBuild": "VERWENDET ZUM ERSTELLEN",
+        "extends": "ERWEITERT",
+        "extendedBy": "ERWEITERT VON"
+      }
+    }
   },
   "home": {
     "hero": {
@@ -250,7 +399,12 @@
       "emailVerifyFailed": "E-Mail-Bestätigung fehlgeschlagen",
       "signupFailed": "Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut"
     },
-    "guest": { "verifyError": "Unable to verify your session. Check your connection and try again.", "retry": "Try again", "redirecting": "Redirecting to dashboard...", "checking": "Checking identity..." },
+    "guest": {
+      "verifyError": "Unable to verify your session. Check your connection and try again.",
+      "retry": "Try again",
+      "redirecting": "Redirecting to dashboard...",
+      "checking": "Checking identity..."
+    },
     "marketing": {
       "titlePrefix": "Sehen Sie, wie sich Ihr Stack",
       "titleAccent": "verbindet.",
@@ -273,35 +427,222 @@
     }
   },
   "profile": {
-    "loading": "Profil wird geladen...", "loadError": "Profil konnte nicht geladen werden. Bitte versuchen Sie es erneut.", "retry": "Erneut versuchen", "avatarAlt": "Profilbild von {name}", "initialsAlt": "Profilinitialen von {name}", "changePicture": "Profilbild ändern", "edit": "Bearbeiten", "knowledgeItems": "Wissenseinträge", "resources": "Ressourcen", "about": "Über mich", "cancel": "Abbrechen", "save": "Speichern", "uploadingPicture": "Bild wird hochgeladen...", "updateSuccess": "Profil erfolgreich aktualisiert", "updateError": "Profil konnte nicht aktualisiert werden", "avatarPrepareError": "Avatar-Upload konnte nicht vorbereitet werden", "avatarUploadError": "Avatar konnte nicht hochgeladen werden", "avatarSaveError": "Avatar konnte nicht gespeichert werden", "avatarSuccess": "Profilbild aktualisiert", "removeSkill": "{skill} entfernen", "skillLimitReached": "Limit erreicht", "addSkill": "Skill hinzufügen",
-    "fields": { "name": { "label": "Name", "placeholder": "z. B. Sabin vv" }, "title": { "label": "Titel", "placeholder": "z. B. Full-Stack-Entwickler" }, "email": { "label": "E-Mail", "placeholder": "z. B. nutzer@email.com" }, "location": { "label": "Ort", "placeholder": "z. B. Indien" }, "bio": { "label": "Biografie", "placeholder": "Erzählen Sie anderen etwas über sich..." }, "skills": { "label": "Fähigkeiten" } }
+    "loading": "Profil wird geladen...",
+    "loadError": "Profil konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "retry": "Erneut versuchen",
+    "avatarAlt": "Profilbild von {name}",
+    "initialsAlt": "Profilinitialen von {name}",
+    "changePicture": "Profilbild ändern",
+    "edit": "Bearbeiten",
+    "knowledgeItems": "Wissenseinträge",
+    "resources": "Ressourcen",
+    "about": "Über mich",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "uploadingPicture": "Bild wird hochgeladen...",
+    "updateSuccess": "Profil erfolgreich aktualisiert",
+    "updateError": "Profil konnte nicht aktualisiert werden",
+    "avatarPrepareError": "Avatar-Upload konnte nicht vorbereitet werden",
+    "avatarUploadError": "Avatar konnte nicht hochgeladen werden",
+    "avatarSaveError": "Avatar konnte nicht gespeichert werden",
+    "avatarSuccess": "Profilbild aktualisiert",
+    "removeSkill": "{skill} entfernen",
+    "skillLimitReached": "Limit erreicht",
+    "addSkill": "Skill hinzufügen",
+    "fields": {
+      "name": { "label": "Name", "placeholder": "z. B. Sabin vv" },
+      "title": {
+        "label": "Titel",
+        "placeholder": "z. B. Full-Stack-Entwickler"
+      },
+      "email": { "label": "E-Mail", "placeholder": "z. B. nutzer@email.com" },
+      "location": { "label": "Ort", "placeholder": "z. B. Indien" },
+      "bio": {
+        "label": "Biografie",
+        "placeholder": "Erzählen Sie anderen etwas über sich..."
+      },
+      "skills": { "label": "Fähigkeiten" }
+    }
   },
   "dashboard": {
-    "description": "Ready to expand your knowledge network today?", "exploreGraph": "Explore Graph",
-    "graph": { "title": "Knowledge Graph", "description": "Click a node to view its connections", "openGraph": "Open Graph View", "zoomIn": "Zoom in", "zoomOut": "Zoom out", "fit": "Fit graph", "loading": "Loading graph preview...", "loadError": "Failed to load graph preview.", "empty": "Add knowledge to build your graph." },
-    "metrics": { "ariaLabel": "Knowledge metrics", "loadError": "Unable to load dashboard metrics.", "retry": "Try again", "knowledge": "Knowledge Items", "knowledgeFooter": "Everything you've saved", "connections": "Connections", "connectionsFooter": "Relationships between knowledge items", "resources": "Resources saved", "resourcesFooter": "Articles, videos, documentation and more", "tags": "Unique tags", "tagsFooter": "Topics used to organize knowledge" },
-    "activity": { "title": "Recent Activity", "description": "Your latest knowledge updates", "viewAll": "View all", "loading": "Loading recent activity...", "loadError": "Unable to load recent activity.", "retry": "Try again", "empty": "Your activity will appear here as you add or update knowledge." }
+    "description": "Ready to expand your knowledge network today?",
+    "exploreGraph": "Explore Graph",
+    "graph": {
+      "title": "Knowledge Graph",
+      "description": "Click a node to view its connections",
+      "openGraph": "Open Graph View",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Fit graph",
+      "loading": "Loading graph preview...",
+      "loadError": "Failed to load graph preview.",
+      "empty": "Add knowledge to build your graph."
+    },
+    "metrics": {
+      "ariaLabel": "Knowledge metrics",
+      "loadError": "Unable to load dashboard metrics.",
+      "retry": "Try again",
+      "knowledge": "Knowledge Items",
+      "knowledgeFooter": "Everything you've saved",
+      "connections": "Connections",
+      "connectionsFooter": "Relationships between knowledge items",
+      "resources": "Resources saved",
+      "resourcesFooter": "Articles, videos, documentation and more",
+      "tags": "Unique tags",
+      "tagsFooter": "Topics used to organize knowledge"
+    },
+    "activity": {
+      "title": "Recent Activity",
+      "description": "Your latest knowledge updates",
+      "viewAll": "View all",
+      "loading": "Loading recent activity...",
+      "loadError": "Unable to load recent activity.",
+      "retry": "Try again",
+      "empty": "Your activity will appear here as you add or update knowledge."
+    }
   },
   "activity": {
-    "title": "Activity", "description": "A history of your knowledge, connections, and resources.", "loading": "Loading activity...", "loadError": "Unable to load activity. Please try again.", "retry": "Try again", "empty": "No activity yet. Actions you take on knowledge, connections, and resources will appear here.", "loadMoreError": "Unable to load more activity. Please try again.", "loadMore": "Load more",
-    "actions": { "added": "Added", "updated": "Updated", "deleted": "Deleted", "created": "Created" },
-    "entities": { "knowledge": "knowledge", "connection": "connection", "resource": "resource", "profile": "profile" }
+    "title": "Activity",
+    "description": "A history of your knowledge, connections, and resources.",
+    "loading": "Loading activity...",
+    "loadError": "Unable to load activity. Please try again.",
+    "retry": "Try again",
+    "empty": "No activity yet. Actions you take on knowledge, connections, and resources will appear here.",
+    "loadMoreError": "Unable to load more activity. Please try again.",
+    "loadMore": "Load more",
+    "actions": {
+      "added": "Added",
+      "updated": "Updated",
+      "deleted": "Deleted",
+      "created": "Created"
+    },
+    "entities": {
+      "knowledge": "knowledge",
+      "connection": "connection",
+      "resource": "resource",
+      "profile": "profile"
+    }
   },
   "recentKnowledge": {
-    "title": "Recently Added Knowledge", "description": "Your most recently updated knowledge items", "loading": "Loading recent knowledge", "loadError": "Failed to load knowledge", "retry": "Try again", "emptyTitle": "No knowledge added yet", "emptyDescription": "Start building your knowledge graph by adding your first item.", "viewAll": "View All", "caption": "Recently added knowledge items", "knowledge": "Knowledge", "type": "Type", "tags": "Tags", "connections": "Connections", "resources": "Resources", "updated": "Updated", "justNow": "Just now", "types": { "technology": "Technology", "concept": "Concept", "algorithm": "Algorithm", "database": "Database" }
+    "title": "Recently Added Knowledge",
+    "description": "Your most recently updated knowledge items",
+    "loading": "Loading recent knowledge",
+    "loadError": "Failed to load knowledge",
+    "retry": "Try again",
+    "emptyTitle": "No knowledge added yet",
+    "emptyDescription": "Start building your knowledge graph by adding your first item.",
+    "viewAll": "View All",
+    "caption": "Recently added knowledge items",
+    "knowledge": "Knowledge",
+    "type": "Type",
+    "tags": "Tags",
+    "connections": "Connections",
+    "resources": "Resources",
+    "updated": "Updated",
+    "justNow": "Just now",
+    "types": {
+      "technology": "Technology",
+      "concept": "Concept",
+      "algorithm": "Algorithm",
+      "database": "Database"
+    }
   },
   "settings": {
-    "title": "Settings", "description": "Customize your TechGraph experience and knowledge workflow", "sectionsLabel": "Settings sections",
-    "nav": { "General": "General", "Appearance": "Appearance", "Notifications": "Notifications", "Privacy & Data": "Privacy & Data" },
-    "general": {
-      "title": "General preferences", "description": "Set the formats used for your TechGraph experience.", "language": "Language", "timeZone": "Time zone", "dateFormat": "Date format", "loading": "Loading account preferences...", "saved": "Preferences are saved to your account.", "reset": "Reset", "saving": "Saving...", "save": "Save changes",
-      "languages": { "en": "English", "es": "Spanish", "ko": "Korean", "ja": "Japanese", "hi": "Hindi", "fr": "French", "de": "German" },
-      "timeZones": { "local": "Use device time zone", "Asia/Kolkata": "India Standard Time (IST)", "UTC": "Coordinated Universal Time (UTC)", "America/New_York": "Eastern Time (US)", "America/Los_Angeles": "Pacific Time (US)", "Europe/London": "United Kingdom", "Europe/Berlin": "Central European Time", "Asia/Tokyo": "Japan Standard Time" },
-      "dateFormats": { "yyyy-MM-dd": "YYYY-MM-DD (2026-11-06)", "MM/dd/yyyy": "MM/DD/YYYY (11/06/2026)", "dd/MM/yyyy": "DD/MM/YYYY (06/11/2026)", "dd MMM yyyy": "DD MMM YYYY (06 Nov 2026)" }
+    "title": "Settings",
+    "description": "Customize your TechGraph experience and knowledge workflow",
+    "sectionsLabel": "Settings sections",
+    "nav": {
+      "General": "General",
+      "Appearance": "Appearance",
+      "Notifications": "Notifications",
+      "Privacy & Data": "Privacy & Data"
     },
-    "appearance": { "title": "Appearance", "description": "Preview the available theme and accent styles.", "preview": "Preview", "theme": "Interface theme", "accentColor": "Accent color", "selected": "Selected", "loading": "Loading account preferences...", "saved": "Selections are previewed here and saved to your account.", "reset": "Reset", "saving": "Saving...", "save": "Save changes", "themes": { "light": "Light", "dark": "Dark" }, "accents": { "violet": "Violet", "blue": "Blue", "teal": "Teal", "amber": "Amber" } },
-    "notifications": { "title": "Notifications", "description": "Choose which notification preferences to enable.", "inApp": { "title": "In-app notifications", "description": "Updates and activity shown inside TechGraph." }, "email": { "title": "Email notifications", "description": "Important updates sent to your email address." } },
-    "privacy": { "title": "Privacy & data", "description": "Preview account security and data controls.", "changePassword": "Change password", "passwordDescription": "Manage your account password.", "deleteAccount": "Delete account", "dangerZone": "Danger zone", "deleteDescription": "Preview the account deletion warning.", "passwordModalDescription": "Enter your current password and choose a new one.", "done": "Done", "cancel": "Cancel", "updatePassword": "Update password", "passwordUpdated": "Your password has been updated.", "currentPassword": "Current password", "newPassword": "New password", "confirmPassword": "Confirm new password" }
+    "general": {
+      "title": "General preferences",
+      "description": "Set the formats used for your TechGraph experience.",
+      "language": "Language",
+      "timeZone": "Time zone",
+      "dateFormat": "Date format",
+      "loading": "Loading account preferences...",
+      "saved": "Preferences are saved to your account.",
+      "reset": "Reset",
+      "saving": "Saving...",
+      "save": "Save changes",
+      "languages": {
+        "en": "English",
+        "es": "Spanish",
+        "ko": "Korean",
+        "ja": "Japanese",
+        "hi": "Hindi",
+        "fr": "French",
+        "de": "German"
+      },
+      "timeZones": {
+        "local": "Use device time zone",
+        "Asia/Kolkata": "India Standard Time (IST)",
+        "UTC": "Coordinated Universal Time (UTC)",
+        "America/New_York": "Eastern Time (US)",
+        "America/Los_Angeles": "Pacific Time (US)",
+        "Europe/London": "United Kingdom",
+        "Europe/Berlin": "Central European Time",
+        "Asia/Tokyo": "Japan Standard Time"
+      },
+      "dateFormats": {
+        "yyyy-MM-dd": "YYYY-MM-DD (2026-11-06)",
+        "MM/dd/yyyy": "MM/DD/YYYY (11/06/2026)",
+        "dd/MM/yyyy": "DD/MM/YYYY (06/11/2026)",
+        "dd MMM yyyy": "DD MMM YYYY (06 Nov 2026)"
+      }
+    },
+    "appearance": {
+      "title": "Appearance",
+      "description": "Preview the available theme and accent styles.",
+      "preview": "Preview",
+      "theme": "Interface theme",
+      "accentColor": "Accent color",
+      "selected": "Selected",
+      "loading": "Loading account preferences...",
+      "saved": "Selections are previewed here and saved to your account.",
+      "reset": "Reset",
+      "saving": "Saving...",
+      "save": "Save changes",
+      "themes": { "light": "Light", "dark": "Dark" },
+      "accents": {
+        "violet": "Violet",
+        "blue": "Blue",
+        "teal": "Teal",
+        "amber": "Amber"
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Choose which notification preferences to enable.",
+      "inApp": {
+        "title": "In-app notifications",
+        "description": "Updates and activity shown inside TechGraph."
+      },
+      "email": {
+        "title": "Email notifications",
+        "description": "Important updates sent to your email address."
+      }
+    },
+    "privacy": {
+      "title": "Privacy & data",
+      "description": "Preview account security and data controls.",
+      "changePassword": "Change password",
+      "passwordDescription": "Manage your account password.",
+      "deleteAccount": "Delete account",
+      "dangerZone": "Danger zone",
+      "deleteDescription": "Preview the account deletion warning.",
+      "passwordModalDescription": "Enter your current password and choose a new one.",
+      "done": "Done",
+      "cancel": "Cancel",
+      "updatePassword": "Update password",
+      "passwordUpdated": "Your password has been updated.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password"
+    }
   },
   "validation": {
     "name": {
@@ -342,4 +683,3 @@
     }
   }
 }
-
