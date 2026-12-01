@@ -11,6 +11,7 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { useEffect, useRef, useState } from "react"
 
 import { useAuth } from "@/context/AuthContext"
@@ -23,6 +24,7 @@ type NavbarProps = {
 }
 
 const Navbar = ({ onMenuClick }: NavbarProps) => {
+  const t = useTranslations("layout")
   const [profileOpen, setProfileOpen] = useState(false)
   const profileMenuRef = useRef<HTMLDivElement>(null)
   const pathname = usePathname()
@@ -31,7 +33,7 @@ const Navbar = ({ onMenuClick }: NavbarProps) => {
   const [search, setSearch] = useState("")
   const { data: knowledgeData } = useQuery(GET_KNOWLEDGE_FOR_EXPLORE)
   const segments = pathname.split("/").filter(Boolean)
-  const displayName = user?.name.trim() || "Account"
+  const displayName = user?.name.trim() || t("account")
   const initials = displayName
     .trim()
     .split(/\s+/)
@@ -73,14 +75,14 @@ const Navbar = ({ onMenuClick }: NavbarProps) => {
           <button
             type="button"
             onClick={onMenuClick}
-            aria-label="Open navigation"
+            aria-label={t("openNavigation")}
             className="text-text-secondary hover:bg-surface-hover rounded-lg p-2 lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
 
           <nav
-            aria-label="Breadcrumb"
+            aria-label={t("breadcrumb")}
             className="flex min-w-0 items-center gap-1 overflow-hidden text-sm"
           >
             <Link
@@ -124,7 +126,7 @@ const Navbar = ({ onMenuClick }: NavbarProps) => {
           <SearchInput
             value={search}
             onChange={setSearch}
-            placeholder="Search knowledge..."
+            placeholder={t("searchPlaceholder")}
             fetchSuggestions={async (query, signal) => {
               if (signal.aborted) return []
 
@@ -166,7 +168,7 @@ const Navbar = ({ onMenuClick }: NavbarProps) => {
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <Link
             href="/explore"
-            aria-label="Search knowledge"
+            aria-label={t("searchKnowledge")}
             className="hover:bg-surface-hover rounded-lg p-2 lg:hidden"
           >
             <Search className="text-text-muted h-5 w-5" />
@@ -178,7 +180,7 @@ const Navbar = ({ onMenuClick }: NavbarProps) => {
               onClick={() => setProfileOpen((value) => !value)}
               aria-expanded={profileOpen}
               aria-controls={profileOpen ? "navbar-profile-menu" : undefined}
-              aria-label="Open profile menu"
+              aria-label={t("openProfileMenu")}
               className="hover:bg-surface-hover flex items-center gap-2 rounded-lg p-1.5"
             >
               <div className="bg-primary text-background flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold">
@@ -207,20 +209,20 @@ const Navbar = ({ onMenuClick }: NavbarProps) => {
                     {user?.email}
                   </p>
                 </div>
-                <nav aria-label="Account">
+                <nav aria-label={t("account")}>
                   <Link
                     href="/profile"
                     onClick={() => setProfileOpen(false)}
                     className="text-text-secondary hover:bg-surface-hover mt-1 block w-full rounded-lg px-3 py-2 text-sm"
                   >
-                    Profile
+                    {t("profile")}
                   </Link>
                   <Link
                     href="/settings"
                     onClick={() => setProfileOpen(false)}
                     className="text-text-secondary hover:bg-surface-hover block w-full rounded-lg px-3 py-2 text-sm"
                   >
-                    Settings
+                    {t("settings")}
                   </Link>
                 </nav>
                 <button
@@ -230,7 +232,7 @@ const Navbar = ({ onMenuClick }: NavbarProps) => {
                   className="text-danger hover:bg-danger/10 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm disabled:opacity-50"
                 >
                   <LogOut size={15} aria-hidden="true" />
-                  {loggingOut ? "Logging out..." : "Logout"}
+                  {loggingOut ? t("loggingOut") : t("logout")}
                 </button>
               </div>
             )}

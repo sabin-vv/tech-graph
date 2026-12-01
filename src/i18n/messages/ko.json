@@ -1,4 +1,9 @@
 {
+  "layout": { "addKnowledge": "Add Knowledge", "main": "MAIN", "settings": "Settings", "logout": "Logout", "loggingOut": "Logging out...", "account": "Account", "profile": "Profile", "openNavigation": "Open navigation", "breadcrumb": "Breadcrumb", "searchPlaceholder": "Search knowledge...", "searchKnowledge": "Search knowledge", "openProfileMenu": "Open profile menu", "nav": { "Dashboard": "Dashboard", "My Knowledge": "My Knowledge", "Explore": "Explore", "Graph view": "Graph view", "Activity": "Activity" } },
+  "drawer": {
+    "connection": { "editTitle": "Edit Connection", "addTitle": "Add Connection", "description": "Connect this knowledge to another node.", "close": "Close drawer", "knowledge": "Knowledge", "loadingKnowledge": "Loading knowledge...", "selectKnowledge": "Select knowledge", "relation": "Relation", "preview": "Connection preview", "cancel": "Cancel", "updating": "Updating", "adding": "Adding...", "update": "Update Connection", "add": "Add Connection", "selectRelationError": "Please select a relation", "selectKnowledgeError": "Please select a knowledge", "relations": { "uses": "Uses", "related_to": "Related to", "part_of": "Part of", "depends_on": "Depends on", "built_with": "Built with", "extends": "Extends" } },
+    "resource": { "editTitle": "Edit Resource", "addTitle": "Add Resource", "editDescription": "Update this reference for your knowledge.", "addDescription": "Add a useful reference for this knowledge.", "close": "Close drawer", "title": "Title", "titlePlaceholder": "e.g., Node.js Documentation", "url": "URL", "urlPlaceholder": "https://example.com", "type": "Type", "typePlaceholder": "Select resource type", "description": "Description", "descriptionPlaceholder": "Briefly describe this resource...", "cancel": "Cancel", "updating": "Updating", "adding": "Adding...", "update": "Update Resource", "add": "Add Resource", "titleRequired": "Please enter a resource title", "urlRequired": "Please enter a resource URL", "typeRequired": "Please select a resource type", "descriptionRequired": "Please enter a resource description", "urlInvalid": "Please enter a valid URL", "types": { "article": "Article", "video": "Video", "documentation": "Documentation", "course": "Course", "github": "GitHub", "other": "Other" } }
+  },
   "common": {
     "language": "언어",
     "ui": {
@@ -245,6 +250,7 @@
       "emailVerifyFailed": "이메일 인증에 실패했습니다",
       "signupFailed": "가입에 실패했습니다. 다시 시도해 주세요"
     },
+    "guest": { "verifyError": "Unable to verify your session. Check your connection and try again.", "retry": "Try again", "redirecting": "Redirecting to dashboard...", "checking": "Checking identity..." },
     "marketing": {
       "titlePrefix": "기술 스택이 어떻게",
       "titleAccent": "연결되는지 확인하세요.",
@@ -282,7 +288,7 @@
     "entities": { "knowledge": "knowledge", "connection": "connection", "resource": "resource", "profile": "profile" }
   },
   "recentKnowledge": {
-    "title": "Recently Added Knowledge", "description": "Your most recently updated knowledge items", "loading": "Loading recent knowledge", "loadError": "Failed to load knowledge", "retry": "Try again", "emptyTitle": "No knowledge added yet", "emptyDescription": "Start building your knowledge graph by adding your first item.", "viewAll": "View All", "caption": "Recently added knowledge items", "knowledge": "Knowledge", "type": "Type", "tags": "Tags", "connections": "Connections", "resources": "Resources", "updated": "Updated", "types": { "technology": "Technology", "concept": "Concept", "algorithm": "Algorithm", "database": "Database" }
+    "title": "Recently Added Knowledge", "description": "Your most recently updated knowledge items", "loading": "Loading recent knowledge", "loadError": "Failed to load knowledge", "retry": "Try again", "emptyTitle": "No knowledge added yet", "emptyDescription": "Start building your knowledge graph by adding your first item.", "viewAll": "View All", "caption": "Recently added knowledge items", "knowledge": "Knowledge", "type": "Type", "tags": "Tags", "connections": "Connections", "resources": "Resources", "updated": "Updated", "justNow": "Just now", "types": { "technology": "Technology", "concept": "Concept", "algorithm": "Algorithm", "database": "Database" }
   },
   "settings": {
     "title": "Settings", "description": "Customize your TechGraph experience and knowledge workflow", "sectionsLabel": "Settings sections",
@@ -336,3 +342,4 @@
     }
   }
 }
+

@@ -1,6 +1,7 @@
 "use client"
 
 import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { ReactNode, useEffect, useState } from "react"
 
 import { getAuthToken } from "@/lib/auth"
@@ -14,6 +15,7 @@ interface GuestOnlyProps {
 }
 
 const GuestOnly = ({ children }: GuestOnlyProps) => {
+  const t = useTranslations("auth.guest")
   const router = useRouter()
   const { refreshUser, clearSession } = useAuth()
 
@@ -71,10 +73,10 @@ const GuestOnly = ({ children }: GuestOnlyProps) => {
     return (
       <div className="flex min-h-dvh items-center justify-center">
         <p className="text-text-secondary text-sm">
-          Unable to verify your session. Check your connection and try again.
+          {t("verifyError")}
         </p>
         <Button onClick={() => setRetryCount((count) => count + 1)}>
-          Try again
+          {t("retry")}
         </Button>
       </div>
     )
@@ -85,8 +87,8 @@ const GuestOnly = ({ children }: GuestOnlyProps) => {
       <div className="flex min-h-dvh items-center justify-center">
         <p className="text-text-secondary text-sm">
           {status === "redirecting"
-            ? "Redirecting to dashboard..."
-            : "Checking identity..."}
+            ? t("redirecting")
+            : t("checking")}
         </p>
       </div>
     )

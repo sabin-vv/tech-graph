@@ -2,6 +2,7 @@
 
 import { useMutation } from "@apollo/client/react"
 import { X } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { toast } from "sonner"
 
@@ -28,27 +29,27 @@ type ResourceTypeState = ResourceType | ""
 
 const resourceTypeOptions: SelectOption[] = [
   {
-    label: "Article",
+    label: "article",
     value: "article",
   },
   {
-    label: "Video",
+    label: "video",
     value: "video",
   },
   {
-    label: "Documentation",
+    label: "documentation",
     value: "documentation",
   },
   {
-    label: "Course",
+    label: "course",
     value: "course",
   },
   {
-    label: "GitHub",
+    label: "github",
     value: "github",
   },
   {
-    label: "Other",
+    label: "other",
     value: "other",
   },
 ]
@@ -59,6 +60,7 @@ const ResourceDrawerPanel = ({
   onSuccess,
   editingResource,
 }: Omit<ResourceDrawerProps, "open">) => {
+  const t = useTranslations("drawer.resource")
   const isEditing = Boolean(editingResource)
 
   const [title, setTitle] = useState(editingResource?.title ?? "")
@@ -97,29 +99,29 @@ const ResourceDrawerPanel = ({
     const trimmedDescription = description.trim()
 
     if (!trimmedTitle) {
-      setFormError("Please enter a resource title")
+      setFormError(t("titleRequired"))
       return
     }
 
     if (!trimmedUrl) {
-      setFormError("Please enter a resource URL")
+      setFormError(t("urlRequired"))
       return
     }
 
     if (!type) {
-      setFormError("Please select a resource type")
+      setFormError(t("typeRequired"))
       return
     }
 
     if (!trimmedDescription) {
-      setFormError("Please enter a resource description")
+      setFormError(t("descriptionRequired"))
       return
     }
 
     try {
       new URL(trimmedUrl)
     } catch {
-      setFormError("Please enter a valid URL")
+      setFormError(t("urlInvalid"))
       return
     }
 
@@ -167,6 +169,11 @@ const ResourceDrawerPanel = ({
     }
   }
 
+  const translatedResourceTypeOptions = resourceTypeOptions.map((option) => ({
+    ...option,
+    label: t(`types.${option.value}` as Parameters<typeof t>[0]),
+  }))
+
   return (
     <>
       <div className="fixed inset-0 z-40 bg-black/40" onClick={handleClose} />
@@ -176,13 +183,13 @@ const ResourceDrawerPanel = ({
           <div className="border-border flex items-center justify-between border-b p-5">
             <div>
               <h2 className="text-xl font-semibold">
-                {isEditing ? "Edit Resource" : "Add Resource"}
+                {isEditing ? t("editTitle") : t("addTitle")}
               </h2>
 
               <p className="text-text-secondary mt-1 text-sm">
                 {isEditing
-                  ? "Update this reference for your knowledge."
-                  : "Add a useful reference for this knowledge."}
+                  ? t("editDescription")
+                  : t("addDescription")}
               </p>
             </div>
 
@@ -191,7 +198,7 @@ const ResourceDrawerPanel = ({
               onClick={handleClose}
               disabled={loading}
               className="text-text-secondary hover:text-foreground rounded-md p-2 transition-colors disabled:opacity-50"
-              aria-label="Close drawer"
+              aria-label={t("close")}
             >
               <X size={20} />
             </button>
@@ -200,33 +207,33 @@ const ResourceDrawerPanel = ({
           <form onSubmit={handleSubmit} className="flex flex-1 flex-col">
             <div className="flex-1 space-y-5 overflow-y-auto p-5">
               <Input
-                label="Title"
-                placeholder="e.g., Node.js Documentation"
+                label={t("title")}
+                placeholder={t("titlePlaceholder")}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 disabled={loading}
               />
 
               <Input
-                label="URL"
-                placeholder="https://example.com"
+                label={t("url")}
+                placeholder={t("urlPlaceholder")}
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 disabled={loading}
               />
 
               <Select
-                label="Type"
-                options={resourceTypeOptions}
-                placeholder="Select resource type"
+                label={t("type")}
+                options={translatedResourceTypeOptions}
+                placeholder={t("typePlaceholder")}
                 value={type}
                 onChange={handleTypeChange}
                 disabled={loading}
               />
 
               <Textarea
-                label="Description"
-                placeholder="Briefly describe this resource..."
+                label={t("description")}
+                placeholder={t("descriptionPlaceholder")}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 disabled={loading}
@@ -246,17 +253,17 @@ const ResourceDrawerPanel = ({
                 onClick={handleClose}
                 disabled={loading}
               >
-                Cancel
+                {t("cancel")}
               </Button>
 
               <Button type="submit" loading={loading} disabled={loading}>
                 {loading
                   ? isEditing
-                    ? "Updating"
-                    : "Adding..."
+                    ? t("updating")
+                    : t("adding")
                   : isEditing
-                    ? "Update Resource"
-                    : "Add Resource"}
+                    ? t("update")
+                    : t("add")}
               </Button>
             </div>
           </form>

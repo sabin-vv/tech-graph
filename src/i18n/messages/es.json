@@ -1,4 +1,9 @@
 {
+  "layout": { "addKnowledge": "Añadir conocimiento", "main": "PRINCIPAL", "settings": "Configuración", "logout": "Cerrar sesión", "loggingOut": "Cerrando sesión...", "account": "Cuenta", "profile": "Perfil", "openNavigation": "Abrir navegación", "breadcrumb": "Migas de pan", "searchPlaceholder": "Buscar conocimiento...", "searchKnowledge": "Buscar conocimiento", "openProfileMenu": "Abrir menú de perfil", "nav": { "Dashboard": "Panel", "My Knowledge": "Mi conocimiento", "Explore": "Explorar", "Graph view": "Vista de grafo", "Activity": "Actividad" } },
+  "drawer": {
+    "connection": { "editTitle": "Edit Connection", "addTitle": "Add Connection", "description": "Connect this knowledge to another node.", "close": "Close drawer", "knowledge": "Knowledge", "loadingKnowledge": "Loading knowledge...", "selectKnowledge": "Select knowledge", "relation": "Relation", "preview": "Connection preview", "cancel": "Cancel", "updating": "Updating", "adding": "Adding...", "update": "Update Connection", "add": "Add Connection", "selectRelationError": "Please select a relation", "selectKnowledgeError": "Please select a knowledge", "relations": { "uses": "Uses", "related_to": "Related to", "part_of": "Part of", "depends_on": "Depends on", "built_with": "Built with", "extends": "Extends" } },
+    "resource": { "editTitle": "Edit Resource", "addTitle": "Add Resource", "editDescription": "Update this reference for your knowledge.", "addDescription": "Add a useful reference for this knowledge.", "close": "Close drawer", "title": "Title", "titlePlaceholder": "e.g., Node.js Documentation", "url": "URL", "urlPlaceholder": "https://example.com", "type": "Type", "typePlaceholder": "Select resource type", "description": "Description", "descriptionPlaceholder": "Briefly describe this resource...", "cancel": "Cancel", "updating": "Updating", "adding": "Adding...", "update": "Update Resource", "add": "Add Resource", "titleRequired": "Please enter a resource title", "urlRequired": "Please enter a resource URL", "typeRequired": "Please select a resource type", "descriptionRequired": "Please enter a resource description", "urlInvalid": "Please enter a valid URL", "types": { "article": "Article", "video": "Video", "documentation": "Documentation", "course": "Course", "github": "GitHub", "other": "Other" } }
+  },
   "common": {
     "language": "Idioma",
     "ui": {
@@ -245,6 +250,7 @@
       "emailVerifyFailed": "La verificación del correo electrónico falló",
       "signupFailed": "No se pudo crear la cuenta. Inténtalo de nuevo"
     },
+    "guest": { "verifyError": "No se pudo verificar tu sesión. Comprueba tu conexión e inténtalo de nuevo.", "retry": "Reintentar", "redirecting": "Redirigiendo al panel...", "checking": "Comprobando identidad..." },
     "marketing": {
       "titlePrefix": "Mira cómo se",
       "titleAccent": "conecta tu stack.",
@@ -281,7 +287,7 @@
     "title": "Actividad", "description": "Un historial de tus conocimientos, conexiones y recursos.", "loading": "Cargando actividad...", "loadError": "No se pudo cargar la actividad. Inténtalo de nuevo.", "retry": "Reintentar", "empty": "Aún no hay actividad. Las acciones que realices sobre conocimientos, conexiones y recursos aparecerán aquí.", "loadMoreError": "No se pudo cargar más actividad. Inténtalo de nuevo.", "loadMore": "Cargar más", "actions": { "added": "Añadido", "updated": "Actualizado", "deleted": "Eliminado", "created": "Creado" }, "entities": { "knowledge": "conocimiento", "connection": "conexión", "resource": "recurso", "profile": "perfil" }
   },
   "recentKnowledge": {
-    "title": "Recently Added Knowledge", "description": "Your most recently updated knowledge items", "loading": "Loading recent knowledge", "loadError": "Failed to load knowledge", "retry": "Try again", "emptyTitle": "No knowledge added yet", "emptyDescription": "Start building your knowledge graph by adding your first item.", "viewAll": "View All", "caption": "Recently added knowledge items", "knowledge": "Knowledge", "type": "Type", "tags": "Tags", "connections": "Connections", "resources": "Resources", "updated": "Updated", "types": { "technology": "Technology", "concept": "Concept", "algorithm": "Algorithm", "database": "Database" }
+    "title": "Recently Added Knowledge", "description": "Your most recently updated knowledge items", "loading": "Loading recent knowledge", "loadError": "Failed to load knowledge", "retry": "Try again", "emptyTitle": "No knowledge added yet", "emptyDescription": "Start building your knowledge graph by adding your first item.", "viewAll": "View All", "caption": "Recently added knowledge items", "knowledge": "Knowledge", "type": "Type", "tags": "Tags", "connections": "Connections", "resources": "Resources", "updated": "Updated", "justNow": "Just now", "types": { "technology": "Technology", "concept": "Concept", "algorithm": "Algorithm", "database": "Database" }
   },
   "settings": {
     "title": "Configuración", "description": "Personaliza tu experiencia en TechGraph y tu flujo de trabajo de conocimiento", "sectionsLabel": "Secciones de configuración", "nav": { "General": "General", "Appearance": "Apariencia", "Notifications": "Notificaciones", "Privacy & Data": "Privacidad y datos" },
@@ -329,3 +335,4 @@
     }
   }
 }
+

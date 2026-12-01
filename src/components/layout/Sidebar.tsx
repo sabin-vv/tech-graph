@@ -3,6 +3,7 @@ import { LogOut, Plus, Settings } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useTranslations } from "next-intl"
 
 import { useAuth } from "@/context/AuthContext"
 
@@ -10,6 +11,7 @@ import Button from "../ui/Button"
 import { mainNavigation } from "./navLinks"
 
 const Sidebar = () => {
+  const t = useTranslations("layout")
   const pathname = usePathname()
   const { loggingOut, logout } = useAuth()
 
@@ -38,11 +40,11 @@ const Sidebar = () => {
         <Link href="/knowledge/new" className="my-4 flex justify-center">
           <Button>
             <Plus size={16} />
-            Add Knowledge
+            {t("addKnowledge")}
           </Button>
         </Link>
 
-        <h4 className="text-text-muted text-xs tracking-wide">MAIN</h4>
+        <h4 className="text-text-muted text-xs tracking-wide">{t("main")}</h4>
         {mainNavigation.map(({ label, href, icon: Icon }) => (
           <Link
             key={href}
@@ -51,7 +53,7 @@ const Sidebar = () => {
             aria-current={isActive(href) ? "page" : undefined}
           >
             <Icon size={16} />
-            {label}
+            {t(`nav.${label}` as Parameters<typeof t>[0])}
           </Link>
         ))}
       </div>
@@ -61,7 +63,7 @@ const Sidebar = () => {
           className={navLinkClass("/settings")}
           aria-current={pathname.startsWith("/settings") ? "page" : undefined}
         >
-          <Settings size={16} /> Settings
+          <Settings size={16} /> {t("settings")}
         </Link>
         <Button
           variant="ghost"
@@ -69,7 +71,7 @@ const Sidebar = () => {
           onClick={() => void logout()}
           className="text-danger hover:bg-surface-hover w-full justify-start gap-2 rounded-md px-2 py-1.5 text-base hover:cursor-pointer"
         >
-          <LogOut size={16} /> Logout
+          <LogOut size={16} /> {loggingOut ? t("loggingOut") : t("logout")}
         </Button>
       </div>
     </div>

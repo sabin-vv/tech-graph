@@ -2,6 +2,7 @@
 
 import { useMutation, useQuery } from "@apollo/client/react"
 import { X } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { toast } from "sonner"
 
@@ -32,12 +33,12 @@ interface ConnectionDrawerProps {
 }
 
 const relationOptions = [
-  { label: "Uses", value: "uses" },
-  { label: "Related To", value: "related_to" },
-  { label: "Part Of", value: "part_of" },
-  { label: "Depends On", value: "depends_on" },
-  { label: "Built With", value: "built_with" },
-  { label: "Extends", value: "extends" },
+  { label: "uses", value: "uses" },
+  { label: "related_to", value: "related_to" },
+  { label: "part_of", value: "part_of" },
+  { label: "depends_on", value: "depends_on" },
+  { label: "built_with", value: "built_with" },
+  { label: "extends", value: "extends" },
 ]
 
 type RelationState = Relation | ""
@@ -50,6 +51,7 @@ const ConnectionDrawer = ({
   onSuccess,
   editingConnection,
 }: ConnectionDrawerProps) => {
+  const t = useTranslations("drawer.connection")
   const isEditing = Boolean(editingConnection)
   const [targetId, setTargetId] = useState("")
   const [relation, setRelation] = useState<RelationState>(
@@ -85,7 +87,7 @@ const ConnectionDrawer = ({
 
     if (isEditing) {
       if (!relation) {
-        setFormError("Please select a relation")
+        setFormError(t("selectRelationError"))
         return
       }
 
@@ -109,12 +111,12 @@ const ConnectionDrawer = ({
     }
 
     if (!targetId) {
-      setFormError("Please select a knowledge")
+      setFormError(t("selectKnowledgeError"))
       return
     }
 
     if (!relation) {
-      setFormError("Please select a relation")
+      setFormError(t("selectRelationError"))
       return
     }
 
@@ -142,6 +144,10 @@ const ConnectionDrawer = ({
     label: o.title,
     value: o.id,
   }))
+  const translatedRelationOptions = relationOptions.map((option) => ({
+    ...option,
+    label: t(`relations.${option.value}` as Parameters<typeof t>[0]),
+  }))
 
   if (!open) {
     return null
@@ -156,11 +162,11 @@ const ConnectionDrawer = ({
           <div className="border-border flex items-center justify-between border-b p-5">
             <div>
               <h2 className="text-xl font-semibold">
-                {isEditing ? "Edit Connection" : "Add Connection"}
+                {isEditing ? t("editTitle") : t("addTitle")}
               </h2>
 
               <p className="text-text-secondary mt-1 text-sm">
-                Connect this knowledge to another node.
+                {t("description")}
               </p>
             </div>
 
@@ -168,7 +174,7 @@ const ConnectionDrawer = ({
               type="button"
               onClick={onClose}
               className="text-text-secondary hover:text-foreground rounded-md p-2 transition-colors"
-              aria-label="Close drawer"
+              aria-label={t("close")}
             >
               <X size={20} />
             </button>
@@ -178,12 +184,12 @@ const ConnectionDrawer = ({
             <div className="flex-1 space-y-5 p-5">
               {!isEditing && (
                 <Select
-                  label="Knowledge"
+                  label={t("knowledge")}
                   options={knowledgeOptions}
                   placeholder={
                     knowledgeLoading
-                      ? "Loading knowledge..."
-                      : "Select knowledge"
+                      ? t("loadingKnowledge")
+                      : t("selectKnowledge")
                   }
                   value={targetId}
                   onChange={setTargetId}
@@ -191,8 +197,8 @@ const ConnectionDrawer = ({
                 />
               )}
               <Select
-                label="Relation"
-                options={relationOptions}
+                label={t("relation")}
+                options={translatedRelationOptions}
                 value={relation}
                 onChange={handleRelationChange}
               />
@@ -200,14 +206,15 @@ const ConnectionDrawer = ({
               {isEditing && editingConnection && (
                 <div className="border-border bg-background-secondary rounded-lg border p-4">
                   <p className="text-text-secondary mb-2 text-xs uppercase">
-                    Connection preview
+                    {t("preview")}
                   </p>
                   <p className="text-sm">
                     {editingConnection.sourceTitle}
                     <span className="text-primary mx-2">→</span>
                     {
                       relationOptions.find((item) => item.value === relation)
-                        ?.label
+                        ? t(`relations.${relation}` as Parameters<typeof t>[0])
+                        : null
                     }
                     <span className="text-primary mx-2">→</span>
                     {editingConnection.targetTitle}
@@ -218,7 +225,7 @@ const ConnectionDrawer = ({
               {!isEditing && targetId && relation && (
                 <div className="border-border bg-background-secondary rounded-lg border p-4">
                   <p className="text-text-secondary mb-2 text-xs uppercase">
-                    Connection preview
+                    {t("preview")}
                   </p>
 
                   <p className="text-sm">
@@ -226,7 +233,8 @@ const ConnectionDrawer = ({
                     <span className="text-primary mx-2">→</span>
                     {
                       relationOptions.find((item) => item.value === relation)
-                        ?.label
+                        ? t(`relations.${relation}` as Parameters<typeof t>[0])
+                        : null
                     }
                     <span className="text-primary mx-2">→</span>
                     {
@@ -247,16 +255,16 @@ const ConnectionDrawer = ({
 
             <div className="border-border flex justify-end gap-3 border-t p-5">
               <Button variant="secondary" onClick={onClose} disabled={loading}>
-                Cancel
+                {t("cancel")}
               </Button>
               <Button type="submit">
                 {loading
                   ? isEditing
-                    ? "Updating"
-                    : "Adding..."
+                    ? t("updating")
+                    : t("adding")
                   : isEditing
-                    ? "Update Connection"
-                    : "Add Connection"}
+                    ? t("update")
+                    : t("add")}
               </Button>
             </div>
           </form>

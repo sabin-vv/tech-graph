@@ -150,6 +150,7 @@ function ConnectionsCell({ count }: { count: number }) {
 }
 
 function UpdatedCell({ date }: { date: string }) {
+  const t = useTranslations("recentKnowledge")
   return (
     <time
       dateTime={date}
@@ -162,7 +163,7 @@ function UpdatedCell({ date }: { date: string }) {
         minute: "2-digit",
       })}
     >
-      {formatRelativeTime(date)}
+      {formatRelativeTime(date, t("justNow"))}
     </time>
   )
 }
@@ -258,7 +259,7 @@ function MobileCard({
                 minute: "2-digit",
               })}
             >
-              {formatRelativeTime(updatedAt)}
+              {formatRelativeTime(updatedAt, t("justNow"))}
             </time>
           </div>
         </div>
