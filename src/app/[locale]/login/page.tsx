@@ -9,8 +9,7 @@ import { toast } from "sonner"
 
 import { AuthMarketingSection } from "@/components/auth/AuthMarketingSection"
 import GuestOnly from "@/components/auth/GuestOnly"
-import SigninWithGithub from "@/components/auth/SigninWithGithub"
-import SigninWithGoogle from "@/components/auth/SigninWithGoogle"
+import SocialLogin from "@/components/auth/SocialLogin"
 import Button from "@/components/ui/Button"
 import Input from "@/components/ui/Input"
 import LocaleSwitcher from "@/components/ui/LocaleSwitcher"
@@ -139,8 +138,7 @@ const LoginPage = () => {
               <span className="border-border w-full border" />
             </div>
             <div className="space-y-2">
-              <SigninWithGithub className="w-full" />
-              <SigninWithGoogle className="w-full" />
+              <SocialLogin />
             </div>
             <div className="text-center text-sm">
               <span>{t("noAccount")} </span>{" "}
