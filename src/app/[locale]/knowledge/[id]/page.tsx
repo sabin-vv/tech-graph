@@ -1,8 +1,8 @@
 "use client"
 import { useQuery } from "@apollo/client/react"
 import { Pencil } from "lucide-react"
-import Link from "next/link"
 import { useParams } from "next/navigation"
+import { useTranslations } from "next-intl"
 
 import KnowledgeConnection from "@/components/features/knowledge/KnowledgeConnection"
 import KnowledgeDescription from "@/components/features/knowledge/KnowledgeDescription"
@@ -11,8 +11,10 @@ import KnowledgeResources from "@/components/features/knowledge/KnowledgeResourc
 import DashboardLayout from "@/components/layout/DashboardLayout"
 import PageHeader from "@/components/layout/PageHeader"
 import { GET_KNOWLEDGE_BY_ID } from "@/graphql/knowledge/queries"
+import { Link } from "@/i18n/navigation"
 
 const KnowledgeDetailsPage = () => {
+  const t = useTranslations("knowledge.details")
   const { id } = useParams<{ id: string }>()
 
   const { data, loading, error } = useQuery(GET_KNOWLEDGE_BY_ID, {
@@ -24,7 +26,7 @@ const KnowledgeDetailsPage = () => {
   if (loading) {
     return (
       <DashboardLayout>
-        <p>Loading knowledge...</p>
+        <p>{t("loading")}</p>
       </DashboardLayout>
     )
   }
@@ -32,7 +34,7 @@ const KnowledgeDetailsPage = () => {
   if (error) {
     return (
       <DashboardLayout>
-        <p role="alert">Unable to load knowledge: {error.message}</p>
+        <p role="alert">{t("loadError")}</p>
       </DashboardLayout>
     )
   }
@@ -40,7 +42,7 @@ const KnowledgeDetailsPage = () => {
   if (!knowledge) {
     return (
       <DashboardLayout>
-        <p>Knowledge not found.</p>
+        <p>{t("notFound")}</p>
       </DashboardLayout>
     )
   }
@@ -56,7 +58,7 @@ const KnowledgeDetailsPage = () => {
               className="border-border bg-surface hover:bg-surface-elevated inline-flex items-center gap-2 rounded-lg border px-4 py-2 transition-colors"
             >
               <Pencil size={16} aria-hidden="true" />
-              Edit
+              {t("edit")}
             </Link>
           }
         />

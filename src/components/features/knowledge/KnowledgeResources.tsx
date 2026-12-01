@@ -2,12 +2,12 @@
 
 import { useMutation, useQuery } from "@apollo/client/react"
 import { ExternalLink, FileText, Pencil, Plus, Trash2 } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { toast } from "sonner"
 
 import Button from "@/components/ui/Button"
 import Modal from "@/components/ui/Modal"
-import { RESOURCE_MESSAGE } from "@/constants/knowledgeMessages"
 import { DELETE_RESOURCE } from "@/graphql/resource/mutations"
 import { GET_RESOURCE_BY_KNOWLEDGE } from "@/graphql/resource/queries"
 import { AppError } from "@/lib/error"
@@ -29,6 +29,7 @@ export interface EditResource {
 }
 
 const KnowledgeResources = ({ knowledgeId }: KnowledgeResourcesProps) => {
+  const t = useTranslations("knowledge.resources")
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false)
   const [editResource, setEditResource] = useState<EditResource | null>(null)
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false)
@@ -68,7 +69,7 @@ const KnowledgeResources = ({ knowledgeId }: KnowledgeResourcesProps) => {
 
     try {
       await deleteResorce({ variables: { id: resourceToDelete } })
-      toast.success(RESOURCE_MESSAGE.RESOURCE_DELETED)
+      toast.success(t("deleted"))
       await refetch()
     } catch (error) {
       toast.error(AppError(error).message)
@@ -81,33 +82,33 @@ const KnowledgeResources = ({ knowledgeId }: KnowledgeResourcesProps) => {
         <div className="flex items-center gap-2">
           <FileText size={20} className="text-primary" />
 
-          <h2 className="text-xl">Resources</h2>
+          <h2 className="text-xl">{t("title")}</h2>
         </div>
 
         <Button variant="secondary" onClick={handleAddResource}>
           <Plus size={15} />
-          Add Resource
+          {t("add")}
         </Button>
       </div>
 
       {loading && (
         <div className="bg-surface px-4 py-4">
-          <p className="text-text-secondary text-sm">Loading resources...</p>
+          <p className="text-text-secondary text-sm">{t("loading")}</p>
         </div>
       )}
 
       {error && (
         <div className="bg-surface px-4 py-4">
-          <p className="text-sm text-red-400">Failed to load resources.</p>
+          <p className="text-sm text-red-400">{t("loadError")}</p>
         </div>
       )}
 
       {!loading && !error && resources.length === 0 && (
         <div className="bg-surface px-4 py-6 text-center">
-          <p className="text-text-secondary text-sm">No resources added yet.</p>
+          <p className="text-text-secondary text-sm">{t("empty")}</p>
 
           <p className="text-text-muted mt-1 text-xs">
-            Add documentation, articles, videos, and other useful references.
+            {t("emptyDescription")}
           </p>
         </div>
       )}
@@ -143,7 +144,7 @@ const KnowledgeResources = ({ knowledgeId }: KnowledgeResourcesProps) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-text-secondary hover:text-primary ml-4 shrink-0 rounded-md p-2 transition-colors"
-                  aria-label={`Open ${resource.title}`}
+                  aria-label={t("open", { title: resource.title })}
                 >
                   <ExternalLink size={17} />
                 </a>
@@ -189,11 +190,11 @@ const KnowledgeResources = ({ knowledgeId }: KnowledgeResourcesProps) => {
           setShowDeleteModal(false)
           setResourceToDelete(null)
         }}
-        title="Delete resource"
+        title={t("deleteTitle")}
         size="sm"
       >
         <p className="text-text-secondary text-center align-middle text-sm">
-          Are you sure you want to delete this resource?
+          {t("deleteDescription")}
         </p>
         <div className="mt-4 flex justify-center gap-2">
           <Button
@@ -204,7 +205,7 @@ const KnowledgeResources = ({ knowledgeId }: KnowledgeResourcesProps) => {
               setResourceToDelete(null)
             }}
           >
-            Cancel
+            {t("cancel")}
           </Button>
           <Button
             type="button"
@@ -212,7 +213,7 @@ const KnowledgeResources = ({ knowledgeId }: KnowledgeResourcesProps) => {
             onClick={handleConfirmDeleteResource}
             disabled={deleting}
           >
-            {deleting ? "Deleting..." : "Delete"}
+            {deleting ? t("deleting") : t("delete")}
           </Button>
         </div>
       </Modal>

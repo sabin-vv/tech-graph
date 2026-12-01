@@ -2,12 +2,12 @@
 
 import { useMutation, useQuery } from "@apollo/client/react"
 import { Pencil, Trash2, Waypoints } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { toast } from "sonner"
 
 import Button from "@/components/ui/Button"
 import Modal from "@/components/ui/Modal"
-import { CONNECTION_MESSAGE } from "@/constants/knowledgeMessages"
 import type { Relation } from "@/generated/graphql/graphql"
 import { DELETE_CONNECTION } from "@/graphql/connection/mutations"
 import { GET_CONNECTIONS_BY_KNOWLEDGE } from "@/graphql/connection/queries"
@@ -28,6 +28,7 @@ interface EditingConnection {
 }
 
 const KnowledgeConnection = ({ knowledgeId }: KnowledgeConnectionProps) => {
+  const t = useTranslations("knowledge.connections")
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false)
   const [editingConnection, setEditingConnection] =
     useState<EditingConnection | null>(null)
@@ -49,19 +50,19 @@ const KnowledgeConnection = ({ knowledgeId }: KnowledgeConnectionProps) => {
   const { data: knowledgeData } = useQuery(GET_KNOWLEDGE_FOR_CONNECTION)
   const source =
     knowledgeData?.knowledge.find((k) => k.id === knowledgeId)?.title ??
-    "Source"
+    t("source")
 
   const [deleteConnection, { loading: deleting }] =
     useMutation(DELETE_CONNECTION)
 
   const formatRelation = (relation: Relation, isSource: boolean): string => {
     const relationLabels: Record<Relation, [string, string]> = {
-      uses: ["USES", "USED BY"],
-      related_to: ["RELATED TO", "RELATED TO"],
-      part_of: ["PART OF", "CONTAINS"],
-      depends_on: ["DEPENDS ON", "REQUIRED BY"],
-      built_with: ["BUILT WITH", "USED TO BUILD"],
-      extends: ["EXTENDS", "EXTENDED BY"],
+      uses: [t("relations.uses"), t("relations.usedBy")],
+      related_to: [t("relations.relatedTo"), t("relations.relatedTo")],
+      part_of: [t("relations.partOf"), t("relations.contains")],
+      depends_on: [t("relations.dependsOn"), t("relations.requiredBy")],
+      built_with: [t("relations.builtWith"), t("relations.usedToBuild")],
+      extends: [t("relations.extends"), t("relations.extendedBy")],
     }
     return relationLabels[relation][isSource ? 0 : 1]
   }
@@ -99,7 +100,7 @@ const KnowledgeConnection = ({ knowledgeId }: KnowledgeConnectionProps) => {
           id: connectionToDelete,
         },
       })
-      toast.success(CONNECTION_MESSAGE.CONNECTION_DELETED)
+      toast.success(t("deleted"))
       await refetch()
     } catch (error) {
       toast.error(AppError(error).message)
@@ -114,10 +115,10 @@ const KnowledgeConnection = ({ knowledgeId }: KnowledgeConnectionProps) => {
       <div className="flex justify-between p-4">
         <h2 className="flex items-center gap-2 text-xl">
           <Waypoints size={20} color="#2698ff" />
-          Graph Connection
+          {t("title")}
         </h2>
         <Button variant="secondary" onClick={handleAddConnection}>
-          Add connection
+          {t("add")}
         </Button>
       </div>
 
@@ -126,7 +127,7 @@ const KnowledgeConnection = ({ knowledgeId }: KnowledgeConnectionProps) => {
           className="text-text-secondary bg-surface px-4 py-4 text-sm"
           role="status"
         >
-          Loading connections...
+          {t("loading")}
         </p>
       )}
 
@@ -136,18 +137,17 @@ const KnowledgeConnection = ({ knowledgeId }: KnowledgeConnectionProps) => {
           role="alert"
         >
           <p className="text-red-400">
-            Unable to load connections. Please try again.
+            {t("loadError")}
           </p>
           <Button variant="outline" onClick={() => void refetch()}>
-            Try again
+            {t("tryAgain")}
           </Button>
         </div>
       )}
 
       {!loading && !error && connections.length === 0 && (
         <p className="text-text-secondary bg-surface px-4 py-4 text-sm">
-          No connections yet. Add a connection to link this knowledge to another
-          item.
+          {t("empty")}
         </p>
       )}
       {!loading && !error && connections.length > 0 && (
@@ -187,7 +187,7 @@ const KnowledgeConnection = ({ knowledgeId }: KnowledgeConnectionProps) => {
                     onClick={() => handleDelete(connection.id)}
                     disabled={deleting}
                     loading={deletingConnectionId === connection.id}
-                    aria-label={`Delete connection to ${connectedKnowledge.title}`}
+                    aria-label={t("deleteFor", { title: connectedKnowledge.title })}
                   >
                     <Trash2 size={14} />
                   </Button>
@@ -213,11 +213,11 @@ const KnowledgeConnection = ({ knowledgeId }: KnowledgeConnectionProps) => {
           setShowDeleteModal(false)
           setConnectionToDelete(null)
         }}
-        title="Delete connection"
+        title={t("deleteTitle")}
         size="sm"
       >
         <p className="text-text-secondary text-center text-sm">
-          Are you sure you want to delete this connection?
+          {t("deleteDescription")}
         </p>
         <div className="mt-4 flex justify-center gap-2">
           <Button
@@ -228,7 +228,7 @@ const KnowledgeConnection = ({ knowledgeId }: KnowledgeConnectionProps) => {
               setConnectionToDelete(null)
             }}
           >
-            Cancel
+            {t("cancel")}
           </Button>
           <Button
             type="button"
@@ -236,7 +236,7 @@ const KnowledgeConnection = ({ knowledgeId }: KnowledgeConnectionProps) => {
             onClick={handleConfirmDelete}
             disabled={deleting}
           >
-            {deleting ? "Deleting..." : "Delete"}
+            {deleting ? t("deleting") : t("delete")}
           </Button>
         </div>
       </Modal>

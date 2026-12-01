@@ -141,6 +141,7 @@
       "cancel": "취소",
       "created": "지식이 성공적으로 생성되었습니다",
       "updated": "지식이 성공적으로 업데이트되었습니다",
+      "editPageTitle": "지식 편집",
       "types": { "technology": "기술", "concept": "개념", "algorithm": "알고리즘", "database": "데이터베이스" }
     },
     "preview": {
@@ -159,7 +160,11 @@
       "connectionsWillAppear": "지도가 확장되면 연결이 여기에 표시됩니다.",
       "types": { "technology": "기술", "concept": "개념", "algorithm": "알고리즘", "database": "데이터베이스" },
       "relations": { "uses": "사용", "related_to": "관련", "part_of": "일부", "depends_on": "의존", "built_with": "구축", "extends": "확장" }
-    }
+    },
+    "details": { "loading": "지식을 불러오는 중...", "loadError": "지식을 불러오지 못했습니다", "notFound": "지식을 찾을 수 없습니다.", "edit": "편집" },
+    "metrics": { "title": "지식 지표", "connections": "연결", "resources": "리소스", "tags": "태그", "lastUpdated": "최근 업데이트" },
+    "resources": { "title": "리소스", "add": "리소스 추가", "loading": "리소스를 불러오는 중...", "loadError": "리소스를 불러오지 못했습니다.", "empty": "아직 추가된 리소스가 없습니다.", "emptyDescription": "문서, 글, 동영상 및 유용한 참고 자료를 추가하세요.", "open": "{title} 열기", "deleteTitle": "리소스 삭제", "deleteDescription": "이 리소스를 삭제하시겠습니까?", "cancel": "취소", "deleting": "삭제 중...", "delete": "삭제", "deleted": "리소스가 삭제되었습니다" },
+    "connections": { "title": "그래프 연결", "add": "연결 추가", "source": "소스", "loading": "연결을 불러오는 중...", "loadError": "연결을 불러오지 못했습니다. 다시 시도해 주세요.", "tryAgain": "다시 시도", "empty": "아직 연결이 없습니다. 이 지식을 다른 항목과 연결하려면 연결을 추가하세요.", "deleteFor": "{title}에 대한 연결 삭제", "deleteTitle": "연결 삭제", "deleteDescription": "이 연결을 삭제하시겠습니까?", "cancel": "취소", "deleting": "삭제 중...", "delete": "삭제", "deleted": "연결이 삭제되었습니다", "relations": { "uses": "사용", "usedBy": "사용됨", "relatedTo": "관련", "partOf": "일부", "contains": "포함", "dependsOn": "의존", "requiredBy": "필요", "builtWith": "구축", "usedToBuild": "구축에 사용", "extends": "확장", "extendedBy": "확장됨" } }
   },
   "home": {
     "hero": {

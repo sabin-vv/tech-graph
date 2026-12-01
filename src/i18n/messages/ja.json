@@ -141,6 +141,7 @@
       "cancel": "キャンセル",
       "created": "ナレッジを作成しました",
       "updated": "ナレッジを更新しました",
+      "editPageTitle": "ナレッジを編集",
       "types": { "technology": "技術", "concept": "概念", "algorithm": "アルゴリズム", "database": "データベース" }
     },
     "preview": {
@@ -159,7 +160,11 @@
       "connectionsWillAppear": "マップが成長すると、ここに接続が表示されます。",
       "types": { "technology": "技術", "concept": "概念", "algorithm": "アルゴリズム", "database": "データベース" },
       "relations": { "uses": "使用", "related_to": "関連", "part_of": "一部", "depends_on": "依存", "built_with": "構築", "extends": "拡張" }
-    }
+    },
+    "details": { "loading": "ナレッジを読み込み中...", "loadError": "ナレッジを読み込めませんでした", "notFound": "ナレッジが見つかりません。", "edit": "編集" },
+    "metrics": { "title": "ナレッジの指標", "connections": "接続", "resources": "リソース", "tags": "タグ", "lastUpdated": "最終更新" },
+    "resources": { "title": "リソース", "add": "リソースを追加", "loading": "リソースを読み込み中...", "loadError": "リソースを読み込めませんでした。", "empty": "リソースはまだありません。", "emptyDescription": "ドキュメント、記事、動画などの参考資料を追加してください。", "open": "{title}を開く", "deleteTitle": "リソースを削除", "deleteDescription": "このリソースを削除してもよろしいですか？", "cancel": "キャンセル", "deleting": "削除中...", "delete": "削除", "deleted": "リソースを削除しました" },
+    "connections": { "title": "グラフ接続", "add": "接続を追加", "source": "ソース", "loading": "接続を読み込み中...", "loadError": "接続を読み込めませんでした。再試行してください。", "tryAgain": "再試行", "empty": "接続はまだありません。このナレッジを別の項目にリンクするには接続を追加してください。", "deleteFor": "{title}への接続を削除", "deleteTitle": "接続を削除", "deleteDescription": "この接続を削除してもよろしいですか？", "cancel": "キャンセル", "deleting": "削除中...", "delete": "削除", "deleted": "接続を削除しました", "relations": { "uses": "使用", "usedBy": "使用元", "relatedTo": "関連", "partOf": "一部", "contains": "含む", "dependsOn": "依存", "requiredBy": "必要", "builtWith": "構築", "usedToBuild": "構築に使用", "extends": "拡張", "extendedBy": "拡張元" } }
   },
   "home": {
     "hero": {

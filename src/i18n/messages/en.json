@@ -141,6 +141,7 @@
       "cancel": "Cancel",
       "created": "Knowledge created successfully",
       "updated": "Knowledge updated successfully",
+      "editPageTitle": "Edit Knowledge",
       "types": {
         "technology": "Technology",
         "concept": "Concept",
@@ -175,6 +176,63 @@
         "depends_on": "depends on",
         "built_with": "built with",
         "extends": "extends"
+      }
+    },
+    "details": {
+      "loading": "Loading knowledge...",
+      "loadError": "Unable to load knowledge",
+      "notFound": "Knowledge not found.",
+      "edit": "Edit"
+    },
+    "metrics": {
+      "title": "KNOWLEDGE METRICS",
+      "connections": "Connections",
+      "resources": "Resources",
+      "tags": "Tags",
+      "lastUpdated": "Last updated"
+    },
+    "resources": {
+      "title": "Resources",
+      "add": "Add Resource",
+      "loading": "Loading resources...",
+      "loadError": "Failed to load resources.",
+      "empty": "No resources added yet.",
+      "emptyDescription": "Add documentation, articles, videos, and other useful references.",
+      "open": "Open {title}",
+      "deleteTitle": "Delete resource",
+      "deleteDescription": "Are you sure you want to delete this resource?",
+      "cancel": "Cancel",
+      "deleting": "Deleting...",
+      "delete": "Delete",
+      "deleted": "Resource deleted successfully"
+    },
+    "connections": {
+      "title": "Graph Connection",
+      "add": "Add connection",
+      "source": "Source",
+      "loading": "Loading connections...",
+      "loadError": "Unable to load connections. Please try again.",
+      "tryAgain": "Try again",
+      "empty": "No connections yet. Add a connection to link this knowledge to another item.",
+      "deleteFor": "Delete connection to {title}",
+      "deleteTitle": "Delete connection",
+      "deleteDescription": "Are you sure you want to delete this connection?",
+      "cancel": "Cancel",
+      "deleting": "Deleting...",
+      "delete": "Delete",
+      "deleted": "Connection deleted successfully",
+      "relations": {
+        "uses": "USES",
+        "usedBy": "USED BY",
+        "relatedTo": "RELATED TO",
+        "partOf": "PART OF",
+        "contains": "CONTAINS",
+        "dependsOn": "DEPENDS ON",
+        "requiredBy": "REQUIRED BY",
+        "builtWith": "BUILT WITH",
+        "usedToBuild": "USED TO BUILD",
+        "extends": "EXTENDS",
+        "extendedBy": "EXTENDED BY"
       }
     }
   },

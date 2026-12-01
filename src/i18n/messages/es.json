@@ -141,6 +141,7 @@
       "cancel": "Cancelar",
       "created": "Conocimiento creado correctamente",
       "updated": "Conocimiento actualizado correctamente",
+      "editPageTitle": "Editar conocimiento",
       "types": { "technology": "Tecnología", "concept": "Concepto", "algorithm": "Algoritmo", "database": "Base de datos" }
     },
     "preview": {
@@ -159,7 +160,11 @@
       "connectionsWillAppear": "Las conexiones aparecerán aquí a medida que crezca tu mapa.",
       "types": { "technology": "Tecnología", "concept": "Concepto", "algorithm": "Algoritmo", "database": "Base de datos" },
       "relations": { "uses": "usa", "related_to": "relacionado con", "part_of": "parte de", "depends_on": "depende de", "built_with": "construido con", "extends": "extiende" }
-    }
+    },
+    "details": { "loading": "Cargando conocimientos...", "loadError": "No se pudo cargar el conocimiento", "notFound": "No se encontró el conocimiento.", "edit": "Editar" },
+    "metrics": { "title": "MÉTRICAS DEL CONOCIMIENTO", "connections": "Conexiones", "resources": "Recursos", "tags": "Etiquetas", "lastUpdated": "Última actualización" },
+    "resources": { "title": "Recursos", "add": "Añadir recurso", "loading": "Cargando recursos...", "loadError": "No se pudieron cargar los recursos.", "empty": "Aún no hay recursos.", "emptyDescription": "Añade documentación, artículos, vídeos y otras referencias útiles.", "open": "Abrir {title}", "deleteTitle": "Eliminar recurso", "deleteDescription": "¿Seguro que quieres eliminar este recurso?", "cancel": "Cancelar", "deleting": "Eliminando...", "delete": "Eliminar", "deleted": "Recurso eliminado correctamente" },
+    "connections": { "title": "Conexión del grafo", "add": "Añadir conexión", "source": "Origen", "loading": "Cargando conexiones...", "loadError": "No se pudieron cargar las conexiones. Inténtalo de nuevo.", "tryAgain": "Intentar de nuevo", "empty": "Aún no hay conexiones. Añade una para vincular este conocimiento con otro elemento.", "deleteFor": "Eliminar conexión con {title}", "deleteTitle": "Eliminar conexión", "deleteDescription": "¿Seguro que quieres eliminar esta conexión?", "cancel": "Cancelar", "deleting": "Eliminando...", "delete": "Eliminar", "deleted": "Conexión eliminada correctamente", "relations": { "uses": "USA", "usedBy": "USADO POR", "relatedTo": "RELACIONADO CON", "partOf": "PARTE DE", "contains": "CONTIENE", "dependsOn": "DEPENDE DE", "requiredBy": "REQUERIDO POR", "builtWith": "CONSTRUIDO CON", "usedToBuild": "USADO PARA CREAR", "extends": "EXTIENDE", "extendedBy": "EXTENDIDO POR" } }
   },
   "home": {
     "hero": {

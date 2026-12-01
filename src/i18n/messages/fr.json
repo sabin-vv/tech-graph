@@ -141,6 +141,7 @@
       "cancel": "Annuler",
       "created": "Connaissance créée avec succès",
       "updated": "Connaissance mise à jour avec succès",
+      "editPageTitle": "Modifier la connaissance",
       "types": { "technology": "Technologie", "concept": "Concept", "algorithm": "Algorithme", "database": "Base de données" }
     },
     "preview": {
@@ -159,7 +160,11 @@
       "connectionsWillAppear": "Les connexions apparaîtront ici au fur et à mesure que votre carte grandira.",
       "types": { "technology": "Technologie", "concept": "Concept", "algorithm": "Algorithme", "database": "Base de données" },
       "relations": { "uses": "utilise", "related_to": "associé à", "part_of": "fait partie de", "depends_on": "dépend de", "built_with": "créé avec", "extends": "étend" }
-    }
+    },
+    "details": { "loading": "Chargement des connaissances...", "loadError": "Impossible de charger la connaissance", "notFound": "Connaissance introuvable.", "edit": "Modifier" },
+    "metrics": { "title": "MÉTRIQUES DE LA CONNAISSANCE", "connections": "Connexions", "resources": "Ressources", "tags": "Étiquettes", "lastUpdated": "Dernière mise à jour" },
+    "resources": { "title": "Ressources", "add": "Ajouter une ressource", "loading": "Chargement des ressources...", "loadError": "Impossible de charger les ressources.", "empty": "Aucune ressource pour le moment.", "emptyDescription": "Ajoutez de la documentation, des articles, des vidéos et d’autres références utiles.", "open": "Ouvrir {title}", "deleteTitle": "Supprimer la ressource", "deleteDescription": "Voulez-vous vraiment supprimer cette ressource ?", "cancel": "Annuler", "deleting": "Suppression...", "delete": "Supprimer", "deleted": "Ressource supprimée avec succès" },
+    "connections": { "title": "Connexion du graphe", "add": "Ajouter une connexion", "source": "Source", "loading": "Chargement des connexions...", "loadError": "Impossible de charger les connexions. Veuillez réessayer.", "tryAgain": "Réessayer", "empty": "Aucune connexion pour le moment. Ajoutez-en une pour relier cette connaissance à un autre élément.", "deleteFor": "Supprimer la connexion vers {title}", "deleteTitle": "Supprimer la connexion", "deleteDescription": "Voulez-vous vraiment supprimer cette connexion ?", "cancel": "Annuler", "deleting": "Suppression...", "delete": "Supprimer", "deleted": "Connexion supprimée avec succès", "relations": { "uses": "UTILISE", "usedBy": "UTILISÉ PAR", "relatedTo": "ASSOCIÉ À", "partOf": "FAIT PARTIE DE", "contains": "CONTIENT", "dependsOn": "DÉPEND DE", "requiredBy": "REQUIS PAR", "builtWith": "CRÉÉ AVEC", "usedToBuild": "UTILISÉ POUR CRÉER", "extends": "ÉTEND", "extendedBy": "ÉTENDU PAR" } }
   },
   "home": {
     "hero": {

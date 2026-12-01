@@ -141,6 +141,7 @@
       "cancel": "Abbrechen",
       "created": "Wissen erfolgreich erstellt",
       "updated": "Wissen erfolgreich aktualisiert",
+      "editPageTitle": "Wissen bearbeiten",
       "types": { "technology": "Technologie", "concept": "Konzept", "algorithm": "Algorithmus", "database": "Datenbank" }
     },
     "preview": {
@@ -159,7 +160,11 @@
       "connectionsWillAppear": "Verbindungen erscheinen hier, wenn dein Graph wächst.",
       "types": { "technology": "Technologie", "concept": "Konzept", "algorithm": "Algorithmus", "database": "Datenbank" },
       "relations": { "uses": "verwendet", "related_to": "bezogen auf", "part_of": "Teil von", "depends_on": "hängt ab von", "built_with": "erstellt mit", "extends": "erweitert" }
-    }
+    },
+    "details": { "loading": "Wissen wird geladen...", "loadError": "Wissen konnte nicht geladen werden", "notFound": "Wissen nicht gefunden.", "edit": "Bearbeiten" },
+    "metrics": { "title": "WISSENSMETRIKEN", "connections": "Verbindungen", "resources": "Ressourcen", "tags": "Tags", "lastUpdated": "Zuletzt aktualisiert" },
+    "resources": { "title": "Ressourcen", "add": "Ressource hinzufügen", "loading": "Ressourcen werden geladen...", "loadError": "Ressourcen konnten nicht geladen werden.", "empty": "Noch keine Ressourcen hinzugefügt.", "emptyDescription": "Füge Dokumentation, Artikel, Videos und andere nützliche Referenzen hinzu.", "open": "{title} öffnen", "deleteTitle": "Ressource löschen", "deleteDescription": "Möchtest du diese Ressource wirklich löschen?", "cancel": "Abbrechen", "deleting": "Wird gelöscht...", "delete": "Löschen", "deleted": "Ressource erfolgreich gelöscht" },
+    "connections": { "title": "Graphverbindung", "add": "Verbindung hinzufügen", "source": "Quelle", "loading": "Verbindungen werden geladen...", "loadError": "Verbindungen konnten nicht geladen werden. Bitte versuche es erneut.", "tryAgain": "Erneut versuchen", "empty": "Noch keine Verbindungen. Füge eine Verbindung hinzu, um dieses Wissen mit einem anderen Element zu verknüpfen.", "deleteFor": "Verbindung zu {title} löschen", "deleteTitle": "Verbindung löschen", "deleteDescription": "Möchtest du diese Verbindung wirklich löschen?", "cancel": "Abbrechen", "deleting": "Wird gelöscht...", "delete": "Löschen", "deleted": "Verbindung erfolgreich gelöscht", "relations": { "uses": "VERWENDET", "usedBy": "VERWENDET VON", "relatedTo": "BEZOGEN AUF", "partOf": "TEIL VON", "contains": "ENTHÄLT", "dependsOn": "HÄNGT AB VON", "requiredBy": "ERFORDERLICH FÜR", "builtWith": "ERSTELLT MIT", "usedToBuild": "VERWENDET ZUM ERSTELLEN", "extends": "ERWEITERT", "extendedBy": "ERWEITERT VON" } }
   },
   "home": {
     "hero": {
