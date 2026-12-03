@@ -43,6 +43,7 @@ type Documents = {
     "\n  mutation DeleteResource($id: ID!) {\n    deleteResource(id: $id)\n  }\n": typeof types.DeleteResourceDocument,
     "\n  query GetResources {\n    resources {\n      id\n      userId\n      knowledgeId\n      title\n      url\n      type\n      description\n      user {\n        id\n        name\n      }\n      knowledge {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n": typeof types.GetResourcesDocument,
     "\n  query GetResourcesByKnowledge($id: ID!) {\n    resourcesByKnowledge(id: $id) {\n      id\n      userId\n      knowledgeId\n      title\n      url\n      type\n      description\n      user {\n        id\n        name\n      }\n      knowledge {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n": typeof types.GetResourcesByKnowledgeDocument,
+    "\n  query GlobalSearch($query: String!, $limit: Int, $cursor: String) {\n    globalSearch(query: $query, limit: $limit, cursor: $cursor) {\n      items {\n        id\n        category\n        title\n        subtitle\n        href\n      }\n      nextCursor\n      hasMore\n    }\n  }\n": typeof types.GlobalSearchDocument,
     "\n  mutation UpdateUserSettings($input: UpdateUserSettingsInput!) {\n    updateUserSettings(input: $input) {\n      language\n      timeZone\n      dateFormat\n      theme\n      accentColor\n      inAppNotifications\n      emailNotifications\n    }\n  }\n": typeof types.UpdateUserSettingsDocument,
     "\n  query UserSettings {\n    userSettings {\n      language\n      timeZone\n      dateFormat\n      theme\n      accentColor\n      inAppNotifications\n      emailNotifications\n    }\n  }\n": typeof types.UserSettingsDocument,
 };
@@ -76,6 +77,7 @@ const documents: Documents = {
     "\n  mutation DeleteResource($id: ID!) {\n    deleteResource(id: $id)\n  }\n": types.DeleteResourceDocument,
     "\n  query GetResources {\n    resources {\n      id\n      userId\n      knowledgeId\n      title\n      url\n      type\n      description\n      user {\n        id\n        name\n      }\n      knowledge {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n": types.GetResourcesDocument,
     "\n  query GetResourcesByKnowledge($id: ID!) {\n    resourcesByKnowledge(id: $id) {\n      id\n      userId\n      knowledgeId\n      title\n      url\n      type\n      description\n      user {\n        id\n        name\n      }\n      knowledge {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n": types.GetResourcesByKnowledgeDocument,
+    "\n  query GlobalSearch($query: String!, $limit: Int, $cursor: String) {\n    globalSearch(query: $query, limit: $limit, cursor: $cursor) {\n      items {\n        id\n        category\n        title\n        subtitle\n        href\n      }\n      nextCursor\n      hasMore\n    }\n  }\n": types.GlobalSearchDocument,
     "\n  mutation UpdateUserSettings($input: UpdateUserSettingsInput!) {\n    updateUserSettings(input: $input) {\n      language\n      timeZone\n      dateFormat\n      theme\n      accentColor\n      inAppNotifications\n      emailNotifications\n    }\n  }\n": types.UpdateUserSettingsDocument,
     "\n  query UserSettings {\n    userSettings {\n      language\n      timeZone\n      dateFormat\n      theme\n      accentColor\n      inAppNotifications\n      emailNotifications\n    }\n  }\n": types.UserSettingsDocument,
 };
@@ -210,6 +212,10 @@ export function graphql(source: "\n  query GetResources {\n    resources {\n    
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  query GetResourcesByKnowledge($id: ID!) {\n    resourcesByKnowledge(id: $id) {\n      id\n      userId\n      knowledgeId\n      title\n      url\n      type\n      description\n      user {\n        id\n        name\n      }\n      knowledge {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n"): (typeof documents)["\n  query GetResourcesByKnowledge($id: ID!) {\n    resourcesByKnowledge(id: $id) {\n      id\n      userId\n      knowledgeId\n      title\n      url\n      type\n      description\n      user {\n        id\n        name\n      }\n      knowledge {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query GlobalSearch($query: String!, $limit: Int, $cursor: String) {\n    globalSearch(query: $query, limit: $limit, cursor: $cursor) {\n      items {\n        id\n        category\n        title\n        subtitle\n        href\n      }\n      nextCursor\n      hasMore\n    }\n  }\n"): (typeof documents)["\n  query GlobalSearch($query: String!, $limit: Int, $cursor: String) {\n    globalSearch(query: $query, limit: $limit, cursor: $cursor) {\n      items {\n        id\n        category\n        title\n        subtitle\n        href\n      }\n      nextCursor\n      hasMore\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
