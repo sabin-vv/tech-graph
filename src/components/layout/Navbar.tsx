@@ -6,14 +6,13 @@ import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { useEffect, useRef, useState } from "react"
 
-import { useAuth } from "@/context/AuthContext"
-import { GLOBAL_SEARCH } from "@/graphql/search/queries"
-import { Link, usePathname, useRouter } from "@/i18n/navigation"
-
 import GlobalSearchInput, {
   type GlobalSearchPage,
   type GlobalSearchResult,
-} from "../ui/GlobalSearchInput"
+} from "@/components/search/GlobalSearchInput"
+import { useAuth } from "@/context/AuthContext"
+import { GLOBAL_SEARCH } from "@/graphql/search/queries"
+import { Link, usePathname, useRouter } from "@/i18n/navigation"
 
 const Navbar = () => {
   const t = useTranslations("layout")

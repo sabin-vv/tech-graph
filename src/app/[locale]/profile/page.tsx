@@ -1,5 +1,5 @@
-import ProfileDetails from "@/components/features/profile/ProfileDetails"
 import DashboardLayout from "@/components/layout/DashboardLayout"
+import ProfileDetails from "@/components/profile/ProfileDetails"
 
 const ProfilePage = () => {
   return (

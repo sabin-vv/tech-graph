@@ -5,10 +5,10 @@ import { Maximize, Minus, Plus } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useMemo, useRef, useState } from "react"
 
-import GraphDetailsPanel from "@/components/features/graph/GraphDetailsPanel"
+import GraphDetailsPanel from "@/components/graph/GraphDetailsPanel"
 import KnowledgeGraph, {
   type KnowledgeGraphRef,
-} from "@/components/features/graph/KnowledgeGraph"
+} from "@/components/graph/KnowledgeGraph"
 import DashboardLayout from "@/components/layout/DashboardLayout"
 import PageHeader from "@/components/layout/PageHeader"
 import Button from "@/components/ui/Button"

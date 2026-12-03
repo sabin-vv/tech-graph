@@ -30,8 +30,6 @@ import {
 } from "@/graphql/dashboard/queries"
 import { GET_RESOURCES } from "@/graphql/resource/queries"
 import { Link } from "@/i18n/navigation"
-import { formatDate } from "@/utils/date"
-
 import {
   formatRelativeTime,
   type KnowledgeItem,
@@ -41,7 +39,8 @@ import {
   sortKnowledgeItems,
   type SortState,
   TYPE_COLORS,
-} from "./recentKnowledgeUtils"
+} from "@/lib/recentKnowledgeUtils"
+import { formatDate } from "@/utils/date"
 
 function SortableHeader({
   label,
@@ -307,9 +306,7 @@ function EmptyState() {
       <div className="bg-surface-elevated text-text-tertiary mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full">
         <GitBranch size={24} />
       </div>
-      <h3 className="text-foreground text-sm font-medium">
-        {t("emptyTitle")}
-      </h3>
+      <h3 className="text-foreground text-sm font-medium">{t("emptyTitle")}</h3>
       <p className="text-text-secondary mt-1 text-xs">
         {t("emptyDescription")}
       </p>
@@ -343,9 +340,7 @@ function ErrorState({
           />
         </svg>
       </div>
-      <h3 className="text-foreground text-sm font-medium">
-        {t("loadError")}
-      </h3>
+      <h3 className="text-foreground text-sm font-medium">{t("loadError")}</h3>
       <p className="text-text-secondary mt-1 text-xs">{message}</p>
       <Button variant="outline" size="sm" onClick={onRetry} className="mt-4">
         {t("retry")}
@@ -453,10 +448,7 @@ export default function RecentKnowledge() {
         aria-busy="true"
         aria-label={t("loading")}
       >
-        <SectionHeader
-          title={t("title")}
-          description={t("description")}
-        />
+        <SectionHeader title={t("title")} description={t("description")} />
         <div className="overflow-x-auto">
           <SharedTable role="table" className="min-w-205 table-fixed">
             <TableHeader className="bg-background-secondary/40">
@@ -464,9 +456,15 @@ export default function RecentKnowledge() {
                 <TableHead className="w-1/6">{t("knowledge")}</TableHead>
                 <TableHead className="w-1/6">{t("type")}</TableHead>
                 <TableHead className="w-1/6">{t("tags")}</TableHead>
-                <TableHead className="w-1/6 text-center">{t("connections")}</TableHead>
-                <TableHead className="w-1/6 text-center">{t("resources")}</TableHead>
-                <TableHead className="w-1/6 text-center">{t("updated")}</TableHead>
+                <TableHead className="w-1/6 text-center">
+                  {t("connections")}
+                </TableHead>
+                <TableHead className="w-1/6 text-center">
+                  {t("resources")}
+                </TableHead>
+                <TableHead className="w-1/6 text-center">
+                  {t("updated")}
+                </TableHead>
               </SharedTableRow>
             </TableHeader>
             <LoadingSkeleton />
@@ -479,10 +477,7 @@ export default function RecentKnowledge() {
   if (error) {
     return (
       <section className="border-border rounded-lg border" aria-live="polite">
-        <SectionHeader
-          title={t("title")}
-          description={t("description")}
-        />
+        <SectionHeader title={t("title")} description={t("description")} />
         <ErrorState message={error.message} onRetry={handleRetry} />
       </section>
     )
@@ -491,10 +486,7 @@ export default function RecentKnowledge() {
   if (!sortedItems.length) {
     return (
       <section className="border-border rounded-lg border">
-        <SectionHeader
-          title={t("title")}
-          description={t("description")}
-        />
+        <SectionHeader title={t("title")} description={t("description")} />
         <EmptyState />
       </section>
     )

@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { toast } from "sonner"
 
-import KnowledgeCardGrid from "@/components/features/knowledge/KnowledgeCardGrid"
+import KnowledgeCardGrid from "@/components/knowledge/KnowledgeCardGrid"
 import DashboardLayout from "@/components/layout/DashboardLayout"
 import PageHeader from "@/components/layout/PageHeader"
 import Button from "@/components/ui/Button"

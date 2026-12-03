@@ -5,11 +5,11 @@ import { useState } from "react"
 
 import Button from "@/components/ui/Button"
 
+import AppearanceForm from "./forms/AppearanceForm"
+import GeneralForm from "./forms/GeneralForm"
+import NotificationForm from "./forms/NotificationForm"
+import PrivacyAndDataForm from "./forms/PrivacyAndDataForm"
 import { settingsNavItems } from "./settings.constants"
-import AppearanceForm from "./SettingsForms/AppearanceForm"
-import GeneralForm from "./SettingsForms/GeneralForm"
-import NotificationForm from "./SettingsForms/NotificationForm"
-import PrivacyAndDataForm from "./SettingsForms/PrivacyAndDataForm"
 
 const formMap: Record<string, React.ComponentType> = {
   General: GeneralForm,

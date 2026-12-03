@@ -4,7 +4,7 @@ import { useQuery } from "@apollo/client/react"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 
-import ActivityList from "@/components/features/activity/ActivityList"
+import ActivityList from "@/components/activity/ActivityList"
 import DashboardLayout from "@/components/layout/DashboardLayout"
 import PageHeader from "@/components/layout/PageHeader"
 import Button from "@/components/ui/Button"

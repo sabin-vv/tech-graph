@@ -3,7 +3,7 @@
 import { useParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 
-import KnowledgeForm from "@/components/features/knowledge/KnowledgeForm"
+import KnowledgeForm from "@/components/knowledge/KnowledgeForm"
 import DashboardLayout from "@/components/layout/DashboardLayout"
 import PageHeader from "@/components/layout/PageHeader"
 

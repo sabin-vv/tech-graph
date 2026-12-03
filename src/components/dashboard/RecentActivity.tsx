@@ -3,7 +3,7 @@
 import { useQuery } from "@apollo/client/react"
 import { useTranslations } from "next-intl"
 
-import ActivityList from "@/components/features/activity/ActivityList"
+import ActivityList from "@/components/activity/ActivityList"
 import SectionHeader from "@/components/layout/SectionHeader"
 import Button from "@/components/ui/Button"
 import { GET_RECENT_ACTIVITY } from "@/graphql/activity/queries"
