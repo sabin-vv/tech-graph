@@ -16,7 +16,6 @@ import LocaleSwitcher from "@/components/ui/LocaleSwitcher"
 import Password from "@/components/ui/Password"
 import { LOGIN } from "@/graphql/auth/mutations"
 import { useRouter } from "@/i18n/navigation"
-import { setAuthToken } from "@/lib/auth"
 import { AppError } from "@/lib/error"
 import { getAuthValidationMessages } from "@/lib/validationMessages"
 import { createLoginSchema, LoginData } from "@/schemas/auth.schema"
@@ -52,14 +51,12 @@ const LoginPage = () => {
         },
       })
 
-      const token = data?.login.token
-      if (!token) {
+      if (!data?.login.user) {
         toast.error(auth("messages.loginFailed"))
         setLoginError(auth("messages.loginFailed"))
         return
       }
 
-      setAuthToken(token)
       toast.success(auth("messages.loginSuccess"))
       router.replace("/dashboard")
     } catch (error) {

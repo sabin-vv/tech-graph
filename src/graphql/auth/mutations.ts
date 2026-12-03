@@ -3,7 +3,6 @@ import { graphql } from "@/generated/graphql"
 export const LOGIN = graphql(`
   mutation Login($email: String!, $password: String!) {
     login(email: $email, password: $password) {
-      token
       user {
         id
         name
@@ -25,13 +24,18 @@ export const CHANGE_PASSWORD = graphql(`
 export const SIGNUP = graphql(`
   mutation Signup($input: SignupInput!, $verificationToken: String!) {
     signup(input: $input, verificationToken: $verificationToken) {
-      token
       user {
         id
         name
         email
       }
     }
+  }
+`)
+
+export const LOGOUT = graphql(`
+  mutation Logout {
+    logout
   }
 `)
 

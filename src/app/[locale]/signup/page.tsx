@@ -106,7 +106,7 @@ const SignupPage = () => {
         variables: { input, verificationToken },
       })
 
-      if (!signupData?.signup.token) {
+      if (!signupData?.signup.user) {
         setOtpError(auth("messages.signupFailed"))
         return
       }
@@ -115,7 +115,7 @@ const SignupPage = () => {
       setPendingSignup(null)
       setChallengeId(null)
       toast.success(auth("messages.accountCreated"))
-      router.replace("/login")
+      router.replace("/dashboard")
     } catch (error) {
       setOtpError(AppError(error).message)
     }

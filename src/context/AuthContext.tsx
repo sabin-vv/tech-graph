@@ -1,6 +1,6 @@
 "use client"
 
-import { useApolloClient } from "@apollo/client/react"
+import { useApolloClient, useMutation } from "@apollo/client/react"
 import {
   createContext,
   type ReactNode,
@@ -12,9 +12,9 @@ import {
 import { toast } from "sonner"
 
 import type { MeQuery } from "@/generated/graphql/graphql"
+import { LOGOUT } from "@/graphql/auth/mutations"
 import { ME } from "@/graphql/auth/queries"
 import { useRouter } from "@/i18n/navigation"
-import { removeAuthToken } from "@/lib/auth"
 import { authClient } from "@/lib/authClient"
 import {
   AppError,
@@ -39,6 +39,7 @@ const AuthContext = createContext<AuthContextValue | null>(null)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const client = useApolloClient()
+  const [logoutMutation] = useMutation(LOGOUT)
   const router = useRouter()
   const refreshPromise = useRef<Promise<AuthUser | null> | null>(null)
   const [user, setUser] = useState<AuthUser | null>(null)
@@ -79,7 +80,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [client])
 
   const clearSession = useCallback(async () => {
-    removeAuthToken()
     setUser(null)
     setError(null)
     await client.clearStore()
@@ -88,13 +88,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(async () => {
     setLoggingOut(true)
     try {
+      await logoutMutation()
       await authClient.signOut()
     } finally {
       await clearSession().catch(() => {})
       router.replace("/login")
       setLoggingOut(false)
     }
-  }, [clearSession, router])
+  }, [clearSession, logoutMutation, router])
 
   const updateUser = useCallback((nextUser: AuthUser) => {
     setUser(nextUser)

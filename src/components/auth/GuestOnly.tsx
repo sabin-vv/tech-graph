@@ -4,7 +4,6 @@ import { useTranslations } from "next-intl"
 import { ReactNode, useEffect, useState } from "react"
 
 import { useRouter } from "@/i18n/navigation"
-import { getAuthToken } from "@/lib/auth"
 import { isAuthenticationError } from "@/lib/error"
 
 import { useAuth } from "../../context/AuthContext"
@@ -28,15 +27,6 @@ const GuestOnly = ({ children }: GuestOnlyProps) => {
     let active = true
 
     const checkAuthentication = async () => {
-      const token = getAuthToken()
-
-      if (!token) {
-        await Promise.resolve()
-        if (active) {
-          setStatus("guest")
-        }
-        return
-      }
       try {
         const user = await refreshUser()
         if (user) {
