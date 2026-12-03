@@ -1,10 +1,9 @@
 "use client"
 import { LogOut, Plus, Settings } from "lucide-react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
 import { useTranslations } from "next-intl"
 
 import { useAuth } from "@/context/AuthContext"
+import { Link, usePathname } from "@/i18n/navigation"
 
 import Button from "../ui/Button"
 import { mainNavigation } from "./navLinks"

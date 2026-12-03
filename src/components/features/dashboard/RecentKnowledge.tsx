@@ -10,7 +10,6 @@ import {
   GitBranch,
   Tag,
 } from "lucide-react"
-import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { useMemo, useState } from "react"
 
@@ -30,6 +29,7 @@ import {
   GET_RECENT_KNOWLEDGE_CONNECTIONS,
 } from "@/graphql/dashboard/queries"
 import { GET_RESOURCES } from "@/graphql/resource/queries"
+import { Link } from "@/i18n/navigation"
 import { formatDate } from "@/utils/date"
 
 import {

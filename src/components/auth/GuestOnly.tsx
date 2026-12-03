@@ -1,9 +1,9 @@
 "use client"
 
-import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { ReactNode, useEffect, useState } from "react"
 
+import { useRouter } from "@/i18n/navigation"
 import { getAuthToken } from "@/lib/auth"
 import { isAuthenticationError } from "@/lib/error"
 

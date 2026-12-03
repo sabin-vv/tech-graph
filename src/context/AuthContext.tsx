@@ -1,8 +1,6 @@
 "use client"
 
 import { useApolloClient } from "@apollo/client/react"
-import { useRouter } from "next/navigation"
-import { useLocale } from "next-intl"
 import {
   createContext,
   type ReactNode,
@@ -15,6 +13,7 @@ import { toast } from "sonner"
 
 import type { MeQuery } from "@/generated/graphql/graphql"
 import { ME } from "@/graphql/auth/queries"
+import { useRouter } from "@/i18n/navigation"
 import { removeAuthToken } from "@/lib/auth"
 import { authClient } from "@/lib/authClient"
 import {
@@ -39,7 +38,6 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const locale = useLocale()
   const client = useApolloClient()
   const router = useRouter()
   const refreshPromise = useRef<Promise<AuthUser | null> | null>(null)
@@ -93,10 +91,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await authClient.signOut()
     } finally {
       await clearSession().catch(() => {})
-      router.replace(locale === "en" ? "/login" : `${locale}/login`)
+      router.replace("/login")
       setLoggingOut(false)
     }
-  }, [clearSession, router, locale])
+  }, [clearSession, router])
 
   const updateUser = useCallback((nextUser: AuthUser) => {
     setUser(nextUser)

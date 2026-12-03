@@ -2,7 +2,6 @@
 
 import { useQuery } from "@apollo/client/react"
 import { Maximize, Minus, Plus } from "lucide-react"
-import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useMemo, useRef, useState } from "react"
 
@@ -16,6 +15,7 @@ import Button from "@/components/ui/Button"
 import SearchInput from "@/components/ui/SearchInput"
 import { GET_CONNECTIONS } from "@/graphql/connection/queries"
 import { GET_GRAPH_KNOWLEDGE } from "@/graphql/graph/queries"
+import { useRouter } from "@/i18n/navigation"
 
 const GraphPage = () => {
   const t = useTranslations("graph")

@@ -1,13 +1,13 @@
 "use client"
 
 import { useQuery } from "@apollo/client/react"
-import Link from "next/link"
 import { useTranslations } from "next-intl"
 
 import ActivityList from "@/components/features/activity/ActivityList"
 import SectionHeader from "@/components/layout/SectionHeader"
 import Button from "@/components/ui/Button"
 import { GET_RECENT_ACTIVITY } from "@/graphql/activity/queries"
+import { Link } from "@/i18n/navigation"
 
 const RecentActivity = () => {
   const t = useTranslations("dashboard.activity")

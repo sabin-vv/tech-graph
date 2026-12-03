@@ -14,7 +14,6 @@ import {
   useReactFlow,
 } from "@xyflow/react"
 import { MoveRight } from "lucide-react"
-import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { useEffect, useMemo, useState } from "react"
 
@@ -25,6 +24,7 @@ import type {
 } from "@/generated/graphql/graphql"
 import { GET_CONNECTIONS } from "@/graphql/connection/queries"
 import { GET_KNOWLEDGE } from "@/graphql/knowledge/queries"
+import { Link } from "@/i18n/navigation"
 
 const hiddenHandleStyle = `
   .react-flow__node .react-flow__handle {

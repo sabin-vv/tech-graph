@@ -1,7 +1,6 @@
 "use client"
 
 import { Network } from "lucide-react"
-import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useSyncExternalStore } from "react"
 
@@ -13,6 +12,7 @@ import DashboardLayout from "@/components/layout/DashboardLayout"
 import PageHeader from "@/components/layout/PageHeader"
 import Button from "@/components/ui/Button"
 import { useAuth } from "@/context/AuthContext"
+import { useRouter } from "@/i18n/navigation"
 
 const getGreeting = () => {
   const hour = new Date().getHours()
