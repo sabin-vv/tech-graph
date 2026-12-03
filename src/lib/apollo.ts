@@ -4,7 +4,7 @@ import { SetContextLink } from "@apollo/client/link/context"
 import { getAuthToken } from "./auth"
 
 const httpLink = new HttpLink({
-  uri: "http://localhost:4000/graphql",
+  uri: `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000"}/graphql`,
   credentials: "include",
 })
 
