@@ -3,6 +3,7 @@ import { FcGoogle } from "react-icons/fc"
 import { IoLogoGithub } from "react-icons/io"
 import { toast } from "sonner"
 
+import { env } from "@/config/env"
 import { authClient } from "@/lib/authClient"
 
 import Button from "../ui/Button"
@@ -13,8 +14,8 @@ const SocialLogin = () => {
 
   const callbackURL =
     locale === "en"
-      ? `${process.env.NEXT_PUBLIC_APP_URL}/dashboard`
-      : `${process.env.NEXT_PUBLIC_APP_URL}/${locale}/dashboard`
+      ? `${env.NEXT_PUBLIC_APP_URL}/dashboard`
+      : `${env.NEXT_PUBLIC_APP_URL}/${locale}/dashboard`
 
   const handleGoogleAuth = async () => {
     const { error } = await authClient.signIn.social({
