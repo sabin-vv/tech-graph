@@ -70,7 +70,7 @@ const DashboardLayout = ({ children }: DashBoardProps) => {
           <Sidebar />
         </aside>
 
-        <main className="min-h-0 min-w-0 flex-1 space-y-5 overflow-y-auto pb-24 lg:pb-0 lg:pl-8">
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col space-y-5 overflow-y-auto pb-24 lg:pb-0 lg:pl-8">
           {children}
         </main>
       </div>

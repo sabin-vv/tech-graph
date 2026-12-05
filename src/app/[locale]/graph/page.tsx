@@ -70,7 +70,7 @@ const GraphPage = () => {
         }
       />
 
-      <div className="relative flex-1">
+      <div className="relative min-h-0 flex-1 overflow-hidden">
         {loading && (
           <div className="border-border bg-surface flex h-full flex-1 items-center justify-center rounded-lg border">
             <p className="text-text-secondary text-sm">{t("loading")}</p>
