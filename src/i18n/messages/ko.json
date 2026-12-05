@@ -1,0 +1,682 @@
+{
+  "layout": {
+    "addKnowledge": "Add Knowledge",
+    "main": "MAIN",
+    "settings": "Settings",
+    "logout": "Logout",
+    "loggingOut": "Logging out...",
+    "account": "Account",
+    "profile": "Profile",
+    "openNavigation": "Open navigation",
+    "breadcrumb": "Breadcrumb",
+    "searchPlaceholder": "Search knowledge...",
+    "searchKnowledge": "Search knowledge",
+    "openProfileMenu": "Open profile menu",
+    "nav": {
+      "knowledgeShort": "Knowledge",
+      "graphShort": "Graph",
+      "Dashboard": "Dashboard",
+      "My Knowledge": "My Knowledge",
+      "Explore": "Explore",
+      "Graph view": "Graph view",
+      "Activity": "Activity"
+    }
+  },
+  "drawer": {
+    "connection": {
+      "editTitle": "Edit Connection",
+      "addTitle": "Add Connection",
+      "description": "Connect this knowledge to another node.",
+      "close": "Close drawer",
+      "knowledge": "Knowledge",
+      "loadingKnowledge": "Loading knowledge...",
+      "selectKnowledge": "Select knowledge",
+      "relation": "Relation",
+      "preview": "Connection preview",
+      "cancel": "Cancel",
+      "updating": "Updating",
+      "adding": "Adding...",
+      "update": "Update Connection",
+      "add": "Add Connection",
+      "selectRelationError": "Please select a relation",
+      "selectKnowledgeError": "Please select a knowledge",
+      "relations": {
+        "uses": "Uses",
+        "related_to": "Related to",
+        "part_of": "Part of",
+        "depends_on": "Depends on",
+        "built_with": "Built with",
+        "extends": "Extends"
+      }
+    },
+    "resource": {
+      "editTitle": "Edit Resource",
+      "addTitle": "Add Resource",
+      "editDescription": "Update this reference for your knowledge.",
+      "addDescription": "Add a useful reference for this knowledge.",
+      "close": "Close drawer",
+      "title": "Title",
+      "titlePlaceholder": "e.g., Node.js Documentation",
+      "url": "URL",
+      "urlPlaceholder": "https://example.com",
+      "type": "Type",
+      "typePlaceholder": "Select resource type",
+      "description": "Description",
+      "descriptionPlaceholder": "Briefly describe this resource...",
+      "cancel": "Cancel",
+      "updating": "Updating",
+      "adding": "Adding...",
+      "update": "Update Resource",
+      "add": "Add Resource",
+      "titleRequired": "Please enter a resource title",
+      "urlRequired": "Please enter a resource URL",
+      "typeRequired": "Please select a resource type",
+      "descriptionRequired": "Please enter a resource description",
+      "urlInvalid": "Please enter a valid URL",
+      "types": {
+        "article": "Article",
+        "video": "Video",
+        "documentation": "Documentation",
+        "course": "Course",
+        "github": "GitHub",
+        "other": "Other"
+      }
+    }
+  },
+  "common": {
+    "language": "언어",
+    "ui": {
+      "closeDialog": "대화 상자 닫기",
+      "showPassword": "비밀번호 표시",
+      "hidePassword": "비밀번호 숨기기",
+      "search": "검색...",
+      "clearSearch": "검색 지우기",
+      "removeSelected": "{value} 삭제",
+      "selectOption": "옵션 선택",
+      "loading": "로드 중...",
+      "noSuggestions": "추천 항목 없음",
+      "suggestionsError": "추천 항목을 불러오지 못했습니다"
+    }
+  },
+  "nav": {
+    "features": "기능",
+    "howItWorks": "작동 방식",
+    "explore": "둘러보기",
+    "signIn": "로그인",
+    "getStarted": "시작하기",
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기"
+  },
+  "explore": {
+    "title": "지식 탐색",
+    "description": "컬렉션의 지식을 검색하고 탐색하세요",
+    "searchLabel": "지식 검색",
+    "searchPlaceholder": "기술, 개념 검색...",
+    "sortLabel": "정렬 기준",
+    "typeLabel": "유형",
+    "tagLabel": "태그",
+    "allTags": "모든 태그",
+    "activeFilters": "활성 필터:",
+    "searchFilter": "검색: “{value}”",
+    "removeSearchFilter": "검색 필터 삭제: {value}",
+    "removeTypeFilter": "유형 필터 삭제: {value}",
+    "removeTagFilter": "태그 필터 삭제: {value}",
+    "clearFilters": "필터 지우기",
+    "loading": "지식을 불러오는 중...",
+    "loadError": "지식을 불러오지 못했습니다",
+    "tryAgain": "다시 시도",
+    "empty": "지식을 찾을 수 없습니다. 컬렉션 탐색을 시작하려면 항목을 추가하세요.",
+    "noResults": "검색 및 필터와 일치하는 결과가 없습니다.",
+    "types": {
+      "all": "모든 유형",
+      "technology": "기술",
+      "concept": "개념",
+      "algorithm": "알고리즘",
+      "database": "데이터베이스"
+    },
+    "sort": {
+      "recentlyUpdated": "최근 업데이트순",
+      "titleAsc": "제목: A부터 Z",
+      "titleDesc": "제목: Z부터 A"
+    }
+  },
+  "graph": {
+    "title": "지식 그래프",
+    "description": "지식 간의 관계를 탐색하세요.",
+    "addKnowledge": "지식 추가",
+    "loading": "지식 그래프를 불러오는 중...",
+    "loadError": "지식 그래프를 불러오지 못했습니다.",
+    "emptyTitle": "지식을 찾을 수 없습니다",
+    "emptyDescription": "지식 노드를 만들어 그래프를 구성하세요.",
+    "searchPlaceholder": "지식 검색...",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
+    "fitView": "화면에 맞추기",
+    "selectNode": "정보를 보려면 노드를 선택하세요.",
+    "closeInfo": "지식 정보 닫기",
+    "incoming": "들어오는 연결",
+    "outgoing": "나가는 연결",
+    "overview": "개요",
+    "noDescription": "설명이 없습니다.",
+    "relatedKnowledge": "관련 지식",
+    "viewAll": "모두 보기",
+    "noRelatedKnowledge": "아직 관련 지식이 없습니다.",
+    "addConnection": "연결 추가",
+    "openKnowledge": "지식 열기",
+    "types": {
+      "technology": "기술",
+      "concept": "개념",
+      "algorithm": "알고리즘",
+      "database": "데이터베이스"
+    },
+    "relations": {
+      "uses": "사용",
+      "related_to": "관련",
+      "part_of": "일부",
+      "depends_on": "의존",
+      "built_with": "구축",
+      "extends": "확장"
+    }
+  },
+  "knowledge": {
+    "title": "내 지식",
+    "description": "컬렉션의 개념, 기술 및 아이디어를 관리하세요.",
+    "addKnowledge": "지식 추가",
+    "loading": "지식을 불러오는 중...",
+    "loadError": "지식을 불러오지 못했습니다. 다시 시도해 주세요.",
+    "tryAgain": "다시 시도",
+    "emptyTitle": "컬렉션이 비어 있습니다",
+    "emptyDescription": "첫 번째 개념, 기술 또는 아이디어를 추가해 시작하세요.",
+    "itemCount": "{count, plural, one {#개 항목} other {#개 항목}}",
+    "deleteTitle": "지식 삭제",
+    "deleteDescription": "이 지식 항목을 삭제하시겠습니까?",
+    "cancel": "취소",
+    "deleting": "삭제 중...",
+    "delete": "삭제",
+    "deleted": "지식이 성공적으로 삭제되었습니다",
+    "edit": "{title} 편집",
+    "deleteItem": "{title} 삭제",
+    "open": "{title} 열기",
+    "types": {
+      "technology": "기술",
+      "concept": "개념",
+      "algorithm": "알고리즘",
+      "database": "데이터베이스"
+    },
+    "form": {
+      "pageTitle": "지식 추가",
+      "pageDescription": "개념, 기술, 도구 또는 아이디어를 지식 그래프에 추가하세요.",
+      "loading": "지식을 불러오는 중...",
+      "basicInformation": "기본 정보",
+      "knowledgeName": "지식 이름",
+      "knowledgeNamePlaceholder": "예: React, Event Sourcing, Kubernetes",
+      "type": "유형",
+      "description": "설명",
+      "descriptionPlaceholder": "이 지식 노드를 간단히 설명하세요...",
+      "tags": "태그",
+      "tagPlaceholder": "태그 추가...",
+      "tagCount": "{count}/{max}개 태그",
+      "tagTooLong": "태그는 {max}자 이하이어야 합니다",
+      "maxTags": "최대 {max}개의 태그를 추가할 수 있습니다",
+      "tagExists": "이미 존재하는 태그입니다",
+      "requiredFields": "필수 항목을 모두 입력해 주세요",
+      "saveChanges": "변경 사항 저장",
+      "createKnowledge": "지식 생성",
+      "cancel": "취소",
+      "created": "지식이 성공적으로 생성되었습니다",
+      "updated": "지식이 성공적으로 업데이트되었습니다",
+      "editPageTitle": "지식 편집",
+      "types": {
+        "technology": "기술",
+        "concept": "개념",
+        "algorithm": "알고리즘",
+        "database": "데이터베이스"
+      }
+    },
+    "preview": {
+      "preview": "미리보기",
+      "untitledKnowledge": "제목 없는 지식",
+      "knowledge": "지식",
+      "noTags": "아직 태그가 없습니다",
+      "connections": "연결",
+      "resources": "리소스",
+      "mapPreview": "지도 미리보기",
+      "loading": "로드 중",
+      "links": "{count}개 링크",
+      "untitled": "제목 없음",
+      "loadingConnections": "연결을 불러오는 중...",
+      "noConnectedKnowledge": "아직 연결된 지식이 없습니다",
+      "connectionsWillAppear": "지도가 확장되면 연결이 여기에 표시됩니다.",
+      "types": {
+        "technology": "기술",
+        "concept": "개념",
+        "algorithm": "알고리즘",
+        "database": "데이터베이스"
+      },
+      "relations": {
+        "uses": "사용",
+        "related_to": "관련",
+        "part_of": "일부",
+        "depends_on": "의존",
+        "built_with": "구축",
+        "extends": "확장"
+      }
+    },
+    "details": {
+      "loading": "지식을 불러오는 중...",
+      "loadError": "지식을 불러오지 못했습니다",
+      "notFound": "지식을 찾을 수 없습니다.",
+      "edit": "편집"
+    },
+    "metrics": {
+      "title": "지식 지표",
+      "connections": "연결",
+      "resources": "리소스",
+      "tags": "태그",
+      "lastUpdated": "최근 업데이트"
+    },
+    "resources": {
+      "title": "리소스",
+      "add": "리소스 추가",
+      "loading": "리소스를 불러오는 중...",
+      "loadError": "리소스를 불러오지 못했습니다.",
+      "empty": "아직 추가된 리소스가 없습니다.",
+      "emptyDescription": "문서, 글, 동영상 및 유용한 참고 자료를 추가하세요.",
+      "open": "{title} 열기",
+      "deleteTitle": "리소스 삭제",
+      "deleteDescription": "이 리소스를 삭제하시겠습니까?",
+      "cancel": "취소",
+      "deleting": "삭제 중...",
+      "delete": "삭제",
+      "deleted": "리소스가 삭제되었습니다"
+    },
+    "connections": {
+      "title": "그래프 연결",
+      "add": "연결 추가",
+      "source": "소스",
+      "loading": "연결을 불러오는 중...",
+      "loadError": "연결을 불러오지 못했습니다. 다시 시도해 주세요.",
+      "tryAgain": "다시 시도",
+      "empty": "아직 연결이 없습니다. 이 지식을 다른 항목과 연결하려면 연결을 추가하세요.",
+      "deleteFor": "{title}에 대한 연결 삭제",
+      "deleteTitle": "연결 삭제",
+      "deleteDescription": "이 연결을 삭제하시겠습니까?",
+      "cancel": "취소",
+      "deleting": "삭제 중...",
+      "delete": "삭제",
+      "deleted": "연결이 삭제되었습니다",
+      "relations": {
+        "uses": "사용",
+        "usedBy": "사용됨",
+        "relatedTo": "관련",
+        "partOf": "일부",
+        "contains": "포함",
+        "dependsOn": "의존",
+        "requiredBy": "필요",
+        "builtWith": "구축",
+        "usedToBuild": "구축에 사용",
+        "extends": "확장",
+        "extendedBy": "확장됨"
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "badge": "개발자를 위한 개인 지식 그래프",
+      "titlePrefix": "당신의 기술 지식이",
+      "titleAccent": " 연결됩니다.",
+      "description": "기술과 개념을 정리하고, 관련 아이디어를 연결하며, 모든 것이 하나의 시각적 지식 그래프 안에서 어떻게 맞물리는지 탐험하세요.",
+      "getStarted": "시작하기",
+      "exploreDemo": "데모 둘러보기"
+    },
+    "features": {
+      "title": "배운 모든 것이 연결됩니다.",
+      "description": "개발자로서 마주치는 기술, 개념, 자원을 연결하는 개인 지식 시스템을 만들어 보세요.",
+      "organizeTitle": "지식 정리하기",
+      "organizeDescription": "기술, 개념, 라이브러리, 도구를 기록하세요.",
+      "connectionsTitle": "연결 만들기",
+      "connectionsDescription": "지식 항목 간 의미 있는 관계를 정의하세요.",
+      "discoverTitle": "탐색하고 발견하기",
+      "discoverDescription": "지식을 탐색하며 더 큰 그림을 살펴보세요."
+    },
+    "steps": {
+      "titlePrefix": "지식 그래프를",
+      "titleAccent": " 3단계로 구축하세요.",
+      "addTitle": "지식 추가",
+      "addDescription": "기술과 개념에 대한 지식 항목을 만드세요.",
+      "connectTitle": "아이디어 연결",
+      "connectDescription": "관련 지식을 의미 있는 관계로 연결하세요.",
+      "exploreTitle": "그래프 탐색",
+      "exploreDescription": "지식이 어떻게 연결되어 있는지 탐색하고 발견하세요."
+    },
+    "cta": {
+      "title": "배운 것을 연결된 지식으로 바꾸세요.",
+      "description": "기술, 개념, 도구 등에 대한 구조화된 시각적 지도를 만들어 보세요.",
+      "getStarted": "시작하기"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "다시 오신 것을 환영합니다",
+      "subtitle": "지식 그래프 구축을 계속해 보세요",
+      "email": "이메일",
+      "password": "비밀번호",
+      "remember": "로그인 상태 유지",
+      "forgotPassword": "비밀번호를 잊으셨나요?",
+      "submit": "로그인",
+      "noAccount": "계정이 없으신가요?",
+      "signUp": "계정 만들기"
+    },
+    "signup": {
+      "title": "워크스페이스 만들기",
+      "subtitle": "지식 그래프 구축을 시작해 보세요",
+      "name": "이름",
+      "email": "이메일",
+      "password": "비밀번호",
+      "confirmPassword": "비밀번호 확인",
+      "submit": "계정 만들기",
+      "hasAccount": "이미 계정이 있으신가요?",
+      "login": "로그인"
+    },
+    "common": { "or": "또는" },
+    "placeholders": {
+      "email": "name@example.kr",
+      "name": "이름",
+      "password": "비밀번호 만들기",
+      "confirmPassword": "비밀번호 확인"
+    },
+    "social": {
+      "github": "GitHub로 계속하기",
+      "google": "Google로 계속하기"
+    },
+    "messages": {
+      "loginSuccess": "다시 오신 것을 환영합니다!",
+      "loginFailed": "로그인에 실패했습니다",
+      "accountCreated": "계정이 성공적으로 생성되었습니다",
+      "otpSent": "인증 코드가 전송되었습니다",
+      "otpResent": "새 인증 코드가 전송되었습니다",
+      "otpSendFailed": "인증 코드를 보낼 수 없습니다",
+      "emailVerifyFailed": "이메일 인증에 실패했습니다",
+      "signupFailed": "가입에 실패했습니다. 다시 시도해 주세요"
+    },
+    "guest": {
+      "verifyError": "Unable to verify your session. Check your connection and try again.",
+      "retry": "Try again",
+      "redirecting": "Redirecting to dashboard...",
+      "checking": "Checking identity..."
+    },
+    "marketing": {
+      "titlePrefix": "기술 스택이 어떻게",
+      "titleAccent": "연결되는지 확인하세요.",
+      "description": "TechGraph는 흩어진 문서, 프레임워크, 기억 속 메모를 당신이 아는 모든 것을 담은 살아 있는 지도로 바꿉니다.",
+      "nodesMappedDaily": "매일 매핑되는 노드",
+      "frameworksIndexed": "색인된 프레임워크",
+      "devsOnTechGraph": "TECHGRAPH의 개발자"
+    },
+    "otp": {
+      "title": "이메일 인증",
+      "description": "{email}로 전송된 6자리 코드를 입력하세요",
+      "verifyEmail": "이메일 인증",
+      "verificationCode": "이메일 인증 코드",
+      "digit": "숫자 {number}",
+      "changeEmail": "이메일 변경",
+      "didNotReceive": "코드를 받지 못하셨나요?",
+      "resendIn": "{seconds}초 후 재전송",
+      "resending": "재전송 중...",
+      "resendNow": "지금 재전송"
+    }
+  },
+  "profile": {
+    "loading": "프로필을 불러오는 중...",
+    "loadError": "프로필을 불러오지 못했습니다. 다시 시도해 주세요.",
+    "retry": "다시 시도",
+    "avatarAlt": "{name}의 프로필 사진",
+    "initialsAlt": "{name}의 프로필 이니셜",
+    "changePicture": "프로필 사진 변경",
+    "edit": "편집",
+    "knowledgeItems": "지식 항목",
+    "resources": "리소스",
+    "about": "소개",
+    "cancel": "취소",
+    "save": "저장",
+    "uploadingPicture": "사진 업로드 중...",
+    "updateSuccess": "프로필이 업데이트되었습니다",
+    "updateError": "프로필을 업데이트할 수 없습니다",
+    "avatarPrepareError": "아바타 업로드를 준비할 수 없습니다",
+    "avatarUploadError": "아바타를 업로드할 수 없습니다",
+    "avatarSaveError": "아바타를 저장할 수 없습니다",
+    "avatarSuccess": "프로필 사진이 업데이트되었습니다",
+    "removeSkill": "{skill} 삭제",
+    "skillLimitReached": "한도에 도달했습니다",
+    "addSkill": "기술 추가",
+    "fields": {
+      "name": { "label": "이름", "placeholder": "예: Sabin vv" },
+      "title": { "label": "직함", "placeholder": "예: 풀스택 개발자" },
+      "email": { "label": "이메일", "placeholder": "예: user@email.com" },
+      "location": { "label": "위치", "placeholder": "예: 인도" },
+      "bio": {
+        "label": "소개",
+        "placeholder": "다른 사람들에게 자신을 간단히 소개해 주세요..."
+      },
+      "skills": { "label": "기술" }
+    }
+  },
+  "dashboard": {
+    "description": "Ready to expand your knowledge network today?",
+    "exploreGraph": "Explore Graph",
+    "graph": {
+      "title": "Knowledge Graph",
+      "description": "Click a node to view its connections",
+      "openGraph": "Open Graph View",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Fit graph",
+      "loading": "Loading graph preview...",
+      "loadError": "Failed to load graph preview.",
+      "empty": "Add knowledge to build your graph."
+    },
+    "metrics": {
+      "ariaLabel": "Knowledge metrics",
+      "loadError": "Unable to load dashboard metrics.",
+      "retry": "Try again",
+      "knowledge": "Knowledge Items",
+      "knowledgeFooter": "Everything you've saved",
+      "connections": "Connections",
+      "connectionsFooter": "Relationships between knowledge items",
+      "resources": "Resources saved",
+      "resourcesFooter": "Articles, videos, documentation and more",
+      "tags": "Unique tags",
+      "tagsFooter": "Topics used to organize knowledge"
+    },
+    "activity": {
+      "title": "Recent Activity",
+      "description": "Your latest knowledge updates",
+      "viewAll": "View all",
+      "loading": "Loading recent activity...",
+      "loadError": "Unable to load recent activity.",
+      "retry": "Try again",
+      "empty": "Your activity will appear here as you add or update knowledge."
+    }
+  },
+  "activity": {
+    "title": "Activity",
+    "description": "A history of your knowledge, connections, and resources.",
+    "loading": "Loading activity...",
+    "loadError": "Unable to load activity. Please try again.",
+    "retry": "Try again",
+    "empty": "No activity yet. Actions you take on knowledge, connections, and resources will appear here.",
+    "loadMoreError": "Unable to load more activity. Please try again.",
+    "loadMore": "Load more",
+    "actions": {
+      "added": "Added",
+      "updated": "Updated",
+      "deleted": "Deleted",
+      "created": "Created"
+    },
+    "entities": {
+      "knowledge": "knowledge",
+      "connection": "connection",
+      "resource": "resource",
+      "profile": "profile"
+    }
+  },
+  "recentKnowledge": {
+    "title": "Recently Added Knowledge",
+    "description": "Your most recently updated knowledge items",
+    "loading": "Loading recent knowledge",
+    "loadError": "Failed to load knowledge",
+    "retry": "Try again",
+    "emptyTitle": "No knowledge added yet",
+    "emptyDescription": "Start building your knowledge graph by adding your first item.",
+    "viewAll": "View All",
+    "caption": "Recently added knowledge items",
+    "knowledge": "Knowledge",
+    "type": "Type",
+    "tags": "Tags",
+    "connections": "Connections",
+    "resources": "Resources",
+    "updated": "Updated",
+    "justNow": "Just now",
+    "types": {
+      "technology": "Technology",
+      "concept": "Concept",
+      "algorithm": "Algorithm",
+      "database": "Database"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Customize your TechGraph experience and knowledge workflow",
+    "sectionsLabel": "Settings sections",
+    "nav": {
+      "General": "General",
+      "Appearance": "Appearance",
+      "Notifications": "Notifications",
+      "Privacy & Data": "Privacy & Data"
+    },
+    "general": {
+      "title": "General preferences",
+      "description": "Set the formats used for your TechGraph experience.",
+      "language": "Language",
+      "timeZone": "Time zone",
+      "dateFormat": "Date format",
+      "loading": "Loading account preferences...",
+      "saved": "Preferences are saved to your account.",
+      "reset": "Reset",
+      "saving": "Saving...",
+      "save": "Save changes",
+      "languages": {
+        "en": "English",
+        "es": "Spanish",
+        "ko": "Korean",
+        "ja": "Japanese",
+        "hi": "Hindi",
+        "fr": "French",
+        "de": "German"
+      },
+      "timeZones": {
+        "local": "Use device time zone",
+        "Asia/Kolkata": "India Standard Time (IST)",
+        "UTC": "Coordinated Universal Time (UTC)",
+        "America/New_York": "Eastern Time (US)",
+        "America/Los_Angeles": "Pacific Time (US)",
+        "Europe/London": "United Kingdom",
+        "Europe/Berlin": "Central European Time",
+        "Asia/Tokyo": "Japan Standard Time"
+      },
+      "dateFormats": {
+        "yyyy-MM-dd": "YYYY-MM-DD (2026-11-06)",
+        "MM/dd/yyyy": "MM/DD/YYYY (11/06/2026)",
+        "dd/MM/yyyy": "DD/MM/YYYY (06/11/2026)",
+        "dd MMM yyyy": "DD MMM YYYY (06 Nov 2026)"
+      }
+    },
+    "appearance": {
+      "title": "Appearance",
+      "description": "Preview the available theme and accent styles.",
+      "preview": "Preview",
+      "theme": "Interface theme",
+      "accentColor": "Accent color",
+      "selected": "Selected",
+      "loading": "Loading account preferences...",
+      "saved": "Selections are previewed here and saved to your account.",
+      "reset": "Reset",
+      "saving": "Saving...",
+      "save": "Save changes",
+      "themes": { "light": "Light", "dark": "Dark" },
+      "accents": {
+        "violet": "Violet",
+        "blue": "Blue",
+        "teal": "Teal",
+        "amber": "Amber"
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Choose which notification preferences to enable.",
+      "inApp": {
+        "title": "In-app notifications",
+        "description": "Updates and activity shown inside TechGraph."
+      },
+      "email": {
+        "title": "Email notifications",
+        "description": "Important updates sent to your email address."
+      }
+    },
+    "privacy": {
+      "title": "Privacy & data",
+      "description": "Preview account security and data controls.",
+      "changePassword": "Change password",
+      "passwordDescription": "Manage your account password.",
+      "deleteAccount": "Delete account",
+      "dangerZone": "Danger zone",
+      "deleteDescription": "Preview the account deletion warning.",
+      "passwordModalDescription": "Enter your current password and choose a new one.",
+      "done": "Done",
+      "cancel": "Cancel",
+      "updatePassword": "Update password",
+      "passwordUpdated": "Your password has been updated.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password"
+    }
+  },
+  "validation": {
+    "name": {
+      "min": "최소 3자 이상 입력해 주세요",
+      "max": "최대 100자까지 입력할 수 있습니다",
+      "lettersOnly": "문자만 입력할 수 있습니다"
+    },
+    "email": {
+      "invalid": "올바른 이메일 주소를 입력해 주세요"
+    },
+    "password": {
+      "required": "비밀번호를 입력해 주세요",
+      "requirements": "대문자, 소문자, 숫자를 각각 하나 이상 포함하여 8자 이상 입력해 주세요.",
+      "min": "비밀번호는 최소 8자 이상이어야 합니다",
+      "lowercase": "비밀번호에 소문자를 하나 이상 포함해 주세요",
+      "uppercase": "비밀번호에 대문자를 하나 이상 포함해 주세요",
+      "number": "비밀번호에 숫자를 하나 이상 포함해 주세요"
+    },
+    "confirmPassword": {
+      "required": "비밀번호를 다시 입력해 주세요",
+      "mismatch": "비밀번호가 일치하지 않습니다"
+    },
+    "currentPassword": {
+      "required": "현재 비밀번호를 입력해 주세요"
+    },
+    "skills": {
+      "empty": "기술을 입력해 주세요",
+      "maxLength": "기술당 최대 {max}자까지 입력할 수 있습니다",
+      "maxCount": "최대 {max}개의 기술만 등록할 수 있습니다",
+      "duplicate": "중복된 기술은 등록할 수 없습니다",
+      "alreadyExists": "이미 등록된 기술입니다",
+      "invalid": "올바르지 않은 기술입니다"
+    },
+    "profile": {
+      "jobTitleMaxLength": "최대 {max}자까지 입력할 수 있습니다",
+      "locationMaxLength": "최대 {max}자까지 입력할 수 있습니다",
+      "bioMaxLength": "최대 {max}자까지 입력할 수 있습니다"
+    }
+  }
+}

@@ -1,0 +1,682 @@
+{
+  "layout": {
+    "addKnowledge": "Add Knowledge",
+    "main": "MAIN",
+    "settings": "Settings",
+    "logout": "Logout",
+    "loggingOut": "Logging out...",
+    "account": "Account",
+    "profile": "Profile",
+    "openNavigation": "Open navigation",
+    "breadcrumb": "Breadcrumb",
+    "searchPlaceholder": "Search knowledge...",
+    "searchKnowledge": "Search knowledge",
+    "openProfileMenu": "Open profile menu",
+    "nav": {
+      "knowledgeShort": "Knowledge",
+      "graphShort": "Graph",
+      "Dashboard": "Dashboard",
+      "My Knowledge": "My Knowledge",
+      "Explore": "Explore",
+      "Graph view": "Graph view",
+      "Activity": "Activity"
+    }
+  },
+  "drawer": {
+    "connection": {
+      "editTitle": "Edit Connection",
+      "addTitle": "Add Connection",
+      "description": "Connect this knowledge to another node.",
+      "close": "Close drawer",
+      "knowledge": "Knowledge",
+      "loadingKnowledge": "Loading knowledge...",
+      "selectKnowledge": "Select knowledge",
+      "relation": "Relation",
+      "preview": "Connection preview",
+      "cancel": "Cancel",
+      "updating": "Updating",
+      "adding": "Adding...",
+      "update": "Update Connection",
+      "add": "Add Connection",
+      "selectRelationError": "Please select a relation",
+      "selectKnowledgeError": "Please select a knowledge",
+      "relations": {
+        "uses": "Uses",
+        "related_to": "Related to",
+        "part_of": "Part of",
+        "depends_on": "Depends on",
+        "built_with": "Built with",
+        "extends": "Extends"
+      }
+    },
+    "resource": {
+      "editTitle": "Edit Resource",
+      "addTitle": "Add Resource",
+      "editDescription": "Update this reference for your knowledge.",
+      "addDescription": "Add a useful reference for this knowledge.",
+      "close": "Close drawer",
+      "title": "Title",
+      "titlePlaceholder": "e.g., Node.js Documentation",
+      "url": "URL",
+      "urlPlaceholder": "https://example.com",
+      "type": "Type",
+      "typePlaceholder": "Select resource type",
+      "description": "Description",
+      "descriptionPlaceholder": "Briefly describe this resource...",
+      "cancel": "Cancel",
+      "updating": "Updating",
+      "adding": "Adding...",
+      "update": "Update Resource",
+      "add": "Add Resource",
+      "titleRequired": "Please enter a resource title",
+      "urlRequired": "Please enter a resource URL",
+      "typeRequired": "Please select a resource type",
+      "descriptionRequired": "Please enter a resource description",
+      "urlInvalid": "Please enter a valid URL",
+      "types": {
+        "article": "Article",
+        "video": "Video",
+        "documentation": "Documentation",
+        "course": "Course",
+        "github": "GitHub",
+        "other": "Other"
+      }
+    }
+  },
+  "common": {
+    "language": "भाषा",
+    "ui": {
+      "closeDialog": "डायलॉग बंद करें",
+      "showPassword": "पासवर्ड दिखाएँ",
+      "hidePassword": "पासवर्ड छिपाएँ",
+      "search": "खोजें...",
+      "clearSearch": "खोज साफ़ करें",
+      "removeSelected": "{value} हटाएँ",
+      "selectOption": "एक विकल्प चुनें",
+      "loading": "लोड हो रहा है...",
+      "noSuggestions": "कोई सुझाव नहीं",
+      "suggestionsError": "सुझाव प्राप्त नहीं किए जा सके"
+    }
+  },
+  "nav": {
+    "features": "विशेषताएँ",
+    "howItWorks": "यह कैसे काम करता है",
+    "explore": "खोजें",
+    "signIn": "साइन इन",
+    "getStarted": "शुरू करें",
+    "openMenu": "मेनू खोलें",
+    "closeMenu": "मेनू बंद करें"
+  },
+  "explore": {
+    "title": "ज्ञान का अन्वेषण करें",
+    "description": "अपने संग्रह में ज्ञान खोजें और जानें",
+    "searchLabel": "ज्ञान खोजें",
+    "searchPlaceholder": "तकनीक, अवधारणाएँ खोजें...",
+    "sortLabel": "क्रमबद्ध करें",
+    "typeLabel": "प्रकार",
+    "tagLabel": "टैग",
+    "allTags": "सभी टैग",
+    "activeFilters": "सक्रिय फ़िल्टर:",
+    "searchFilter": "खोज: “{value}”",
+    "removeSearchFilter": "खोज फ़िल्टर हटाएँ: {value}",
+    "removeTypeFilter": "प्रकार फ़िल्टर हटाएँ: {value}",
+    "removeTagFilter": "टैग फ़िल्टर हटाएँ: {value}",
+    "clearFilters": "फ़िल्टर साफ़ करें",
+    "loading": "ज्ञान लोड हो रहा है...",
+    "loadError": "ज्ञान लोड नहीं किया जा सका",
+    "tryAgain": "फिर कोशिश करें",
+    "empty": "कोई ज्ञान नहीं मिला। अपने संग्रह का अन्वेषण शुरू करने के लिए एक आइटम जोड़ें।",
+    "noResults": "आपकी खोज और फ़िल्टर से कोई परिणाम मेल नहीं खाता।",
+    "types": {
+      "all": "सभी प्रकार",
+      "technology": "तकनीक",
+      "concept": "अवधारणा",
+      "algorithm": "एल्गोरिदम",
+      "database": "डेटाबेस"
+    },
+    "sort": {
+      "recentlyUpdated": "हाल ही में अपडेट किया गया",
+      "titleAsc": "शीर्षक: A से Z",
+      "titleDesc": "शीर्षक: Z से A"
+    }
+  },
+  "graph": {
+    "title": "ज्ञान ग्राफ",
+    "description": "अपने ज्ञान के बीच संबंधों का अन्वेषण करें।",
+    "addKnowledge": "ज्ञान जोड़ें",
+    "loading": "ज्ञान ग्राफ लोड हो रहा है...",
+    "loadError": "ज्ञान ग्राफ लोड नहीं किया जा सका।",
+    "emptyTitle": "कोई ज्ञान नहीं मिला",
+    "emptyDescription": "अपना ग्राफ बनाने के लिए ज्ञान नोड बनाएँ।",
+    "searchPlaceholder": "ज्ञान खोजें...",
+    "zoomIn": "ज़ूम इन",
+    "zoomOut": "ज़ूम आउट",
+    "fitView": "दृश्य में फिट करें",
+    "selectNode": "जानकारी देखने के लिए एक नोड चुनें।",
+    "closeInfo": "ज्ञान की जानकारी बंद करें",
+    "incoming": "आने वाले",
+    "outgoing": "जाने वाले",
+    "overview": "अवलोकन",
+    "noDescription": "कोई विवरण उपलब्ध नहीं है।",
+    "relatedKnowledge": "संबंधित ज्ञान",
+    "viewAll": "सभी देखें",
+    "noRelatedKnowledge": "अभी कोई संबंधित ज्ञान नहीं है।",
+    "addConnection": "कनेक्शन जोड़ें",
+    "openKnowledge": "ज्ञान खोलें",
+    "types": {
+      "technology": "तकनीक",
+      "concept": "अवधारणा",
+      "algorithm": "एल्गोरिदम",
+      "database": "डेटाबेस"
+    },
+    "relations": {
+      "uses": "उपयोग करता है",
+      "related_to": "से संबंधित",
+      "part_of": "का हिस्सा",
+      "depends_on": "पर निर्भर",
+      "built_with": "के साथ बनाया गया",
+      "extends": "विस्तारित करता है"
+    }
+  },
+  "knowledge": {
+    "title": "मेरा ज्ञान",
+    "description": "अपने संग्रह में अवधारणाओं, तकनीकों और विचारों को प्रबंधित करें।",
+    "addKnowledge": "ज्ञान जोड़ें",
+    "loading": "आपका ज्ञान लोड हो रहा है...",
+    "loadError": "आपका ज्ञान लोड नहीं किया जा सका। कृपया फिर कोशिश करें।",
+    "tryAgain": "फिर कोशिश करें",
+    "emptyTitle": "आपका संग्रह खाली है",
+    "emptyDescription": "शुरू करने के लिए अपनी पहली अवधारणा, तकनीक या विचार जोड़ें।",
+    "itemCount": "{count, plural, one {# आइटम} other {# आइटम}}",
+    "deleteTitle": "ज्ञान हटाएँ",
+    "deleteDescription": "क्या आप इस ज्ञान आइटम को हटाना चाहते हैं?",
+    "cancel": "रद्द करें",
+    "deleting": "हटा रहे हैं...",
+    "delete": "हटाएँ",
+    "deleted": "ज्ञान सफलतापूर्वक हटा दिया गया",
+    "edit": "{title} संपादित करें",
+    "deleteItem": "{title} हटाएँ",
+    "open": "{title} खोलें",
+    "types": {
+      "technology": "तकनीक",
+      "concept": "अवधारणा",
+      "algorithm": "एल्गोरिदम",
+      "database": "डेटाबेस"
+    },
+    "form": {
+      "pageTitle": "ज्ञान जोड़ें",
+      "pageDescription": "एक अवधारणा, तकनीक, टूल या विचार जोड़कर अपने ज्ञान ग्राफ में शामिल करें।",
+      "loading": "ज्ञान लोड हो रहा है...",
+      "basicInformation": "मूल जानकारी",
+      "knowledgeName": "ज्ञान का नाम",
+      "knowledgeNamePlaceholder": "जैसे React, Event Sourcing, Kubernetes",
+      "type": "प्रकार",
+      "description": "विवरण",
+      "descriptionPlaceholder": "इस ज्ञान नोड का संक्षिप्त विवरण दें...",
+      "tags": "टैग",
+      "tagPlaceholder": "टैग जोड़ें...",
+      "tagCount": "{count}/{max} टैग",
+      "tagTooLong": "टैग में अधिकतम {max} अक्षर होने चाहिए",
+      "maxTags": "अधिकतम {max} टैग की अनुमति है",
+      "tagExists": "टैग पहले से मौजूद है",
+      "requiredFields": "कृपया सभी आवश्यक फ़ील्ड भरें",
+      "saveChanges": "बदलाव सहेजें",
+      "createKnowledge": "ज्ञान बनाएँ",
+      "cancel": "रद्द करें",
+      "created": "ज्ञान सफलतापूर्वक बनाया गया",
+      "updated": "ज्ञान सफलतापूर्वक अपडेट किया गया",
+      "editPageTitle": "ज्ञान संपादित करें",
+      "types": {
+        "technology": "तकनीक",
+        "concept": "अवधारणा",
+        "algorithm": "एल्गोरिदम",
+        "database": "डेटाबेस"
+      }
+    },
+    "preview": {
+      "preview": "पूर्वावलोकन",
+      "untitledKnowledge": "बिना शीर्षक का ज्ञान",
+      "knowledge": "ज्ञान",
+      "noTags": "अभी कोई टैग नहीं",
+      "connections": "कनेक्शन",
+      "resources": "संसाधन",
+      "mapPreview": "मानचित्र पूर्वावलोकन",
+      "loading": "लोड हो रहा है",
+      "links": "{count} लिंक",
+      "untitled": "बिना शीर्षक",
+      "loadingConnections": "कनेक्शन लोड हो रहे हैं...",
+      "noConnectedKnowledge": "अभी कोई जुड़ा हुआ ज्ञान नहीं",
+      "connectionsWillAppear": "आपका मानचित्र बढ़ने पर कनेक्शन यहाँ दिखाई देंगे।",
+      "types": {
+        "technology": "तकनीक",
+        "concept": "अवधारणा",
+        "algorithm": "एल्गोरिदम",
+        "database": "डेटाबेस"
+      },
+      "relations": {
+        "uses": "उपयोग करता है",
+        "related_to": "से संबंधित",
+        "part_of": "का हिस्सा",
+        "depends_on": "पर निर्भर",
+        "built_with": "के साथ बनाया गया",
+        "extends": "विस्तारित करता है"
+      }
+    },
+    "details": {
+      "loading": "ज्ञान लोड हो रहा है...",
+      "loadError": "ज्ञान लोड नहीं किया जा सका",
+      "notFound": "ज्ञान नहीं मिला।",
+      "edit": "संपादित करें"
+    },
+    "metrics": {
+      "title": "ज्ञान मेट्रिक्स",
+      "connections": "कनेक्शन",
+      "resources": "संसाधन",
+      "tags": "टैग",
+      "lastUpdated": "अंतिम अपडेट"
+    },
+    "resources": {
+      "title": "संसाधन",
+      "add": "संसाधन जोड़ें",
+      "loading": "संसाधन लोड हो रहे हैं...",
+      "loadError": "संसाधन लोड नहीं किए जा सके।",
+      "empty": "अभी कोई संसाधन नहीं जोड़ा गया।",
+      "emptyDescription": "दस्तावेज़, लेख, वीडियो और अन्य उपयोगी संदर्भ जोड़ें।",
+      "open": "{title} खोलें",
+      "deleteTitle": "संसाधन हटाएँ",
+      "deleteDescription": "क्या आप इस संसाधन को हटाना चाहते हैं?",
+      "cancel": "रद्द करें",
+      "deleting": "हटा रहे हैं...",
+      "delete": "हटाएँ",
+      "deleted": "संसाधन सफलतापूर्वक हटाया गया"
+    },
+    "connections": {
+      "title": "ग्राफ कनेक्शन",
+      "add": "कनेक्शन जोड़ें",
+      "source": "स्रोत",
+      "loading": "कनेक्शन लोड हो रहे हैं...",
+      "loadError": "कनेक्शन लोड नहीं किए जा सके। फिर कोशिश करें।",
+      "tryAgain": "फिर कोशिश करें",
+      "empty": "अभी कोई कनेक्शन नहीं है। इस ज्ञान को दूसरे आइटम से जोड़ने के लिए कनेक्शन जोड़ें।",
+      "deleteFor": "{title} से कनेक्शन हटाएँ",
+      "deleteTitle": "कनेक्शन हटाएँ",
+      "deleteDescription": "क्या आप इस कनेक्शन को हटाना चाहते हैं?",
+      "cancel": "रद्द करें",
+      "deleting": "हटा रहे हैं...",
+      "delete": "हटाएँ",
+      "deleted": "कनेक्शन सफलतापूर्वक हटाया गया",
+      "relations": {
+        "uses": "उपयोग",
+        "usedBy": "द्वारा उपयोग",
+        "relatedTo": "से संबंधित",
+        "partOf": "का हिस्सा",
+        "contains": "में शामिल",
+        "dependsOn": "पर निर्भर",
+        "requiredBy": "द्वारा आवश्यक",
+        "builtWith": "के साथ बनाया",
+        "usedToBuild": "बनाने के लिए उपयोग",
+        "extends": "विस्तारित",
+        "extendedBy": "द्वारा विस्तारित"
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "badge": "डेवलपर्स के लिए व्यक्तिगत ज्ञान ग्राफ़",
+      "titlePrefix": "आपका तकनीकी ज्ञान,",
+      "titleAccent": " जुड़ा हुआ।",
+      "description": "तकनीकों और अवधारणाओं को व्यवस्थित करें, संबंधित विचारों को जोड़ें और देखें कि सब कुछ एक विज़ुअल ज्ञान ग्राफ़ में कैसे जुड़ता है।",
+      "getStarted": "शुरू करें",
+      "exploreDemo": "डेमो देखें"
+    },
+    "features": {
+      "title": "आप जो कुछ भी सीखते हैं, वह सब जुड़ा हुआ।",
+      "description": "एक व्यक्तिगत ज्ञानप्रणाली बनाएं जो तकनीकों, अवधारणाओं और संसाधनों को आपस में जोड़ती हो।",
+      "organizeTitle": "ज्ञान को व्यवस्थित करें",
+      "organizeDescription": "तकनीकें, अवधारणाएँ, लाइब्रेरी और टूल जोड़ें।",
+      "connectionsTitle": "संबंध बनाएँ",
+      "connectionsDescription": "ज्ञान आइटमों के बीच सार्थक संबंध तय करें।",
+      "discoverTitle": "खोजें और जानें",
+      "discoverDescription": "अपने ज्ञान को नेविगेट करें और बड़ी तस्वीर देखें।"
+    },
+    "steps": {
+      "titlePrefix": "अपना ज्ञान ग्राफ़",
+      "titleAccent": " तीन चरणों में बनाएँ।",
+      "addTitle": "ज्ञान जोड़ें",
+      "addDescription": "तकनीकों और अवधारणाओं के लिए ज्ञान आइटम बनाएँ।",
+      "connectTitle": "विचार जोड़ें",
+      "connectDescription": "संबंधित ज्ञान को सार्थक संबंधों से जोड़ें।",
+      "exploreTitle": "ग्राफ़ एक्सप्लोर करें",
+      "exploreDescription": "नेविगेट करें और देखें कि आपका ज्ञान कैसे जुड़ा है।"
+    },
+    "cta": {
+      "title": "आप जो सीखते हैं, उसे जुड़े हुए ज्ञान में बदलें।",
+      "description": "अपनी तकनीकों, अवधारणाओं और टूल्स का एक संरचित विज़ुअल मैप बनाएँ।",
+      "getStarted": "शुरू करें"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "वापसी पर आपका स्वागत है",
+      "subtitle": "अपना नॉलेज ग्राफ़ बनाना जारी रखें",
+      "email": "ईमेल",
+      "password": "पासवर्ड",
+      "remember": "मुझे याद रखें",
+      "forgotPassword": "पासवर्ड भूल गए?",
+      "submit": "साइन इन करें",
+      "noAccount": "क्या आपका खाता नहीं है?",
+      "signUp": "खाता बनाएँ"
+    },
+    "signup": {
+      "title": "अपना वर्कस्पेस बनाएँ",
+      "subtitle": "अपना नॉलेज ग्राफ़ बनाना शुरू करें",
+      "name": "पूरा नाम",
+      "email": "ईमेल",
+      "password": "पासवर्ड",
+      "confirmPassword": "पासवर्ड की पुष्टि करें",
+      "submit": "खाता बनाएँ",
+      "hasAccount": "क्या आपका पहले से खाता है?",
+      "login": "साइन इन करें"
+    },
+    "common": { "or": "या" },
+    "placeholders": {
+      "email": "naam@udaharan.com",
+      "name": "आपका नाम",
+      "password": "पासवर्ड बनाएँ",
+      "confirmPassword": "पासवर्ड की पुष्टि करें"
+    },
+    "social": {
+      "github": "GitHub के साथ जारी रखें",
+      "google": "Google के साथ जारी रखें"
+    },
+    "messages": {
+      "loginSuccess": "वापसी पर आपका स्वागत है!",
+      "loginFailed": "लॉगिन विफल हुआ",
+      "accountCreated": "खाता सफलतापूर्वक बनाया गया",
+      "otpSent": "सत्यापन कोड भेजा गया है",
+      "otpResent": "नया सत्यापन कोड भेजा गया है",
+      "otpSendFailed": "सत्यापन कोड भेजा नहीं जा सका",
+      "emailVerifyFailed": "ईमेल सत्यापन विफल हुआ",
+      "signupFailed": "खाता नहीं बनाया जा सका। कृपया पुनः प्रयास करें"
+    },
+    "guest": {
+      "verifyError": "Unable to verify your session. Check your connection and try again.",
+      "retry": "Try again",
+      "redirecting": "Redirecting to dashboard...",
+      "checking": "Checking identity..."
+    },
+    "marketing": {
+      "titlePrefix": "देखें कि आपका स्टैक कैसे",
+      "titleAccent": "जुड़ता है।",
+      "description": "TechGraph बिखरे हुए दस्तावेज़ों, फ्रेमवर्क और भूली-बिसरी टिप्पणियों को आपके पूरे ज्ञान के एक जीवंत मानचित्र में बदलता है।",
+      "nodesMappedDaily": "प्रतिदिन मैप किए गए नोड्स",
+      "frameworksIndexed": "इंडेक्स किए गए फ्रेमवर्क",
+      "devsOnTechGraph": "TECHGRAPH पर डेवलपर्स"
+    },
+    "otp": {
+      "title": "अपना ईमेल सत्यापित करें",
+      "description": "{email} पर भेजा गया छह अंकों का कोड दर्ज करें",
+      "verifyEmail": "ईमेल सत्यापित करें",
+      "verificationCode": "ईमेल सत्यापन कोड",
+      "digit": "अंक {number}",
+      "changeEmail": "ईमेल बदलें",
+      "didNotReceive": "कोड नहीं मिला?",
+      "resendIn": "{seconds} सेकंड में फिर भेजें",
+      "resending": "फिर भेज रहे हैं...",
+      "resendNow": "अभी फिर भेजें"
+    }
+  },
+  "profile": {
+    "loading": "प्रोफ़ाइल लोड हो रही है...",
+    "loadError": "प्रोफ़ाइल लोड नहीं हो सकी। कृपया पुनः प्रयास करें।",
+    "retry": "पुनः प्रयास करें",
+    "avatarAlt": "{name} की प्रोफ़ाइल तस्वीर",
+    "initialsAlt": "{name} के प्रोफ़ाइल अक्षर",
+    "changePicture": "प्रोफ़ाइल तस्वीर बदलें",
+    "edit": "संपादित करें",
+    "knowledgeItems": "ज्ञान आइटम",
+    "resources": "संसाधन",
+    "about": "परिचय",
+    "cancel": "रद्द करें",
+    "save": "सहेजें",
+    "uploadingPicture": "तस्वीर अपलोड हो रही है...",
+    "updateSuccess": "प्रोफ़ाइल सफलतापूर्वक अपडेट हुई",
+    "updateError": "प्रोफ़ाइल अपडेट नहीं हो सकी",
+    "avatarPrepareError": "अवतार अपलोड तैयार नहीं हो सका",
+    "avatarUploadError": "अवतार अपलोड नहीं हो सका",
+    "avatarSaveError": "अवतार सहेजा नहीं जा सका",
+    "avatarSuccess": "प्रोफ़ाइल तस्वीर अपडेट हुई",
+    "removeSkill": "{skill} हटाएं",
+    "skillLimitReached": "सीमा पूरी हो गई",
+    "addSkill": "कौशल जोड़ें",
+    "fields": {
+      "name": { "label": "नाम", "placeholder": "जैसे, Sabin vv" },
+      "title": { "label": "पद", "placeholder": "जैसे, फुल स्टैक डेवलपर" },
+      "email": { "label": "ईमेल", "placeholder": "जैसे, user@email.com" },
+      "location": { "label": "स्थान", "placeholder": "जैसे, भारत" },
+      "bio": {
+        "label": "परिचय",
+        "placeholder": "दूसरों को अपने बारे में थोड़ा बताएं..."
+      },
+      "skills": { "label": "कौशल" }
+    }
+  },
+  "dashboard": {
+    "description": "Ready to expand your knowledge network today?",
+    "exploreGraph": "Explore Graph",
+    "graph": {
+      "title": "Knowledge Graph",
+      "description": "Click a node to view its connections",
+      "openGraph": "Open Graph View",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Fit graph",
+      "loading": "Loading graph preview...",
+      "loadError": "Failed to load graph preview.",
+      "empty": "Add knowledge to build your graph."
+    },
+    "metrics": {
+      "ariaLabel": "Knowledge metrics",
+      "loadError": "Unable to load dashboard metrics.",
+      "retry": "Try again",
+      "knowledge": "Knowledge Items",
+      "knowledgeFooter": "Everything you've saved",
+      "connections": "Connections",
+      "connectionsFooter": "Relationships between knowledge items",
+      "resources": "Resources saved",
+      "resourcesFooter": "Articles, videos, documentation and more",
+      "tags": "Unique tags",
+      "tagsFooter": "Topics used to organize knowledge"
+    },
+    "activity": {
+      "title": "Recent Activity",
+      "description": "Your latest knowledge updates",
+      "viewAll": "View all",
+      "loading": "Loading recent activity...",
+      "loadError": "Unable to load recent activity.",
+      "retry": "Try again",
+      "empty": "Your activity will appear here as you add or update knowledge."
+    }
+  },
+  "activity": {
+    "title": "Activity",
+    "description": "A history of your knowledge, connections, and resources.",
+    "loading": "Loading activity...",
+    "loadError": "Unable to load activity. Please try again.",
+    "retry": "Try again",
+    "empty": "No activity yet. Actions you take on knowledge, connections, and resources will appear here.",
+    "loadMoreError": "Unable to load more activity. Please try again.",
+    "loadMore": "Load more",
+    "actions": {
+      "added": "Added",
+      "updated": "Updated",
+      "deleted": "Deleted",
+      "created": "Created"
+    },
+    "entities": {
+      "knowledge": "knowledge",
+      "connection": "connection",
+      "resource": "resource",
+      "profile": "profile"
+    }
+  },
+  "recentKnowledge": {
+    "title": "Recently Added Knowledge",
+    "description": "Your most recently updated knowledge items",
+    "loading": "Loading recent knowledge",
+    "loadError": "Failed to load knowledge",
+    "retry": "Try again",
+    "emptyTitle": "No knowledge added yet",
+    "emptyDescription": "Start building your knowledge graph by adding your first item.",
+    "viewAll": "View All",
+    "caption": "Recently added knowledge items",
+    "knowledge": "Knowledge",
+    "type": "Type",
+    "tags": "Tags",
+    "connections": "Connections",
+    "resources": "Resources",
+    "updated": "Updated",
+    "justNow": "Just now",
+    "types": {
+      "technology": "Technology",
+      "concept": "Concept",
+      "algorithm": "Algorithm",
+      "database": "Database"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Customize your TechGraph experience and knowledge workflow",
+    "sectionsLabel": "Settings sections",
+    "nav": {
+      "General": "General",
+      "Appearance": "Appearance",
+      "Notifications": "Notifications",
+      "Privacy & Data": "Privacy & Data"
+    },
+    "general": {
+      "title": "General preferences",
+      "description": "Set the formats used for your TechGraph experience.",
+      "language": "Language",
+      "timeZone": "Time zone",
+      "dateFormat": "Date format",
+      "loading": "Loading account preferences...",
+      "saved": "Preferences are saved to your account.",
+      "reset": "Reset",
+      "saving": "Saving...",
+      "save": "Save changes",
+      "languages": {
+        "en": "English",
+        "es": "Spanish",
+        "ko": "Korean",
+        "ja": "Japanese",
+        "hi": "Hindi",
+        "fr": "French",
+        "de": "German"
+      },
+      "timeZones": {
+        "local": "Use device time zone",
+        "Asia/Kolkata": "India Standard Time (IST)",
+        "UTC": "Coordinated Universal Time (UTC)",
+        "America/New_York": "Eastern Time (US)",
+        "America/Los_Angeles": "Pacific Time (US)",
+        "Europe/London": "United Kingdom",
+        "Europe/Berlin": "Central European Time",
+        "Asia/Tokyo": "Japan Standard Time"
+      },
+      "dateFormats": {
+        "yyyy-MM-dd": "YYYY-MM-DD (2026-11-06)",
+        "MM/dd/yyyy": "MM/DD/YYYY (11/06/2026)",
+        "dd/MM/yyyy": "DD/MM/YYYY (06/11/2026)",
+        "dd MMM yyyy": "DD MMM YYYY (06 Nov 2026)"
+      }
+    },
+    "appearance": {
+      "title": "Appearance",
+      "description": "Preview the available theme and accent styles.",
+      "preview": "Preview",
+      "theme": "Interface theme",
+      "accentColor": "Accent color",
+      "selected": "Selected",
+      "loading": "Loading account preferences...",
+      "saved": "Selections are previewed here and saved to your account.",
+      "reset": "Reset",
+      "saving": "Saving...",
+      "save": "Save changes",
+      "themes": { "light": "Light", "dark": "Dark" },
+      "accents": {
+        "violet": "Violet",
+        "blue": "Blue",
+        "teal": "Teal",
+        "amber": "Amber"
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Choose which notification preferences to enable.",
+      "inApp": {
+        "title": "In-app notifications",
+        "description": "Updates and activity shown inside TechGraph."
+      },
+      "email": {
+        "title": "Email notifications",
+        "description": "Important updates sent to your email address."
+      }
+    },
+    "privacy": {
+      "title": "Privacy & data",
+      "description": "Preview account security and data controls.",
+      "changePassword": "Change password",
+      "passwordDescription": "Manage your account password.",
+      "deleteAccount": "Delete account",
+      "dangerZone": "Danger zone",
+      "deleteDescription": "Preview the account deletion warning.",
+      "passwordModalDescription": "Enter your current password and choose a new one.",
+      "done": "Done",
+      "cancel": "Cancel",
+      "updatePassword": "Update password",
+      "passwordUpdated": "Your password has been updated.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password"
+    }
+  },
+  "validation": {
+    "name": {
+      "min": "कम से कम 3 अक्षर दर्ज करें",
+      "max": "अधिकतम 100 अक्षरों की अनुमति है",
+      "lettersOnly": "केवल अक्षरों की अनुमति है"
+    },
+    "email": {
+      "invalid": "कृपया एक मान्य ईमेल पता दर्ज करें"
+    },
+    "password": {
+      "required": "पासवर्ड खाली नहीं हो सकता",
+      "requirements": "कम से कम 8 अक्षर, जिनमें एक बड़ा अक्षर, एक छोटा अक्षर और एक संख्या शामिल होनी चाहिए।",
+      "min": "पासवर्ड में कम से कम 8 अक्षर होने चाहिए",
+      "lowercase": "पासवर्ड में कम से कम एक छोटा अक्षर होना चाहिए",
+      "uppercase": "पासवर्ड में कम से कम एक बड़ा अक्षर होना चाहिए",
+      "number": "पासवर्ड में कम से कम एक संख्या होनी चाहिए"
+    },
+    "confirmPassword": {
+      "required": "कृपया पासवर्ड की पुष्टि करें",
+      "mismatch": "दोनों पासवर्ड मेल नहीं खाते"
+    },
+    "currentPassword": {
+      "required": "अपना वर्तमान पासवर्ड दर्ज करें"
+    },
+    "skills": {
+      "empty": "स्किल खाली नहीं हो सकती",
+      "maxLength": "प्रत्येक स्किल के लिए अधिकतम {max} अक्षरों की अनुमति है",
+      "maxCount": "अधिकतम {max} स्किल की अनुमति है",
+      "duplicate": "एक ही स्किल को दोबारा जोड़ने की अनुमति नहीं है",
+      "alreadyExists": "यह स्किल पहले से मौजूद है",
+      "invalid": "अमान्य स्किल"
+    },
+    "profile": {
+      "jobTitleMaxLength": "अधिकतम {max} अक्षरों की अनुमति है",
+      "locationMaxLength": "अधिकतम {max} अक्षरों की अनुमति है",
+      "bioMaxLength": "अधिकतम {max} अक्षरों की अनुमति है"
+    }
+  }
+}

@@ -1,0 +1,148 @@
+"use client"
+
+import { useMutation, useQuery } from "@apollo/client/react"
+import { Plus } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { useState } from "react"
+import { toast } from "sonner"
+
+import KnowledgeCardGrid from "@/components/knowledge/KnowledgeCardGrid"
+import DashboardLayout from "@/components/layout/DashboardLayout"
+import PageHeader from "@/components/layout/PageHeader"
+import Button from "@/components/ui/Button"
+import Modal from "@/components/ui/Modal"
+import { DELETE_KNOWLEDGE } from "@/graphql/knowledge/mutation"
+import { GET_KNOWLEDGE } from "@/graphql/knowledge/queries"
+import { Link } from "@/i18n/navigation"
+import { AppError } from "@/lib/error"
+
+const KnowledgePage = () => {
+  const t = useTranslations("knowledge")
+  const { data, loading, error, refetch } = useQuery(GET_KNOWLEDGE)
+  const [deleteKnowledge, { loading: deleting }] = useMutation(DELETE_KNOWLEDGE)
+  const knowledge = data?.knowledge ?? []
+  const [showDeleteModal, setShowDeleteModal] = useState(false)
+  const [knowledgeToDelete, setKnowledgeToDelete] = useState<string | null>(
+    null,
+  )
+
+  const handleDelete = (id: string) => {
+    setKnowledgeToDelete(id)
+    setShowDeleteModal(true)
+  }
+
+  const handleConfirmDelete = async () => {
+    if (!knowledgeToDelete) return
+
+    setShowDeleteModal(false)
+    setKnowledgeToDelete(null)
+
+    try {
+      await deleteKnowledge({ variables: { id: knowledgeToDelete } })
+      toast.success(t("deleted"))
+      await refetch()
+    } catch (deleteError) {
+      toast.error(AppError(deleteError).message)
+    }
+  }
+
+  return (
+    <DashboardLayout>
+      <PageHeader
+        title={t("title")}
+        description={t("description")}
+        actions={
+          <Link
+            href="/knowledge/new"
+            className="bg-primary hover:bg-primary-hover inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-white transition-colors"
+          >
+            <Plus size={16} aria-hidden="true" />
+            {t("addKnowledge")}
+          </Link>
+        }
+      />
+
+      {loading && (
+        <p className="text-text-secondary" role="status">
+          {t("loading")}
+        </p>
+      )}
+
+      {error && (
+        <div className="flex flex-wrap items-center gap-3" role="alert">
+          <p className="text-red-400">
+            {t("loadError")}
+          </p>
+          <Button variant="outline" onClick={() => void refetch()}>
+            {t("tryAgain")}
+          </Button>
+        </div>
+      )}
+
+      {!loading && !error && knowledge.length === 0 && (
+        <section className="border-border bg-surface rounded-xl border p-8 text-center">
+          <h2 className="text-lg font-semibold">{t("emptyTitle")}</h2>
+          <p className="text-text-secondary mt-2 text-sm">
+            {t("emptyDescription")}
+          </p>
+          <Link
+            href="/knowledge/new"
+            className="bg-primary hover:bg-primary-hover mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-white transition-colors"
+          >
+            <Plus size={16} aria-hidden="true" />
+            {t("addKnowledge")}
+          </Link>
+        </section>
+      )}
+
+      {!loading && !error && knowledge.length > 0 && (
+        <>
+          <p className="text-text-secondary text-sm" aria-live="polite">
+            {t("itemCount", { count: knowledge.length })}
+          </p>
+          <KnowledgeCardGrid
+            knowledge={knowledge}
+            management
+            onDelete={deleting ? undefined : handleDelete}
+          />
+        </>
+      )}
+
+      <Modal
+        open={showDeleteModal}
+        onClose={() => {
+          setShowDeleteModal(false)
+          setKnowledgeToDelete(null)
+        }}
+        title={t("deleteTitle")}
+        size="sm"
+      >
+        <p className="text-text-secondary text-center align-middle text-sm">
+          {t("deleteDescription")}
+        </p>
+        <div className="mt-4 flex justify-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              setShowDeleteModal(false)
+              setKnowledgeToDelete(null)
+            }}
+          >
+            {t("cancel")}
+          </Button>
+          <Button
+            type="button"
+            variant="destructive"
+            onClick={handleConfirmDelete}
+            disabled={deleting}
+          >
+            {deleting ? t("deleting") : t("delete")}
+          </Button>
+        </div>
+      </Modal>
+    </DashboardLayout>
+  )
+}
+
+export default KnowledgePage

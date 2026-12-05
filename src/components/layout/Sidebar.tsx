@@ -1,82 +1,70 @@
-"use client";
-import Image from "next/image";
-import {
-  BookOpenText,
-  Brain,
-  Compass,
-  LayoutDashboard,
-  LogOut,
-  Network,
-  Plus,
-  Settings,
-  Tags,
-} from "lucide-react";
-import Link from "next/link";
+"use client"
+import { LogOut, Plus, Settings } from "lucide-react"
+import { useTranslations } from "next-intl"
+
+import { useAuth } from "@/context/AuthContext"
+import { Link, usePathname } from "@/i18n/navigation"
+
+import Button from "../ui/Button"
+import { mainNavigation } from "./navLinks"
 
 const Sidebar = () => {
+  const t = useTranslations("layout")
+  const pathname = usePathname()
+  const { loggingOut, logout } = useAuth()
+
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`)
+
+  const navLinkClass = (href: string) => {
+    return `flex items-center gap-2 rounded-md px-2 py-1.5 text-base transition-colors ${
+      isActive(href)
+        ? "bg-primary-muted text-primary "
+        : "text-text-secondary hover:bg-surface-hover hover:text-foreground"
+    }`
+  }
+
   return (
-    <div className="bg-surface border-border m-1 flex flex-col justify-between rounded-lg border p-2">
-      <div className="space-y-2">
-        <Image src="/image/brandLogo.png" alt="Logo" width={200} height={70} />
-        <button className="bg-primary hover:bg-primary-hover flex items-center justify-center gap-1 rounded-sm px-2 py-1 font-semibold text-amber-50 transition-colors">
-          <Plus size={16} />
-          Add Connection
-        </button>
-        <h4 className="text-text-muted text-xs tracking-wide">MAIN</h4>
-        <Link
-          href="/dashboard"
-          className="text-text-secondary hover:text-foreground hover:bg-surface-hover flex items-center gap-2 rounded-md px-2 py-1 text-base transition-colors"
-        >
-          <LayoutDashboard size={16} />
-          Dashboard
+    <div className="bg-surface border-border flex h-full max-h-full min-h-0 w-[min(13rem,calc(100vw-3rem))] flex-col overflow-hidden rounded-lg border">
+      <div className="flex-1 min-h-0 space-y-2 overflow-y-auto p-2">
+        <Link href="/knowledge/new" className="my-4 flex justify-center">
+          <Button>
+            <Plus size={16} />
+            {t("addKnowledge")}
+          </Button>
         </Link>
-        <Link
-          href="/explore"
-          className="text-text-secondary hover:text-foreground hover:bg-surface-hover flex items-center gap-2 rounded-md px-2 py-1 text-base transition-colors"
-        >
-          <Compass size={16} /> Explore
-        </Link>
-        <Link
-          href="/graph"
-          className="text-text-secondary hover:text-foreground hover:bg-surface-hover flex items-center gap-2 rounded-md px-2 py-1 text-base transition-colors"
-        >
-          <Network size={16} /> Graph view
-        </Link>
-        <h4 className="text-text-muted text-xs tracking-wide">KNOWLEDGE</h4>
-        <Link
-          href="/concepts"
-          className="text-text-secondary hover:text-foreground hover:bg-surface-hover flex items-center gap-2 rounded-md px-2 py-1 text-base transition-colors"
-        >
-          <Brain size={16} /> Concepts
-        </Link>
-        <Link
-          href="/resources"
-          className="text-text-secondary hover:text-foreground hover:bg-surface-hover flex items-center gap-2 rounded-md px-2 py-1 text-base transition-colors"
-        >
-          <BookOpenText size={16} /> Resources
-        </Link>
-        <Link
-          href="/tags"
-          className="text-text-secondary hover:text-foreground hover:bg-surface-hover flex items-center gap-2 rounded-md px-2 py-1 text-base transition-colors"
-        >
-          <Tags size={16} /> Tags
-        </Link>
+
+        <h4 className="text-text-muted text-xs tracking-wide">{t("main")}</h4>
+        {mainNavigation.map(({ label, href, icon: Icon }) => (
+          <Link
+            key={href}
+            href={href}
+            className={navLinkClass(href)}
+            aria-current={isActive(href) ? "page" : undefined}
+          >
+            <Icon size={16} />
+            {t(`nav.${label}` as Parameters<typeof t>[0])}
+          </Link>
+        ))}
       </div>
-      <div>
+      <div className="border-border shrink-0 border-t p-2">
         <Link
           href="/settings"
-          className="text-text-secondary hover:text-foreground hover:bg-surface-hover flex items-center gap-2 rounded-md px-2 py-1 text-base transition-colors"
+          className={navLinkClass("/settings")}
+          aria-current={pathname.startsWith("/settings") ? "page" : undefined}
         >
-          <Settings size={16} /> Settings
+          <Settings size={16} /> {t("settings")}
         </Link>
-        <Link
-          href="/logout"
-          className="text-text-secondary hover:text-foreground hover:bg-surface-hover flex items-center gap-2 rounded-md px-2 py-1 text-base transition-colors"
+        <Button
+          variant="ghost"
+          loading={loggingOut}
+          onClick={() => void logout()}
+          className="text-danger hover:bg-surface-hover w-full justify-start gap-2 rounded-md px-2 py-1.5 text-base hover:cursor-pointer"
         >
-          <LogOut size={16} /> Logout
-        </Link>
+          <LogOut size={16} /> {loggingOut ? t("loggingOut") : t("logout")}
+        </Button>
       </div>
     </div>
-  );
-};
-export default Sidebar;
+  )
+}
+export default Sidebar

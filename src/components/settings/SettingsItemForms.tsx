@@ -1,0 +1,56 @@
+"use client"
+
+import { useTranslations } from "next-intl"
+import { useState } from "react"
+
+import Button from "@/components/ui/Button"
+
+import AppearanceForm from "./forms/AppearanceForm"
+import GeneralForm from "./forms/GeneralForm"
+import NotificationForm from "./forms/NotificationForm"
+import PrivacyAndDataForm from "./forms/PrivacyAndDataForm"
+import { settingsNavItems } from "./settings.constants"
+
+const formMap: Record<string, React.ComponentType> = {
+  General: GeneralForm,
+  Appearance: AppearanceForm,
+  Notifications: NotificationForm,
+  "Privacy & Data": PrivacyAndDataForm,
+}
+
+const SettingsItemForms = () => {
+  const t = useTranslations("settings")
+  const [selectedSection, setSelectedSection] = useState("General")
+  const ActiveForm = formMap[selectedSection]
+
+  return (
+    <section className="min-w-0">
+      <nav
+        aria-label={t("sectionsLabel")}
+        className="border-border flex gap-1 overflow-x-auto border-b px-2"
+      >
+        {settingsNavItems.map((item) => (
+          <Button
+            variant="ghost"
+            size="md"
+            type="button"
+            key={item.title}
+            aria-pressed={selectedSection === item.title}
+            onClick={() => setSelectedSection(item.title)}
+            className={`inline-flex shrink-0 items-center gap-2 rounded-t-none border-x-0 border-t-0 border-b-2 px-4 text-sm font-medium transition-colors ${
+              selectedSection === item.title
+                ? "border-b-primary text-foreground rounded-b-md"
+                : "text-text-secondary hover:bg-surface-hover hover:text-foreground rounded-b-none border-b-transparent"
+            }`}
+          >
+            <item.icon size={18} aria-hidden="true" />
+            {t(`nav.${item.title}` as Parameters<typeof t>[0])}
+          </Button>
+        ))}
+      </nav>
+
+      <div className="mt-6 min-w-0">{ActiveForm ? <ActiveForm /> : null}</div>
+    </section>
+  )
+}
+export default SettingsItemForms
