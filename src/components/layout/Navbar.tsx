@@ -154,9 +154,9 @@ const Navbar = () => {
           height={56}
           className="h-auto w-full max-w-32 sm:max-w-40"
         />
-        <div className="hidden min-w-0 md:flex">{breadcrumb}</div>
+        <div className="hidden min-w-0 md:flex lg:ml-16">{breadcrumb}</div>
 
-        <div className="mx-2 hidden min-w-0 max-w-md flex-1 items-center md:flex">
+        <div className="mr-2 hidden min-w-0 max-w-full flex-none items-center md:ml-auto md:flex md:w-96">
           <GlobalSearchInput
             value={search}
             onChange={setSearch}
@@ -168,7 +168,7 @@ const Navbar = () => {
           />
         </div>
 
-        <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 md:ml-0">
           <button
             type="button"
             onClick={() => setMobileSearchOpen((open) => !open)}
@@ -188,9 +188,21 @@ const Navbar = () => {
               aria-label={t("openProfileMenu")}
               className="hover:bg-surface-hover flex items-center gap-2 rounded-lg p-1.5"
             >
-              <div className="bg-primary text-background flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold">
-                {initials}
-              </div>
+              {user?.avatarUrl ? (
+                <Image
+                  src={user.avatarUrl}
+                  alt={displayName}
+                  width={32}
+                  height={32}
+                  sizes="32px"
+                  unoptimized
+                  className="h-8 w-8 rounded-full object-cover"
+                />
+              ) : (
+                <div className="bg-primary text-background flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold">
+                  {initials}
+                </div>
+              )}
               <span className="text-foreground hidden max-w-40 truncate text-sm font-medium sm:inline">
                 {displayName}
               </span>
