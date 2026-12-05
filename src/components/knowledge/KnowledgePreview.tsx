@@ -85,6 +85,7 @@ const KnowledgePreview = ({
   const style = type ? typeStyles[type] : null
   const TypeIcon = style?.icon
   const visibleTags = tags.slice(0, 3)
+  const hasPreviewContent = Boolean(title.trim() || type || tags.length > 0)
 
   return (
     <aside className="space-y-3">
@@ -109,9 +110,7 @@ const KnowledgePreview = ({
               {title.trim() || t("untitledKnowledge")}
             </h2>
             <p className="text-text-muted truncate text-[11px]">
-              {style
-                ? t(`types.${type as KnowledgeType}`)
-                : t("knowledge")}
+              {style ? t(`types.${type as KnowledgeType}`) : t("knowledge")}
               {tags[0] ? ` • ${tags[0]}` : ""}
             </p>
           </div>
@@ -174,7 +173,7 @@ const KnowledgePreview = ({
           </span>
         </div>
         <div className="bg-background-secondary relative h-56 overflow-hidden bg-[radial-gradient(var(--border-hover)_0.8px,transparent_0.8px)] bg-size-[16px_16px]">
-          {neighbors.length > 0 ? (
+          {hasPreviewContent && (
             <>
               <div className="bg-primary/10 pointer-events-none absolute top-1/2 left-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl" />
               <svg
@@ -253,33 +252,22 @@ const KnowledgePreview = ({
                   </div>
                 )
               })}
-              <div className="bg-primary text-background absolute top-1/2 left-1/2 flex max-w-[42%] -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-xl px-3 py-2.5 shadow-[0_0_0_5px_rgba(139,124,255,0.12),0_8px_22px_rgba(0,0,0,0.22)]">
-                {TypeIcon ? (
-                  <TypeIcon size={14} aria-hidden="true" />
-                ) : (
-                  <PackageOpen size={14} aria-hidden="true" />
-                )}
-                <span className="truncate text-[11px] font-semibold">
+              <div className="bg-primary text-background absolute top-1/2 left-1/2 max-w-[42%] -translate-x-1/2 -translate-y-1/2 rounded-xl px-3 py-2.5 text-center text-[11px] font-semibold shadow-[0_0_0_5px_rgba(139,124,255,0.12),0_8px_22px_rgba(0,0,0,0.22)]">
+                <span className="block truncate">
                   {title.trim() || t("untitled")}
                 </span>
+                {style && (
+                  <span className="mt-0.5 block text-[9px] font-normal opacity-75">
+                    {t(`types.${type as KnowledgeType}`)}
+                  </span>
+                )}
               </div>
-            </>
-          ) : (
-            <div className="text-text-muted flex h-full flex-col items-center justify-center gap-3 px-4 text-center">
-              <div className="border-border bg-surface flex h-12 w-12 items-center justify-center rounded-xl border border-dashed">
-                <Network size={20} aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-foreground text-xs font-medium">
-                  {connectionsLoading
-                    ? t("loadingConnections")
-                    : t("noConnectedKnowledge")}
-                </p>
-                <p className="text-text-muted mt-1 text-[10px]">
+              {neighbors.length === 0 && !connectionsLoading && (
+                <p className="text-text-muted absolute right-3 bottom-2 left-3 text-center text-[10px]">
                   {t("connectionsWillAppear")}
                 </p>
-              </div>
-            </div>
+              )}
+            </>
           )}
         </div>
       </section>
