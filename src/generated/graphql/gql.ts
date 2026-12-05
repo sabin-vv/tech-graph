@@ -25,6 +25,7 @@ type Documents = {
     "\n  mutation CreateAvatarUploadUrl($input: CreateAvatarUploadUrlInput!) {\n    createAvatarUploadUrl(input: $input) {\n      uploadUrl\n      objectKey\n      contentType\n      expiresIn\n    }\n  }\n": typeof types.CreateAvatarUploadUrlDocument,
     "\n  mutation ConfirmAvatarUpload($objectKey: String!) {\n    confirmAvatarUpload(objectKey: $objectKey) {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n": typeof types.ConfirmAvatarUploadDocument,
     "\n  query ME {\n    me {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n": typeof types.MeDocument,
+    "\n  query AccountPasswordStatus {\n    me {\n      hasPassword\n    }\n  }\n": typeof types.AccountPasswordStatusDocument,
     "\n  mutation CreateConnection($input: CreateConnectionInput!) {\n    createConnection(input: $input) {\n      id\n      userId\n      relation\n      source {\n        id\n        title\n        type\n      }\n      target {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n": typeof types.CreateConnectionDocument,
     "\n  mutation UpdateConnection($id: ID!, $input: UpdateConnectionInput) {\n    updateConnection(id: $id, input: $input) {\n      id\n      userId\n      relation\n      source {\n        id\n        title\n        type\n      }\n      target {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n": typeof types.UpdateConnectionDocument,
     "\n  mutation DeleteConnection($id: ID!) {\n    deleteConnection(id: $id)\n  }\n": typeof types.DeleteConnectionDocument,
@@ -60,6 +61,7 @@ const documents: Documents = {
     "\n  mutation CreateAvatarUploadUrl($input: CreateAvatarUploadUrlInput!) {\n    createAvatarUploadUrl(input: $input) {\n      uploadUrl\n      objectKey\n      contentType\n      expiresIn\n    }\n  }\n": types.CreateAvatarUploadUrlDocument,
     "\n  mutation ConfirmAvatarUpload($objectKey: String!) {\n    confirmAvatarUpload(objectKey: $objectKey) {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n": types.ConfirmAvatarUploadDocument,
     "\n  query ME {\n    me {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n": types.MeDocument,
+    "\n  query AccountPasswordStatus {\n    me {\n      hasPassword\n    }\n  }\n": types.AccountPasswordStatusDocument,
     "\n  mutation CreateConnection($input: CreateConnectionInput!) {\n    createConnection(input: $input) {\n      id\n      userId\n      relation\n      source {\n        id\n        title\n        type\n      }\n      target {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n": types.CreateConnectionDocument,
     "\n  mutation UpdateConnection($id: ID!, $input: UpdateConnectionInput) {\n    updateConnection(id: $id, input: $input) {\n      id\n      userId\n      relation\n      source {\n        id\n        title\n        type\n      }\n      target {\n        id\n        title\n        type\n      }\n      createdAt\n      updatedAt\n    }\n  }\n": types.UpdateConnectionDocument,
     "\n  mutation DeleteConnection($id: ID!) {\n    deleteConnection(id: $id)\n  }\n": types.DeleteConnectionDocument,
@@ -142,6 +144,10 @@ export function graphql(source: "\n  mutation ConfirmAvatarUpload($objectKey: St
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  query ME {\n    me {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n"): (typeof documents)["\n  query ME {\n    me {\n      id\n      name\n      email\n      jobTitle\n      location\n      bio\n      skills\n      avatarUrl\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query AccountPasswordStatus {\n    me {\n      hasPassword\n    }\n  }\n"): (typeof documents)["\n  query AccountPasswordStatus {\n    me {\n      hasPassword\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

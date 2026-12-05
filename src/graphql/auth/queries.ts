@@ -14,3 +14,11 @@ export const ME = graphql(`
     }
   }
 `)
+
+export const ACCOUNT_PASSWORD_STATUS = graphql(`
+  query AccountPasswordStatus {
+    me {
+      hasPassword
+    }
+  }
+`)

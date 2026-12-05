@@ -1,6 +1,6 @@
 "use client"
 
-import { useMutation } from "@apollo/client/react"
+import { useMutation, useQuery } from "@apollo/client/react"
 import { useTranslations } from "next-intl"
 import type { SubmitEvent } from "react"
 import { useState } from "react"
@@ -11,6 +11,7 @@ import Modal from "@/components/ui/Modal"
 import Password from "@/components/ui/Password"
 import { SETTINGS_MESSAGE } from "@/constants/settingsMessage"
 import { CHANGE_PASSWORD } from "@/graphql/auth/mutations"
+import { ACCOUNT_PASSWORD_STATUS } from "@/graphql/auth/queries"
 import { AppError } from "@/lib/error"
 import { getAuthValidationMessages } from "@/lib/validationMessages"
 import { createChangePasswordSchema } from "@/schemas/auth.schema"
@@ -28,6 +29,7 @@ const EMPTY_PASSWORD_FORM: PasswordFormValues = {
 }
 
 const PrivacyAndDataForm = () => {
+  const { data: passwordStatusData } = useQuery(ACCOUNT_PASSWORD_STATUS)
   const t = useTranslations("settings.privacy")
   const validation = useTranslations("validation")
   const validationMessages = getAuthValidationMessages(validation)
@@ -104,24 +106,33 @@ const PrivacyAndDataForm = () => {
       </div>
 
       <div className="space-y-3">
-        <div className="border-border flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+        {passwordStatusData?.me?.hasPassword !== false ? (
+          <div className="border-border flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 className="text-sm font-medium">{t("changePassword")}</h3>
+              <p className="text-text-secondary mt-1 text-sm">
+                {t("passwordDescription")}
+              </p>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setPasswordChanged(false)
+                setIsPasswordModalOpen(true)
+              }}
+            >
+              {t("changePassword")}
+            </Button>
+          </div>
+        ) : (
+          <div className="border-border rounded-lg border p-4">
             <h3 className="text-sm font-medium">{t("changePassword")}</h3>
             <p className="text-text-secondary mt-1 text-sm">
-              {t("passwordDescription")}
+              Your account uses Google Sign-In. Password changes are managed by Google.
             </p>
           </div>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => {
-              setPasswordChanged(false)
-              setIsPasswordModalOpen(true)
-            }}
-          >
-            {t("changePassword")}
-          </Button>
-        </div>
+        )}
 
         <div className="flex flex-col gap-3 rounded-lg border border-red-500/30 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
