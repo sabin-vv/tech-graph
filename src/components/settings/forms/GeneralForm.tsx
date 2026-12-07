@@ -1,7 +1,7 @@
 "use client"
 
 import { useMutation, useQuery } from "@apollo/client/react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import type { SubmitEvent } from "react"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -11,16 +11,18 @@ import Select from "@/components/ui/Select"
 import { SETTINGS_MESSAGE } from "@/constants/settingsMessage"
 import { UPDATE_USER_SETTINGS } from "@/graphql/settings/mutations"
 import { USER_SETTINGS } from "@/graphql/settings/queries"
+import type { AppLocale } from "@/i18n/config"
+import { usePathname, useRouter } from "@/i18n/navigation"
 import { AppError } from "@/lib/error"
 
 const languageOptions = [
   { value: "en", label: "English" },
-  { value: "es", label: "Spanish" },
-  { value: "ko", label: "Korean" },
-  { value: "ja", label: "Japanese" },
-  { value: "hi", label: "Hindi" },
-  { value: "fr", label: "French" },
-  { value: "de", label: "German" },
+  { value: "es", label: "Español" },
+  { value: "ko", label: "한국어" },
+  { value: "ja", label: "日本語" },
+  { value: "hi", label: "हिन्दी" },
+  { value: "fr", label: "Français" },
+  { value: "de", label: "Deutsch" },
 ]
 
 const timeZoneOptions = [
@@ -55,6 +57,9 @@ const DEFAULT_PREFERENCES: GeneralPreferences = {
 
 const GeneralForm = () => {
   const t = useTranslations("settings.general")
+  const locale = useLocale()
+  const pathname = usePathname()
+  const router = useRouter()
   const { data, loading, error: queryError } = useQuery(USER_SETTINGS)
   const [updateUserSettings, { loading: saving }] =
     useMutation(UPDATE_USER_SETTINGS)
@@ -72,10 +77,7 @@ const GeneralForm = () => {
         }
       : DEFAULT_PREFERENCES)
   const accountError = queryError ? AppError(queryError).message : ""
-  const translatedLanguageOptions = languageOptions.map((option) => ({
-    ...option,
-    label: t(`languages.${option.value}` as Parameters<typeof t>[0]),
-  }))
+  const translatedLanguageOptions = languageOptions
   const translatedTimeZoneOptions = timeZoneOptions.map((option) => ({
     ...option,
     label: t(`timeZones.${option.value}` as Parameters<typeof t>[0]),
@@ -97,6 +99,11 @@ const GeneralForm = () => {
 
       toast.success(SETTINGS_MESSAGE.GENERAL_SAVED)
       setDraftPreferences(null)
+
+      const nextLocale = preferences.language as AppLocale
+      if (nextLocale !== locale) {
+        router.replace(pathname, { locale: nextLocale })
+      }
     } catch (error) {
       const message = AppError(error).message
       toast.error(message)

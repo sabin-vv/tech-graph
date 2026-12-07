@@ -469,6 +469,7 @@
     }
   },
   "dashboard": {
+    "greeting": { "morning": "Good morning", "afternoon": "Good afternoon", "evening": "Good evening", "welcome": "Welcome" },
     "description": "Ready to expand your knowledge network today?",
     "exploreGraph": "Explore Graph",
     "graph": {

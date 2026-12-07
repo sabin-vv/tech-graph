@@ -1,85 +1,85 @@
 {
   "layout": {
-    "addKnowledge": "Add Knowledge",
-    "main": "MAIN",
-    "settings": "Settings",
-    "logout": "Logout",
-    "loggingOut": "Logging out...",
-    "account": "Account",
-    "profile": "Profile",
-    "openNavigation": "Open navigation",
-    "breadcrumb": "Breadcrumb",
-    "searchPlaceholder": "Search knowledge...",
-    "searchKnowledge": "Search knowledge",
-    "openProfileMenu": "Open profile menu",
+    "addKnowledge": "Ajouter une connaissance",
+    "main": "PRINCIPAL",
+    "settings": "Paramètres",
+    "logout": "Se déconnecter",
+    "loggingOut": "Déconnexion en cours...",
+    "account": "Compte",
+    "profile": "Profil",
+    "openNavigation": "Ouvrir la navigation",
+    "breadcrumb": "Fil d’Ariane",
+    "searchPlaceholder": "Rechercher des connaissances...",
+    "searchKnowledge": "Rechercher des connaissances",
+    "openProfileMenu": "Ouvrir le menu du profil",
     "nav": {
-      "knowledgeShort": "Knowledge",
-      "graphShort": "Graph",
-      "Dashboard": "Dashboard",
-      "My Knowledge": "My Knowledge",
-      "Explore": "Explore",
-      "Graph view": "Graph view",
-      "Activity": "Activity"
+      "knowledgeShort": "Connaissances",
+      "graphShort": "Graphe",
+      "Dashboard": "Tableau de bord",
+      "My Knowledge": "Mes connaissances",
+      "Explore": "Explorer",
+      "Graph view": "Vue du graphe",
+      "Activity": "Activité"
     }
   },
   "drawer": {
     "connection": {
-      "editTitle": "Edit Connection",
-      "addTitle": "Add Connection",
-      "description": "Connect this knowledge to another node.",
-      "close": "Close drawer",
-      "knowledge": "Knowledge",
-      "loadingKnowledge": "Loading knowledge...",
-      "selectKnowledge": "Select knowledge",
+      "editTitle": "Modifier la connexion",
+      "addTitle": "Ajouter une connexion",
+      "description": "Reliez cette connaissance à un autre nœud.",
+      "close": "Fermer le panneau",
+      "knowledge": "Connaissance",
+      "loadingKnowledge": "Chargement des connaissances...",
+      "selectKnowledge": "Sélectionner une connaissance",
       "relation": "Relation",
-      "preview": "Connection preview",
-      "cancel": "Cancel",
-      "updating": "Updating",
-      "adding": "Adding...",
-      "update": "Update Connection",
-      "add": "Add Connection",
-      "selectRelationError": "Please select a relation",
-      "selectKnowledgeError": "Please select a knowledge",
+      "preview": "Aperçu de la connexion",
+      "cancel": "Annuler",
+      "updating": "Mise à jour en cours...",
+      "adding": "Ajout en cours...",
+      "update": "Mettre à jour la connexion",
+      "add": "Ajouter une connexion",
+      "selectRelationError": "Veuillez sélectionner une relation",
+      "selectKnowledgeError": "Veuillez sélectionner une connaissance",
       "relations": {
-        "uses": "Uses",
-        "related_to": "Related to",
-        "part_of": "Part of",
-        "depends_on": "Depends on",
-        "built_with": "Built with",
-        "extends": "Extends"
+        "uses": "Utilise",
+        "related_to": "Associé à",
+        "part_of": "Fait partie de",
+        "depends_on": "Dépend de",
+        "built_with": "Construit avec",
+        "extends": "Étend"
       }
     },
     "resource": {
-      "editTitle": "Edit Resource",
-      "addTitle": "Add Resource",
-      "editDescription": "Update this reference for your knowledge.",
-      "addDescription": "Add a useful reference for this knowledge.",
-      "close": "Close drawer",
-      "title": "Title",
-      "titlePlaceholder": "e.g., Node.js Documentation",
+      "editTitle": "Modifier la ressource",
+      "addTitle": "Ajouter une ressource",
+      "editDescription": "Mettez à jour cette référence pour votre connaissance.",
+      "addDescription": "Ajoutez une référence utile à cette connaissance.",
+      "close": "Fermer le panneau",
+      "title": "Titre",
+      "titlePlaceholder": "Ex. : Documentation Node.js",
       "url": "URL",
       "urlPlaceholder": "https://example.com",
       "type": "Type",
-      "typePlaceholder": "Select resource type",
+      "typePlaceholder": "Sélectionner le type de ressource",
       "description": "Description",
-      "descriptionPlaceholder": "Briefly describe this resource...",
-      "cancel": "Cancel",
-      "updating": "Updating",
-      "adding": "Adding...",
-      "update": "Update Resource",
-      "add": "Add Resource",
-      "titleRequired": "Please enter a resource title",
-      "urlRequired": "Please enter a resource URL",
-      "typeRequired": "Please select a resource type",
-      "descriptionRequired": "Please enter a resource description",
-      "urlInvalid": "Please enter a valid URL",
+      "descriptionPlaceholder": "Décrivez brièvement cette ressource...",
+      "cancel": "Annuler",
+      "updating": "Mise à jour en cours...",
+      "adding": "Ajout en cours...",
+      "update": "Mettre à jour la ressource",
+      "add": "Ajouter une ressource",
+      "titleRequired": "Veuillez saisir un titre pour la ressource",
+      "urlRequired": "Veuillez saisir l’URL de la ressource",
+      "typeRequired": "Veuillez sélectionner un type de ressource",
+      "descriptionRequired": "Veuillez saisir une description de la ressource",
+      "urlInvalid": "Veuillez saisir une URL valide",
       "types": {
         "article": "Article",
-        "video": "Video",
+        "video": "Vidéo",
         "documentation": "Documentation",
-        "course": "Course",
+        "course": "Cours",
         "github": "GitHub",
-        "other": "Other"
+        "other": "Autre"
       }
     }
   },
@@ -380,7 +380,9 @@
       "hasAccount": "Vous avez déjà un compte ?",
       "login": "Se connecter"
     },
-    "common": { "or": "OU" },
+    "common": {
+      "or": "OU"
+    },
     "placeholders": {
       "email": "nom@exemple.fr",
       "name": "Votre nom",
@@ -402,10 +404,10 @@
       "signupFailed": "Échec de l'inscription. Veuillez réessayer"
     },
     "guest": {
-      "verifyError": "Unable to verify your session. Check your connection and try again.",
-      "retry": "Try again",
-      "redirecting": "Redirecting to dashboard...",
-      "checking": "Checking identity..."
+      "verifyError": "Impossible de vérifier votre session. Vérifiez votre connexion et réessayez.",
+      "retry": "Réessayer",
+      "redirecting": "Redirection vers le tableau de bord...",
+      "checking": "Vérification de l'identité..."
     },
     "marketing": {
       "titlePrefix": "Découvrez comment votre stack",
@@ -452,7 +454,10 @@
     "skillLimitReached": "Limite atteinte",
     "addSkill": "Ajouter une compétence",
     "fields": {
-      "name": { "label": "Nom", "placeholder": "ex. Sabin vv" },
+      "name": {
+        "label": "Nom",
+        "placeholder": "ex. Sabin vv"
+      },
       "title": {
         "label": "Titre",
         "placeholder": "ex. développeur full stack"
@@ -461,192 +466,201 @@
         "label": "E-mail",
         "placeholder": "ex. utilisateur@email.com"
       },
-      "location": { "label": "Lieu", "placeholder": "ex. Inde" },
+      "location": {
+        "label": "Lieu",
+        "placeholder": "ex. Inde"
+      },
       "bio": {
         "label": "Bio",
         "placeholder": "Parlez un peu de vous aux autres..."
       },
-      "skills": { "label": "Compétences" }
+      "skills": {
+        "label": "Compétences"
+      }
     }
   },
   "dashboard": {
-    "description": "Ready to expand your knowledge network today?",
-    "exploreGraph": "Explore Graph",
+    "greeting": { "morning": "Bonjour", "afternoon": "Bon après-midi", "evening": "Bonsoir", "welcome": "Bienvenue" },
+    "description": "Prêt à développer votre réseau de connaissances aujourd'hui ?",
+    "exploreGraph": "Explorer le graphe",
     "graph": {
-      "title": "Knowledge Graph",
-      "description": "Click a node to view its connections",
-      "openGraph": "Open Graph View",
-      "zoomIn": "Zoom in",
-      "zoomOut": "Zoom out",
-      "fit": "Fit graph",
-      "loading": "Loading graph preview...",
-      "loadError": "Failed to load graph preview.",
-      "empty": "Add knowledge to build your graph."
+      "title": "Graphe de connaissances",
+      "description": "Cliquez sur un nœud pour afficher ses connexions",
+      "openGraph": "Ouvrir la vue du graphe",
+      "zoomIn": "Zoom avant",
+      "zoomOut": "Zoom arrière",
+      "fit": "Ajuster le graphe",
+      "loading": "Chargement de l’aperçu du graphe...",
+      "loadError": "Impossible de charger l’aperçu du graphe.",
+      "empty": "Ajoutez des connaissances pour construire votre graphe."
     },
     "metrics": {
-      "ariaLabel": "Knowledge metrics",
-      "loadError": "Unable to load dashboard metrics.",
-      "retry": "Try again",
-      "knowledge": "Knowledge Items",
-      "knowledgeFooter": "Everything you've saved",
-      "connections": "Connections",
-      "connectionsFooter": "Relationships between knowledge items",
-      "resources": "Resources saved",
-      "resourcesFooter": "Articles, videos, documentation and more",
-      "tags": "Unique tags",
-      "tagsFooter": "Topics used to organize knowledge"
+      "ariaLabel": "Indicateurs des connaissances",
+      "loadError": "Impossible de charger les indicateurs du tableau de bord.",
+      "retry": "Réessayer",
+      "knowledge": "Éléments de connaissance",
+      "knowledgeFooter": "Tout ce que vous avez enregistré",
+      "connections": "Connexions",
+      "connectionsFooter": "Relations entre les éléments de connaissance",
+      "resources": "Ressources enregistrées",
+      "resourcesFooter": "Articles, vidéos, documentation et plus encore",
+      "tags": "Étiquettes uniques",
+      "tagsFooter": "Sujets utilisés pour organiser vos connaissances"
     },
     "activity": {
-      "title": "Recent Activity",
-      "description": "Your latest knowledge updates",
-      "viewAll": "View all",
-      "loading": "Loading recent activity...",
-      "loadError": "Unable to load recent activity.",
-      "retry": "Try again",
-      "empty": "Your activity will appear here as you add or update knowledge."
+      "title": "Activité récente",
+      "description": "Vos dernières mises à jour de connaissances",
+      "viewAll": "Tout afficher",
+      "loading": "Chargement de l’activité récente...",
+      "loadError": "Impossible de charger l’activité récente.",
+      "retry": "Réessayer",
+      "empty": "Votre activité apparaîtra ici lorsque vous ajouterez ou mettrez à jour des connaissances."
     }
   },
   "activity": {
-    "title": "Activity",
-    "description": "A history of your knowledge, connections, and resources.",
-    "loading": "Loading activity...",
-    "loadError": "Unable to load activity. Please try again.",
-    "retry": "Try again",
-    "empty": "No activity yet. Actions you take on knowledge, connections, and resources will appear here.",
-    "loadMoreError": "Unable to load more activity. Please try again.",
-    "loadMore": "Load more",
+    "title": "Activité",
+    "description": "Un historique de vos connaissances, connexions et ressources.",
+    "loading": "Chargement de l’activité...",
+    "loadError": "Impossible de charger l’activité. Veuillez réessayer.",
+    "retry": "Réessayer",
+    "empty": "Aucune activité pour le moment. Les actions effectuées sur vos connaissances, connexions et ressources apparaîtront ici.",
+    "loadMoreError": "Impossible de charger davantage d’activité. Veuillez réessayer.",
+    "loadMore": "Charger davantage",
     "actions": {
-      "added": "Added",
-      "updated": "Updated",
-      "deleted": "Deleted",
-      "created": "Created"
+      "added": "Ajouté",
+      "updated": "Mis à jour",
+      "deleted": "Supprimé",
+      "created": "Créé"
     },
     "entities": {
-      "knowledge": "knowledge",
-      "connection": "connection",
-      "resource": "resource",
-      "profile": "profile"
+      "knowledge": "connaissance",
+      "connection": "connexion",
+      "resource": "ressource",
+      "profile": "profil"
     }
   },
   "recentKnowledge": {
-    "title": "Recently Added Knowledge",
-    "description": "Your most recently updated knowledge items",
-    "loading": "Loading recent knowledge",
-    "loadError": "Failed to load knowledge",
-    "retry": "Try again",
-    "emptyTitle": "No knowledge added yet",
-    "emptyDescription": "Start building your knowledge graph by adding your first item.",
-    "viewAll": "View All",
-    "caption": "Recently added knowledge items",
-    "knowledge": "Knowledge",
+    "title": "Connaissances récemment ajoutées",
+    "description": "Vos éléments de connaissance les plus récemment mis à jour",
+    "loading": "Chargement des connaissances récentes...",
+    "loadError": "Impossible de charger les connaissances",
+    "retry": "Réessayer",
+    "emptyTitle": "Aucune connaissance ajoutée pour le moment",
+    "emptyDescription": "Commencez à construire votre graphe de connaissances en ajoutant votre premier élément.",
+    "viewAll": "Tout afficher",
+    "caption": "Éléments de connaissance récemment ajoutés",
+    "knowledge": "Connaissance",
     "type": "Type",
-    "tags": "Tags",
-    "connections": "Connections",
-    "resources": "Resources",
-    "updated": "Updated",
-    "justNow": "Just now",
+    "tags": "Étiquettes",
+    "connections": "Connexions",
+    "resources": "Ressources",
+    "updated": "Mis à jour",
+    "justNow": "À l'instant",
     "types": {
-      "technology": "Technology",
+      "technology": "Technologie",
       "concept": "Concept",
-      "algorithm": "Algorithm",
-      "database": "Database"
+      "algorithm": "Algorithme",
+      "database": "Base de données"
     }
   },
   "settings": {
-    "title": "Settings",
-    "description": "Customize your TechGraph experience and knowledge workflow",
-    "sectionsLabel": "Settings sections",
+    "title": "Paramètres",
+    "description": "Personnalisez votre expérience TechGraph et votre flux de travail de connaissances",
+    "sectionsLabel": "Sections des paramètres",
     "nav": {
-      "General": "General",
-      "Appearance": "Appearance",
+      "General": "Général",
+      "Appearance": "Apparence",
       "Notifications": "Notifications",
-      "Privacy & Data": "Privacy & Data"
+      "Privacy & Data": "Confidentialité et données"
     },
     "general": {
-      "title": "General preferences",
-      "description": "Set the formats used for your TechGraph experience.",
-      "language": "Language",
-      "timeZone": "Time zone",
-      "dateFormat": "Date format",
-      "loading": "Loading account preferences...",
-      "saved": "Preferences are saved to your account.",
-      "reset": "Reset",
-      "saving": "Saving...",
-      "save": "Save changes",
+      "title": "Préférences générales",
+      "description": "Définissez les formats utilisés dans votre expérience TechGraph.",
+      "language": "Langue",
+      "timeZone": "Fuseau horaire",
+      "dateFormat": "Format de date",
+      "loading": "Chargement des préférences du compte...",
+      "saved": "Les préférences sont enregistrées dans votre compte.",
+      "reset": "Réinitialiser",
+      "saving": "Enregistrement en cours...",
+      "save": "Enregistrer les modifications",
       "languages": {
-        "en": "English",
-        "es": "Spanish",
-        "ko": "Korean",
-        "ja": "Japanese",
+        "en": "Anglais",
+        "es": "Espagnol",
+        "ko": "Coréen",
+        "ja": "Japonais",
         "hi": "Hindi",
-        "fr": "French",
-        "de": "German"
+        "fr": "Français",
+        "de": "Allemand"
       },
       "timeZones": {
-        "local": "Use device time zone",
-        "Asia/Kolkata": "India Standard Time (IST)",
-        "UTC": "Coordinated Universal Time (UTC)",
-        "America/New_York": "Eastern Time (US)",
-        "America/Los_Angeles": "Pacific Time (US)",
-        "Europe/London": "United Kingdom",
-        "Europe/Berlin": "Central European Time",
-        "Asia/Tokyo": "Japan Standard Time"
+        "local": "Utiliser le fuseau horaire de l’appareil",
+        "Asia/Kolkata": "Heure normale de l’Inde (IST)",
+        "UTC": "Temps universel coordonné (UTC)",
+        "America/New_York": "Heure de l’Est (États-Unis)",
+        "America/Los_Angeles": "Heure du Pacifique (États-Unis)",
+        "Europe/London": "Royaume-Uni",
+        "Europe/Berlin": "Heure d’Europe centrale",
+        "Asia/Tokyo": "Heure normale du Japon"
       },
       "dateFormats": {
-        "yyyy-MM-dd": "YYYY-MM-DD (2026-11-06)",
-        "MM/dd/yyyy": "MM/DD/YYYY (11/06/2026)",
-        "dd/MM/yyyy": "DD/MM/YYYY (06/11/2026)",
-        "dd MMM yyyy": "DD MMM YYYY (06 Nov 2026)"
+        "yyyy-MM-dd": "AAAA-MM-JJ (2026-11-06)",
+        "MM/dd/yyyy": "MM/JJ/AAAA (11/06/2026)",
+        "dd/MM/yyyy": "JJ/MM/AAAA (06/11/2026)",
+        "dd MMM yyyy": "JJ MMM AAAA (06 nov. 2026)"
       }
     },
     "appearance": {
-      "title": "Appearance",
-      "description": "Preview the available theme and accent styles.",
-      "preview": "Preview",
-      "theme": "Interface theme",
-      "accentColor": "Accent color",
-      "selected": "Selected",
-      "loading": "Loading account preferences...",
-      "saved": "Selections are previewed here and saved to your account.",
-      "reset": "Reset",
-      "saving": "Saving...",
-      "save": "Save changes",
-      "themes": { "light": "Light", "dark": "Dark" },
+      "title": "Apparence",
+      "description": "Prévisualisez les thèmes et les couleurs d’accent disponibles.",
+      "preview": "Aperçu",
+      "theme": "Thème de l’interface",
+      "accentColor": "Couleur d’accent",
+      "selected": "Sélectionné",
+      "loading": "Chargement des préférences du compte...",
+      "saved": "Les sélections sont prévisualisées ici et enregistrées dans votre compte.",
+      "reset": "Réinitialiser",
+      "saving": "Enregistrement en cours...",
+      "save": "Enregistrer les modifications",
+      "themes": {
+        "light": "Clair",
+        "dark": "Sombre"
+      },
       "accents": {
         "violet": "Violet",
-        "blue": "Blue",
-        "teal": "Teal",
-        "amber": "Amber"
+        "blue": "Bleu",
+        "teal": "Turquoise",
+        "amber": "Ambre"
       }
     },
     "notifications": {
       "title": "Notifications",
-      "description": "Choose which notification preferences to enable.",
+      "description": "Choisissez les préférences de notification à activer.",
       "inApp": {
-        "title": "In-app notifications",
-        "description": "Updates and activity shown inside TechGraph."
+        "title": "Notifications dans l’application",
+        "description": "Mises à jour et activité affichées dans TechGraph."
       },
       "email": {
-        "title": "Email notifications",
-        "description": "Important updates sent to your email address."
+        "title": "Notifications par e-mail",
+        "description": "Mises à jour importantes envoyées à votre adresse e-mail."
       }
     },
     "privacy": {
-      "title": "Privacy & data",
-      "description": "Preview account security and data controls.",
-      "changePassword": "Change password",
-      "passwordDescription": "Manage your account password.",
-      "deleteAccount": "Delete account",
-      "dangerZone": "Danger zone",
-      "deleteDescription": "Preview the account deletion warning.",
-      "passwordModalDescription": "Enter your current password and choose a new one.",
-      "done": "Done",
-      "cancel": "Cancel",
-      "updatePassword": "Update password",
-      "passwordUpdated": "Your password has been updated.",
-      "currentPassword": "Current password",
-      "newPassword": "New password",
-      "confirmPassword": "Confirm new password"
+      "title": "Confidentialité et données",
+      "description": "Consultez les paramètres de sécurité et de gestion des données du compte.",
+      "changePassword": "Modifier le mot de passe",
+      "passwordDescription": "Gérez le mot de passe de votre compte.",
+      "deleteAccount": "Supprimer le compte",
+      "dangerZone": "Zone de danger",
+      "deleteDescription": "Consultez l’avertissement relatif à la suppression du compte.",
+      "passwordModalDescription": "Saisissez votre mot de passe actuel et choisissez-en un nouveau.",
+      "done": "Terminé",
+      "cancel": "Annuler",
+      "updatePassword": "Mettre à jour le mot de passe",
+      "passwordUpdated": "Votre mot de passe a été mis à jour.",
+      "currentPassword": "Mot de passe actuel",
+      "newPassword": "Nouveau mot de passe",
+      "confirmPassword": "Confirmer le nouveau mot de passe"
     }
   },
   "validation": {

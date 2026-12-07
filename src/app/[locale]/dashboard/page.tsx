@@ -17,9 +17,9 @@ import { useRouter } from "@/i18n/navigation"
 const getGreeting = () => {
   const hour = new Date().getHours()
 
-  if (hour < 12) return "Good morning"
-  if (hour < 18) return "Good afternoon"
-  return "Good evening"
+  if (hour < 12) return "morning"
+  if (hour < 18) return "afternoon"
+  return "evening"
 }
 
 const subscribeToGreeting = (callback: () => void) => {
@@ -27,7 +27,7 @@ const subscribeToGreeting = (callback: () => void) => {
   return () => window.clearInterval(intervalId)
 }
 
-const getServerGreeting = () => "Welcome"
+const getServerGreeting = () => "welcome"
 
 const DashboardPage = () => {
   const t = useTranslations("dashboard")
@@ -38,12 +38,13 @@ const DashboardPage = () => {
     getGreeting,
     getServerGreeting,
   )
+  const greetingText = t(`greeting.${greeting}` as Parameters<typeof t>[0])
   const name = user?.name.trim()
 
   return (
     <DashboardLayout>
       <PageHeader
-        title={`${greeting}${name ? `, ${name}` : ""}`}
+        title={`${greetingText}${name ? `, ${name}` : ""}`}
         description={t("description")}
         actions={
           <Button
