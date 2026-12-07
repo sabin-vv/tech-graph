@@ -12,10 +12,11 @@ const SocialLogin = () => {
   const t = useTranslations("auth.social")
   const locale = useLocale()
 
+  const appURL = env.NEXT_PUBLIC_APP_URL?.replace(/\/+$/, "")
   const callbackURL =
     locale === "en"
-      ? `${env.NEXT_PUBLIC_APP_URL}/dashboard`
-      : `${env.NEXT_PUBLIC_APP_URL}/${locale}/dashboard`
+      ? `${appURL}/dashboard`
+      : `${appURL}/${locale}/dashboard`
 
   const handleGoogleAuth = async () => {
     const { error } = await authClient.signIn.social({

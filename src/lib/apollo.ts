@@ -1,9 +1,9 @@
 import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client"
 
-import { env } from "@/config/env"
+import { apiBaseUrl } from "@/lib/apiBaseUrl"
 
 const httpLink = new HttpLink({
-  uri: `${env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000"}/graphql`,
+  uri: `${apiBaseUrl}/graphql`,
   credentials: "include",
 })
 
