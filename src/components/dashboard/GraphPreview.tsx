@@ -199,6 +199,10 @@ function buildPreviewGraph(
       targetPosition: Position.Left,
       style: {
         ...node.style,
+        borderColor:
+          item.id === selectedId
+            ? "var(--primary)"
+            : "var(--border-hover)",
         boxShadow:
           item.id === selectedId ? "0 0 0 2px var(--primary)" : undefined,
         opacity: selectedId && !connectedIds.has(item.id) ? 0.32 : 1,

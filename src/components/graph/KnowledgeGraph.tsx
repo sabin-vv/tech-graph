@@ -258,7 +258,11 @@ const KnowledgeGraph = forwardRef<KnowledgeGraphRef, KnowledgeGraphProps>(
               ? undefined
               : connection.relation.replaceAll("_", " "),
           labelStyle: {
-            fill: "var(--foreground)",
+            fill:
+              connection.source.id === selectedNodeId ||
+              connection.target.id === selectedNodeId
+                ? "var(--background)"
+                : "var(--foreground)",
             fontSize: 11,
             fontWeight: 500,
             textTransform: "capitalize",
@@ -268,7 +272,7 @@ const KnowledgeGraph = forwardRef<KnowledgeGraphRef, KnowledgeGraphProps>(
               connection.source.id === selectedNodeId ||
               connection.target.id === selectedNodeId
                 ? "var(--primary)"
-                : "var(--background-secondary)",
+                : "var(--surface-elevated)",
             fillOpacity:
               connection.source.id === selectedNodeId ||
               connection.target.id === selectedNodeId
