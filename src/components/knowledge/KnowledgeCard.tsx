@@ -108,6 +108,11 @@ const KnowledgeCard = ({
 
           <div className="border-border mt-auto flex items-center justify-between gap-3 border-t pt-4">
             <ul className="flex min-w-0 flex-wrap gap-1.5">
+              {visibleTags.length === 0 && (
+                <li className="border-border text-text-muted rounded-md border border-dashed px-2 py-1 text-xs">
+                  {t("preview.noTags")}
+                </li>
+              )}
               {visibleTags.map((tag) => (
                 <li
                   key={tag}
