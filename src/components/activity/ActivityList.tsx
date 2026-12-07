@@ -1,45 +1,14 @@
-import { BookOpen, Clock, Edit, GitBranch, Plus, Trash2 } from "lucide-react"
+import { Clock } from "lucide-react"
 import { useTranslations } from "next-intl"
 
-import type { GetRecentActivityQuery } from "@/generated/graphql/graphql"
+import {
+  actionColors,
+  actionLabels,
+  type ActivityItem,
+  entityLabels,
+  getActivityIcon,
+} from "@/components/activity/activityMeta"
 import { formatDate } from "@/utils/date"
-
-type ActivityItem =
-  GetRecentActivityQuery["recentActivity"]["items"][number]
-
-const actionLabels: Record<ActivityItem["action"], string> = {
-  created: "Added",
-  updated: "Updated",
-  deleted: "Deleted",
-}
-
-const entityLabels: Record<ActivityItem["entityType"], string> = {
-  knowledge: "knowledge",
-  connection: "connection",
-  resource: "resource",
-  profile: "profile",
-}
-
-const actionColors: Record<ActivityItem["action"], string> = {
-  created: "text-green-400 bg-green-400/10",
-  updated: "text-blue bg-blue/10",
-  deleted: "text-red bg-red/10",
-}
-
-function getActivityIcon(activity: ActivityItem) {
-  if (activity.action === "created" && activity.entityType === "connection") {
-    return GitBranch
-  }
-  if (activity.action === "created" && activity.entityType === "resource") {
-    return BookOpen
-  }
-
-  return {
-    created: Plus,
-    updated: Edit,
-    deleted: Trash2,
-  }[activity.action]
-}
 
 interface ActivityListProps {
   activities: ActivityItem[]

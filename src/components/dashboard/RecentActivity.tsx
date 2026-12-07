@@ -3,7 +3,7 @@
 import { useQuery } from "@apollo/client/react"
 import { useTranslations } from "next-intl"
 
-import ActivityList from "@/components/activity/ActivityList"
+import RecentActivityList from "@/components/dashboard/RecentActivityList"
 import SectionHeader from "@/components/layout/SectionHeader"
 import Button from "@/components/ui/Button"
 import { GET_RECENT_ACTIVITY } from "@/graphql/activity/queries"
@@ -67,7 +67,7 @@ const RecentActivity = () => {
       )}
 
       {!error && activityPage && activityPage.items.length > 0 && (
-        <ActivityList activities={activityPage.items} />
+        <RecentActivityList activities={activityPage.items} />
       )}
     </section>
   )
