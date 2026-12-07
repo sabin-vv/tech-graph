@@ -3,19 +3,33 @@
 import { Menu, X } from "lucide-react"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import LocaleSwitcher from "@/components/ui/LocaleSwitcher"
+import { useAuth } from "@/context/AuthContext"
 import { Link } from "@/i18n/navigation"
 
 const navLinkClass =
   "text-text-secondary hover:text-foreground hover:bg-surface-hover rounded-md px-3 py-2 text-base font-medium transition-colors"
 
+const signInLinkClass =
+  "text-text-secondary hover:text-foreground hover:bg-surface-hover hidden rounded-md px-3 py-2 text-sm font-medium transition-colors sm:block"
+
+const getStartedLinkClass =
+  "bg-primary hover:bg-primary-hover hidden rounded-md px-4 py-2 text-sm font-medium text-white transition-colors sm:block"
+
 const LandingNavbar = () => {
   const t = useTranslations("nav")
+  const { user, refreshUser } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
 
   const closeMenu = () => setMenuOpen(false)
+
+  useEffect(() => {
+    if (user) return
+
+    void refreshUser().catch(() => {})
+  }, [refreshUser, user])
 
   return (
     <header className="border-border bg-surface/80 relative z-50 mx-6 my-6 flex h-16 items-center rounded-lg border px-4 backdrop-blur sm:px-6">
@@ -49,18 +63,20 @@ const LandingNavbar = () => {
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <LocaleSwitcher variant="inline" />
 
-          <Link
-            href="/login"
-            className="text-text-secondary hover:text-foreground hover:bg-surface-hover hidden rounded-md px-3 py-2 text-sm font-medium transition-colors sm:block"
-          >
-            {t("signIn")}
-          </Link>
-          <Link
-            href="/signup"
-            className="bg-primary hover:bg-primary-hover hidden rounded-md px-4 py-2 text-sm font-medium text-white transition-colors sm:block"
-          >
-            {t("getStarted")}
-          </Link>
+          {user ? (
+            <Link href="/dashboard" className={getStartedLinkClass}>
+              {t("dashboard")}
+            </Link>
+          ) : (
+            <>
+              <Link href="/login" className={signInLinkClass}>
+                {t("signIn")}
+              </Link>
+              <Link href="/signup" className={getStartedLinkClass}>
+                {t("getStarted")}
+              </Link>
+            </>
+          )}
 
           <button
             type="button"
@@ -100,20 +116,32 @@ const LandingNavbar = () => {
             </Link>
           </nav>
           <div className="border-border mt-2 flex gap-2 border-t pt-2">
-            <Link
-              href="/login"
-              onClick={closeMenu}
-              className="text-text-secondary hover:bg-surface-hover border-border flex-1 rounded-md border px-3 py-2 text-center text-sm font-medium transition-colors"
-            >
-              {t("signIn")}
-            </Link>
-            <Link
-              href="/signup"
-              onClick={closeMenu}
-              className="bg-primary hover:bg-primary-hover flex-1 rounded-md px-3 py-2 text-center text-sm font-medium text-white transition-colors"
-            >
-              {t("getStarted")}
-            </Link>
+            {user ? (
+              <Link
+                href="/dashboard"
+                onClick={closeMenu}
+                className="bg-primary hover:bg-primary-hover flex-1 rounded-md px-3 py-2 text-center text-sm font-medium text-white transition-colors"
+              >
+                {t("dashboard")}
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  onClick={closeMenu}
+                  className="text-text-secondary hover:bg-surface-hover border-border flex-1 rounded-md border px-3 py-2 text-center text-sm font-medium transition-colors"
+                >
+                  {t("signIn")}
+                </Link>
+                <Link
+                  href="/signup"
+                  onClick={closeMenu}
+                  className="bg-primary hover:bg-primary-hover flex-1 rounded-md px-3 py-2 text-center text-sm font-medium text-white transition-colors"
+                >
+                  {t("getStarted")}
+                </Link>
+              </>
+            )}
           </div>
         </div>
       )}
