@@ -13,7 +13,7 @@ import {
   ReactFlowProvider,
   useReactFlow,
 } from "@xyflow/react"
-import { MoveRight } from "lucide-react"
+import { Maximize, MoveRight } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useEffect, useMemo, useState } from "react"
 
@@ -37,30 +37,22 @@ type PreviewNode = Omit<Node, "position" | "sourcePosition" | "targetPosition">
 type KnowledgeItem = GetKnowledgeQuery["knowledge"][number]
 type ConnectionItem = GetConnectionsQuery["connections"][number]
 
-function createNode(id: string, label: string, primary = false): PreviewNode {
+const HORIZONTAL_GAP = 300
+const VERTICAL_GAP = 90
+
+function createNode(id: string, label: string): PreviewNode {
   return {
     id,
     data: { label },
-    style: primary
-      ? {
-          background: "var(--primary)",
-          color: "var(--background)",
-          border: "1px solid var(--primary-hover)",
-          borderRadius: "999px",
-          padding: "10px 18px",
-          fontSize: "13px",
-          fontWeight: 600,
-          cursor: "pointer",
-        }
-      : {
-          background: "var(--surface)",
-          color: "var(--foreground)",
-          border: "1px solid var(--border-hover)",
-          borderRadius: "999px",
-          padding: "8px 14px",
-          fontSize: "12px",
-          cursor: "pointer",
-        },
+    style: {
+      background: "var(--surface)",
+      color: "var(--foreground)",
+      border: "1px solid var(--border-hover)",
+      borderRadius: "999px",
+      padding: "8px 14px",
+      fontSize: "12px",
+      cursor: "pointer",
+    },
   }
 }
 
@@ -91,6 +83,8 @@ function buildPreviewGraph(
         id: connection.id,
         source: connection.source.id,
         target: connection.target.id,
+        type: "smoothstep",
+        pathOptions: { borderRadius: 12 },
         markerEnd: {
           type: MarkerType.ArrowClosed,
           color: "var(--primary)",
@@ -105,58 +99,88 @@ function buildPreviewGraph(
   const roots = knowledge
     .filter((item) => incoming.get(item.id)?.length === 0)
     .map((item) => item.id)
-  const rootId = roots[0] ?? knowledge[0]?.id ?? null
-  const positions = new Map<string, { x: number; y: number }>()
-  const visited = new Set<string>()
-  let nextY = 0
+  const layoutRoots =
+    roots.length > 0 ? roots : knowledge.slice(0, 1).map((item) => item.id)
+  const depth = new Map<string, number>(layoutRoots.map((id) => [id, 0]))
+  const queue = [...layoutRoots]
 
-  function layoutNode(
-    id: string,
-    depth: number,
-    ancestors: Set<string>,
-  ): number {
-    if (!nodeIds.has(id) || ancestors.has(id)) {
-      return nextY
-    }
-
-    if (visited.has(id)) {
-      return positions.get(id)?.y ?? nextY
-    }
-
-    visited.add(id)
-    const nextAncestors = new Set(ancestors)
-    nextAncestors.add(id)
-    const childYs: number[] = []
-
+  while (queue.length > 0) {
+    const id = queue.shift()!
     for (const childId of outgoing.get(id) ?? []) {
-      if (!visited.has(childId)) {
-        childYs.push(layoutNode(childId, depth + 1, nextAncestors))
+      if (!depth.has(childId)) {
+        depth.set(childId, (depth.get(id) ?? 0) + 1)
+        queue.push(childId)
       }
     }
-
-    const y =
-      childYs.length > 0
-        ? (childYs[0] + childYs[childYs.length - 1]) / 2
-        : nextY
-
-    if (childYs.length === 0) {
-      nextY += 90
-    }
-
-    positions.set(id, { x: depth * 400, y })
-    return y
-  }
-
-  for (const root of roots.length > 0
-    ? roots
-    : knowledge.slice(0, 1).map((item) => item.id)) {
-    layoutNode(root, 0, new Set())
   }
 
   for (const item of knowledge) {
-    if (!visited.has(item.id)) {
-      layoutNode(item.id, 0, new Set())
+    if (!depth.has(item.id)) depth.set(item.id, 0)
+  }
+
+  const layers = new Map<number, string[]>()
+  for (const item of knowledge) {
+    const layer = depth.get(item.id) ?? 0
+    layers.set(layer, [...(layers.get(layer) ?? []), item.id])
+  }
+
+  const layerNumbers = [...layers.keys()].sort((a, b) => a - b)
+  const originalOrder = new Map(knowledge.map((item, index) => [item.id, index]))
+  const order = new Map<string, number>()
+  const refreshOrder = () => {
+    for (const ids of layers.values()) {
+      ids.forEach((id, index) => order.set(id, index))
     }
+  }
+  refreshOrder()
+
+  const reorderLayer = (
+    layer: number,
+    neighborsByNode: Map<string, string[]>,
+  ) => {
+    const ids = layers.get(layer)
+    if (!ids || ids.length < 2) return
+
+    const averageNeighborPosition = (id: string) => {
+      const positions = (neighborsByNode.get(id) ?? [])
+        .map((neighborId) => order.get(neighborId))
+        .filter((position): position is number => position !== undefined)
+      return positions.length > 0
+        ? positions.reduce((sum, position) => sum + position, 0) /
+            positions.length
+        : Number.POSITIVE_INFINITY
+    }
+
+    ids.sort(
+      (a, b) =>
+        averageNeighborPosition(a) - averageNeighborPosition(b) ||
+        (originalOrder.get(a) ?? 0) - (originalOrder.get(b) ?? 0),
+    )
+    refreshOrder()
+  }
+
+  for (let pass = 0; pass < 6; pass += 1) {
+    for (const layer of layerNumbers.slice(1)) {
+      reorderLayer(layer, incoming)
+    }
+    for (const layer of layerNumbers.slice(0, -1).reverse()) {
+      reorderLayer(layer, outgoing)
+    }
+  }
+
+  const positions = new Map<string, { x: number; y: number }>()
+  const maxLayerSize = Math.max(
+    ...Array.from(layers.values()).map((ids) => ids.length),
+    1,
+  )
+  for (const [layer, ids] of layers) {
+    const offset = (maxLayerSize - ids.length) / 2
+    ids.forEach((id, index) => {
+      positions.set(id, {
+        x: layer * HORIZONTAL_GAP,
+        y: (index + offset) * VERTICAL_GAP,
+      })
+    })
   }
 
   const connectedIds = new Set<string>()
@@ -164,23 +188,10 @@ function buildPreviewGraph(
     connectedIds.add(selectedId)
     for (const id of outgoing.get(selectedId) ?? []) connectedIds.add(id)
     for (const id of incoming.get(selectedId) ?? []) connectedIds.add(id)
-
-    const ancestorStack = [...(incoming.get(selectedId) ?? [])]
-    const ancestorVisited = new Set(ancestorStack)
-    while (ancestorStack.length > 0) {
-      const currentId = ancestorStack.pop()!
-      connectedIds.add(currentId)
-      for (const parentId of incoming.get(currentId) ?? []) {
-        if (!ancestorVisited.has(parentId)) {
-          ancestorVisited.add(parentId)
-          ancestorStack.push(parentId)
-        }
-      }
-    }
   }
 
   const nodes = knowledge.map((item) => {
-    const node = createNode(item.id, item.title, item.id === rootId)
+    const node = createNode(item.id, item.title)
     return {
       ...node,
       position: positions.get(item.id) ?? { x: 0, y: 0 },
@@ -190,7 +201,7 @@ function buildPreviewGraph(
         ...node.style,
         boxShadow:
           item.id === selectedId ? "0 0 0 2px var(--primary)" : undefined,
-        opacity: selectedId && !connectedIds.has(item.id) ? 0.55 : 1,
+        opacity: selectedId && !connectedIds.has(item.id) ? 0.32 : 1,
       },
     }
   })
@@ -198,8 +209,7 @@ function buildPreviewGraph(
   const edges = allEdges.map((edge) => {
     const isConnected =
       selectedId !== null &&
-      connectedIds.has(edge.source) &&
-      connectedIds.has(edge.target)
+      (edge.source === selectedId || edge.target === selectedId)
 
     return {
       ...edge,
@@ -207,11 +217,9 @@ function buildPreviewGraph(
         ...edge.style,
         stroke: isConnected
           ? "var(--primary)"
-          : selectedId
-            ? "var(--surface)"
-            : "var(--border-hover)",
+          : "var(--border-hover)",
         strokeWidth: isConnected ? 2.5 : 1.5,
-        opacity: selectedId && !isConnected ? 0.4 : 1,
+        opacity: selectedId ? (isConnected ? 1 : 0.12) : 0.5,
       },
       markerEnd: {
         type: MarkerType.ArrowClosed,
@@ -292,9 +300,9 @@ function GraphPreviewCanvas({
           onClick={() => void fitView({ padding: 0.2, duration: 250 })}
           aria-label={t("fit")}
           title={t("fit")}
-          className="border-border bg-surface text-foreground hover:bg-background flex h-8 items-center justify-center rounded-md border px-2 text-xs shadow-sm transition"
+          className="border-border bg-surface text-foreground hover:bg-background flex h-8 w-8 items-center justify-center rounded-md border shadow-sm transition"
         >
-          {t("fit")}
+          <Maximize size={14} />
         </button>
       </div>
     </div>

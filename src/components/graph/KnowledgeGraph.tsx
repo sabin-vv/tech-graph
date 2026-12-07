@@ -23,6 +23,7 @@ import {
   useRef,
 } from "react"
 
+import RelationEdge from "@/components/graph/RelationEdge"
 import type {
   GetConnectionsQuery,
   GetKnowledgeQuery,
@@ -33,8 +34,9 @@ type KnowledgeNode = Node<{
   type: GetKnowledgeQuery["knowledge"][number]["type"]
 }>
 
-const HORIZONTAL_GAP = 300
-const VERTICAL_GAP = 110
+const HORIZONTAL_GAP = 320
+const VERTICAL_GAP = 170
+const edgeTypes = { relation: RelationEdge }
 
 const hiddenHandleStyle = `
   .knowledge-graph-canvas .react-flow__handle {
@@ -49,10 +51,12 @@ function buildLayeredLayout(
 ) {
   const incoming = new Map<string, number>()
   const outgoing = new Map<string, string[]>()
+  const predecessors = new Map<string, string[]>()
 
   for (const item of knowledge) {
     incoming.set(item.id, 0)
     outgoing.set(item.id, [])
+    predecessors.set(item.id, [])
   }
 
   for (const connection of connections) {
@@ -68,6 +72,7 @@ function buildLayeredLayout(
       (incoming.get(connection.target.id) ?? 0) + 1,
     )
     outgoing.get(connection.source.id)?.push(connection.target.id)
+    predecessors.get(connection.target.id)?.push(connection.source.id)
   }
 
   const roots = knowledge
@@ -102,6 +107,49 @@ function buildLayeredLayout(
     layers.set(layer, [...(layers.get(layer) ?? []), item.id])
   }
 
+  // Reorder each layer by the average position of its connected nodes. Repeated
+  // sweeps reduce crossings while keeping the left-to-right layer structure.
+  const layerNumbers = [...layers.keys()].sort((a, b) => a - b)
+  const originalOrder = new Map(knowledge.map((item, index) => [item.id, index]))
+  const order = new Map<string, number>()
+  const refreshOrder = () => {
+    for (const ids of layers.values()) {
+      ids.forEach((id, index) => order.set(id, index))
+    }
+  }
+  refreshOrder()
+
+  const reorderLayer = (layer: number, neighborMap: Map<string, string[]>) => {
+    const ids = layers.get(layer)
+    if (!ids || ids.length < 2) return
+
+    ids.sort((a, b) => {
+      const average = (id: string) => {
+        const neighbors = neighborMap.get(id) ?? []
+        const placed = neighbors
+          .map((neighbor) => order.get(neighbor))
+          .filter((position): position is number => position !== undefined)
+        return placed.length
+          ? placed.reduce((sum, position) => sum + position, 0) / placed.length
+          : Number.POSITIVE_INFINITY
+      }
+      return (
+        average(a) - average(b) ||
+        (originalOrder.get(a) ?? 0) - (originalOrder.get(b) ?? 0)
+      )
+    })
+    refreshOrder()
+  }
+
+  for (let pass = 0; pass < 6; pass += 1) {
+    for (const layer of layerNumbers.slice(1)) {
+      reorderLayer(layer, predecessors)
+    }
+    for (const layer of layerNumbers.slice(0, -1).reverse()) {
+      reorderLayer(layer, outgoing)
+    }
+  }
+
   const positions = new Map<string, { x: number; y: number }>()
   const maxLayerSize = Math.max(
     ...Array.from(layers.values()).map((ids) => ids.length),
@@ -118,7 +166,7 @@ function buildLayeredLayout(
     })
   }
 
-  return { positions, rootId: roots[0] ?? knowledge[0]?.id ?? null }
+  return positions
 }
 
 interface KnowledgeGraphProps {
@@ -144,7 +192,21 @@ const KnowledgeGraph = forwardRef<KnowledgeGraphRef, KnowledgeGraphProps>(
 
     const initialNodes = useMemo<KnowledgeNode[]>(() => {
       const normalizedSearch = search.trim().toLowerCase()
-      const { positions, rootId } = buildLayeredLayout(knowledge, connections)
+      const positions = buildLayeredLayout(knowledge, connections)
+      const relatedNodeIds = new Set<string>(
+        selectedNodeId ? [selectedNodeId] : [],
+      )
+
+      if (selectedNodeId) {
+        for (const connection of connections) {
+          if (connection.source.id === selectedNodeId) {
+            relatedNodeIds.add(connection.target.id)
+          }
+          if (connection.target.id === selectedNodeId) {
+            relatedNodeIds.add(connection.source.id)
+          }
+        }
+      }
 
       return knowledge.map((item) => ({
         id: item.id,
@@ -174,16 +236,8 @@ const KnowledgeGraph = forwardRef<KnowledgeGraphRef, KnowledgeGraphProps>(
                   item.title.toLowerCase().includes(normalizedSearch)
                 ? "0 0 0 2px var(--primary)"
                 : undefined,
-          ...(item.id === rootId
-            ? {
-                background: "var(--primary)",
-                color: "var(--background)",
-                border: "1px solid var(--primary-hover)",
-                padding: "10px 18px",
-                fontSize: "13px",
-                fontWeight: 600,
-              }
-            : {}),
+          opacity:
+            selectedNodeId && !relatedNodeIds.has(item.id) ? 0.28 : 1,
         },
       }))
     }, [connections, knowledge, search, selectedNodeId])
@@ -194,29 +248,63 @@ const KnowledgeGraph = forwardRef<KnowledgeGraphRef, KnowledgeGraphProps>(
           id: connection.id,
           source: connection.source.id,
           target: connection.target.id,
-          label: connection.relation.replaceAll("_", " "),
+          type: "relation",
+          pathOptions: { borderRadius: 16 },
+          interactionWidth: 24,
+          label:
+            selectedNodeId &&
+            connection.source.id !== selectedNodeId &&
+            connection.target.id !== selectedNodeId
+              ? undefined
+              : connection.relation.replaceAll("_", " "),
           labelStyle: {
-            fill: "var(--text-secondary)",
+            fill: "var(--foreground)",
             fontSize: 11,
             fontWeight: 500,
             textTransform: "capitalize",
           },
           labelBgStyle: {
-            fill: "var(--surface)",
-            fillOpacity: 0.9,
+            fill:
+              connection.source.id === selectedNodeId ||
+              connection.target.id === selectedNodeId
+                ? "var(--primary)"
+                : "var(--background-secondary)",
+            fillOpacity:
+              connection.source.id === selectedNodeId ||
+              connection.target.id === selectedNodeId
+                ? 0.96
+                : 1,
           },
           labelBgPadding: [4, 2] as [number, number],
           labelBgBorderRadius: 4,
+          style: {
+            stroke:
+              connection.source.id === selectedNodeId ||
+              connection.target.id === selectedNodeId
+                ? "var(--primary)"
+                : "var(--border-hover)",
+            strokeWidth:
+              connection.source.id === selectedNodeId ||
+              connection.target.id === selectedNodeId
+                ? 2.75
+                : 1.5,
+            opacity:
+              selectedNodeId &&
+              connection.source.id !== selectedNodeId &&
+              connection.target.id !== selectedNodeId
+                ? 0.14
+                : 1,
+          },
           markerEnd: {
             type: MarkerType.ArrowClosed,
-            color: "var(--primary)",
-          },
-          style: {
-            stroke: "var(--border-hover)",
-            strokeWidth: 1.5,
+            color:
+              connection.source.id === selectedNodeId ||
+              connection.target.id === selectedNodeId
+                ? "var(--primary)"
+                : "var(--border-hover)",
           },
         })),
-      [connections],
+      [connections, selectedNodeId],
     )
 
     const [nodes, setNodes, onNodesChange] =
@@ -243,10 +331,9 @@ const KnowledgeGraph = forwardRef<KnowledgeGraphRef, KnowledgeGraphProps>(
         },
 
         reset: () => {
-          reactFlowRef.current?.setViewport({
-            x: 0,
-            y: 0,
-            zoom: 1,
+          reactFlowRef.current?.fitView({
+            padding: 0.2,
+            duration: 400,
           })
         },
 
@@ -269,6 +356,7 @@ const KnowledgeGraph = forwardRef<KnowledgeGraphRef, KnowledgeGraphProps>(
       <div className="knowledge-graph-canvas border-border bg-surface h-full overflow-hidden rounded-lg border">
         <style>{hiddenHandleStyle}</style>
         <ReactFlow<KnowledgeNode, Edge>
+          edgeTypes={edgeTypes}
           nodes={nodes}
           edges={edges}
           onNodesChange={onNodesChange}

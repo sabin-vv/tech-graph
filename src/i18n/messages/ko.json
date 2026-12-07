@@ -153,6 +153,7 @@
     "zoomIn": "확대",
     "zoomOut": "축소",
     "fitView": "화면에 맞추기",
+    "resetView": "화면 재설정",
     "selectNode": "정보를 보려면 노드를 선택하세요.",
     "closeInfo": "지식 정보 닫기",
     "incoming": "들어오는 연결",

@@ -153,6 +153,7 @@
     "zoomIn": "Vergrößern",
     "zoomOut": "Verkleinern",
     "fitView": "Ansicht anpassen",
+    "resetView": "Ansicht zurücksetzen",
     "selectNode": "Wähle einen Knoten aus, um seine Informationen anzuzeigen.",
     "closeInfo": "Wissensinformationen schließen",
     "incoming": "Eingehend",

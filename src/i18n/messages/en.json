@@ -153,6 +153,7 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "fitView": "Fit view",
+    "resetView": "Reset view",
     "selectNode": "Select a node to view its information.",
     "closeInfo": "Close knowledge information",
     "incoming": "Incoming",

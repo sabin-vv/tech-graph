@@ -153,6 +153,7 @@
     "zoomIn": "Zoom avant",
     "zoomOut": "Zoom arrière",
     "fitView": "Ajuster la vue",
+    "resetView": "Réinitialiser la vue",
     "selectNode": "Sélectionnez un nœud pour afficher ses informations.",
     "closeInfo": "Fermer les informations sur la connaissance",
     "incoming": "Entrantes",

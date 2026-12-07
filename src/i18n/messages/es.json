@@ -153,6 +153,7 @@
     "zoomIn": "Acercar",
     "zoomOut": "Alejar",
     "fitView": "Ajustar vista",
+    "resetView": "Restablecer vista",
     "selectNode": "Selecciona un nodo para ver su información.",
     "closeInfo": "Cerrar información del conocimiento",
     "incoming": "Entrantes",

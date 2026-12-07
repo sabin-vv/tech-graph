@@ -153,6 +153,7 @@
     "zoomIn": "拡大",
     "zoomOut": "縮小",
     "fitView": "ビューに合わせる",
+    "resetView": "ビューをリセット",
     "selectNode": "情報を表示するノードを選択してください。",
     "closeInfo": "ナレッジ情報を閉じる",
     "incoming": "入力",

@@ -1,7 +1,7 @@
 "use client"
 
 import { useQuery } from "@apollo/client/react"
-import { Maximize, Minus, Plus } from "lucide-react"
+import { Maximize, Minus, Plus, RotateCcw } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useMemo, useRef, useState } from "react"
 
@@ -58,6 +58,11 @@ const GraphPage = () => {
 
   const error = knowledgeError || connectionError
 
+  const resetGraphView = () => {
+    setSelectedKnowledgeId(null)
+    requestAnimationFrame(() => graphRef.current?.reset())
+  }
+
   return (
     <DashboardLayout>
       <PageHeader
@@ -96,8 +101,8 @@ const GraphPage = () => {
         )}
 
         {!loading && !error && knowledge.length > 0 && (
-          <div className="flex min-h-full min-w-0 flex-1 gap-4">
-            <div className="relative min-h-0 min-w-0 flex-1">
+          <div className="flex h-full min-h-0 min-w-0 flex-1 gap-4 overflow-hidden">
+            <div className="relative h-full min-h-0 min-w-0 flex-1">
               <div className="absolute top-3 left-3 z-10 flex items-center shadow-sm backdrop-blur">
                 <SearchInput
                   value={search}
@@ -123,6 +128,7 @@ const GraphPage = () => {
                   onClick={() => graphRef.current?.zoomIn()}
                   className="border-border bg-surface text-foreground hover:bg-background flex h-8 w-8 items-center justify-center rounded-md border shadow-sm transition"
                   aria-label={t("zoomIn")}
+                  title={t("zoomIn")}
                 >
                   <Plus size={14} />
                 </button>
@@ -132,6 +138,7 @@ const GraphPage = () => {
                   onClick={() => graphRef.current?.zoomOut()}
                   className="border-border bg-surface text-foreground hover:bg-background flex h-8 w-8 items-center justify-center rounded-md border shadow-sm transition"
                   aria-label={t("zoomOut")}
+                  title={t("zoomOut")}
                 >
                   <Minus size={14} />
                 </button>
@@ -141,13 +148,27 @@ const GraphPage = () => {
                   onClick={() => graphRef.current?.fitView()}
                   className="border-border bg-surface text-foreground hover:bg-background flex h-8 w-8 items-center justify-center rounded-md border shadow-sm transition"
                   aria-label={t("fitView")}
+                  title={t("fitView")}
                 >
                   <Maximize size={14} />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={resetGraphView}
+                  className="border-border bg-surface text-foreground hover:bg-background flex h-8 w-8 items-center justify-center rounded-md border shadow-sm transition"
+                  aria-label={t("resetView")}
+                  title={t("resetView")}
+                >
+                  <RotateCcw size={14} />
                 </button>
               </div>
             </div>
 
-            <div id="info" className="flex w-80 shrink-0 flex-col">
+            <div
+              id="info"
+              className="flex h-full min-h-0 w-80 shrink-0 flex-col overflow-y-auto"
+            >
               <GraphDetailsPanel
                 knowledge={selectedKnowledge}
                 connections={connections}
