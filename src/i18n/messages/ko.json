@@ -410,7 +410,7 @@
       "titlePrefix": "기술 스택이 어떻게",
       "titleAccent": "연결되는지 확인하세요.",
       "description": "TechGraph는 흩어진 문서, 프레임워크, 기억 속 메모를 당신이 아는 모든 것을 담은 살아 있는 지도로 바꿉니다.",
-      "nodesMappedDaily": "매일 매핑되는 노드",
+      "nodesMapped": "매핑된 노드",
       "frameworksIndexed": "색인된 프레임워크",
       "devsOnTechGraph": "TECHGRAPH의 개발자"
     },

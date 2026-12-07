@@ -412,7 +412,7 @@
       "titlePrefix": "See how your stack",
       "titleAccent": "connects.",
       "description": "TechGraph turns scattered docs, frameworks, and half-remembered notes into one living map of everything you know.",
-      "nodesMappedDaily": "NODES MAPPED DAILY",
+      "nodesMapped": "NODES MAPPED",
       "frameworksIndexed": "FRAMEWORKS INDEXED",
       "devsOnTechGraph": "DEVS ON TECHGRAPH"
     },

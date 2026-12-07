@@ -410,7 +410,7 @@
       "titlePrefix": "देखें कि आपका स्टैक कैसे",
       "titleAccent": "जुड़ता है।",
       "description": "TechGraph बिखरे हुए दस्तावेज़ों, फ्रेमवर्क और भूली-बिसरी टिप्पणियों को आपके पूरे ज्ञान के एक जीवंत मानचित्र में बदलता है।",
-      "nodesMappedDaily": "प्रतिदिन मैप किए गए नोड्स",
+      "nodesMapped": "मैप किए गए नोड्स",
       "frameworksIndexed": "इंडेक्स किए गए फ्रेमवर्क",
       "devsOnTechGraph": "TECHGRAPH पर डेवलपर्स"
     },

@@ -410,7 +410,7 @@
       "titlePrefix": "Mira cómo se",
       "titleAccent": "conecta tu stack.",
       "description": "TechGraph convierte documentos, frameworks y notas dispersas en un mapa vivo de todo lo que sabes.",
-      "nodesMappedDaily": "NODOS MAPEADOS AL DÍA",
+      "nodesMapped": "NODOS MAPEADOS",
       "frameworksIndexed": "FRAMEWORKS INDEXADOS",
       "devsOnTechGraph": "DESARROLLADORES EN TECHGRAPH"
     },

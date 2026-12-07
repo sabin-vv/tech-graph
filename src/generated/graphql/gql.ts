@@ -48,6 +48,7 @@ type Documents = {
     "\n  query GlobalSearch($query: String!, $limit: Int, $cursor: String) {\n    globalSearch(query: $query, limit: $limit, cursor: $cursor) {\n      items {\n        id\n        category\n        title\n        subtitle\n        href\n      }\n      nextCursor\n      hasMore\n    }\n  }\n": typeof types.GlobalSearchDocument,
     "\n  mutation UpdateUserSettings($input: UpdateUserSettingsInput!) {\n    updateUserSettings(input: $input) {\n      language\n      timeZone\n      dateFormat\n      theme\n      accentColor\n      inAppNotifications\n      emailNotifications\n    }\n  }\n": typeof types.UpdateUserSettingsDocument,
     "\n  query UserSettings {\n    userSettings {\n      language\n      timeZone\n      dateFormat\n      theme\n      accentColor\n      inAppNotifications\n      emailNotifications\n    }\n  }\n": typeof types.UserSettingsDocument,
+    "\n  query GetPlatformStats {\n    platformStats {\n      knowledgeCount\n      connectionCount\n      tagCount\n      userCount\n    }\n  }\n": typeof types.GetPlatformStatsDocument,
 };
 const documents: Documents = {
     "\n  query GetRecentActivity($limit: Int, $cursor: String) {\n    recentActivity(limit: $limit, cursor: $cursor) {\n      items {\n        id\n        action\n        entityType\n        summary\n        createdAt\n      }\n      nextCursor\n      hasMore\n    }\n  }\n": types.GetRecentActivityDocument,
@@ -84,6 +85,7 @@ const documents: Documents = {
     "\n  query GlobalSearch($query: String!, $limit: Int, $cursor: String) {\n    globalSearch(query: $query, limit: $limit, cursor: $cursor) {\n      items {\n        id\n        category\n        title\n        subtitle\n        href\n      }\n      nextCursor\n      hasMore\n    }\n  }\n": types.GlobalSearchDocument,
     "\n  mutation UpdateUserSettings($input: UpdateUserSettingsInput!) {\n    updateUserSettings(input: $input) {\n      language\n      timeZone\n      dateFormat\n      theme\n      accentColor\n      inAppNotifications\n      emailNotifications\n    }\n  }\n": types.UpdateUserSettingsDocument,
     "\n  query UserSettings {\n    userSettings {\n      language\n      timeZone\n      dateFormat\n      theme\n      accentColor\n      inAppNotifications\n      emailNotifications\n    }\n  }\n": types.UserSettingsDocument,
+    "\n  query GetPlatformStats {\n    platformStats {\n      knowledgeCount\n      connectionCount\n      tagCount\n      userCount\n    }\n  }\n": types.GetPlatformStatsDocument,
 };
 
 /**
@@ -236,6 +238,10 @@ export function graphql(source: "\n  mutation UpdateUserSettings($input: UpdateU
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  query UserSettings {\n    userSettings {\n      language\n      timeZone\n      dateFormat\n      theme\n      accentColor\n      inAppNotifications\n      emailNotifications\n    }\n  }\n"): (typeof documents)["\n  query UserSettings {\n    userSettings {\n      language\n      timeZone\n      dateFormat\n      theme\n      accentColor\n      inAppNotifications\n      emailNotifications\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query GetPlatformStats {\n    platformStats {\n      knowledgeCount\n      connectionCount\n      tagCount\n      userCount\n    }\n  }\n"): (typeof documents)["\n  query GetPlatformStats {\n    platformStats {\n      knowledgeCount\n      connectionCount\n      tagCount\n      userCount\n    }\n  }\n"];
 
 export function graphql(source: string) {
   return (documents as any)[source] ?? {};

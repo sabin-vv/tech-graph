@@ -410,7 +410,7 @@
       "titlePrefix": "Sehen Sie, wie sich Ihr Stack",
       "titleAccent": "verbindet.",
       "description": "TechGraph verwandelt verstreute Dokumente, Frameworks und halb erinnerte Notizen in eine lebendige Karte Ihres gesamten Wissens.",
-      "nodesMappedDaily": "TÄGLICH KARTIERTE KNOTEN",
+      "nodesMapped": "KARTIERTE KNOTEN",
       "frameworksIndexed": "INDEXIERTE FRAMEWORKS",
       "devsOnTechGraph": "ENTWICKLER AUF TECHGRAPH"
     },

@@ -410,7 +410,7 @@
       "titlePrefix": "あなたのスタックがどのように",
       "titleAccent": "つながるか見てみましょう。",
       "description": "TechGraphは、散らばったドキュメントやフレームワーク、記憶に残るメモを、あなたの知識全体の生きたマップに変えます。",
-      "nodesMappedDaily": "毎日マッピングされるノード",
+      "nodesMapped": "マッピングされたノード",
       "frameworksIndexed": "インデックス済みフレームワーク",
       "devsOnTechGraph": "TECHGRAPHの開発者"
     },
