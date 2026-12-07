@@ -48,7 +48,7 @@ interface ActivityListProps {
 const ActivityList = ({ activities }: ActivityListProps) => {
   const t = useTranslations("activity")
 
-  return <ol className="divide-border divide-y">
+  return <ol className="@container divide-border divide-y">
     {activities.map((activity) => {
       const Icon = getActivityIcon(activity)
       const actionKey =
@@ -67,19 +67,19 @@ const ActivityList = ({ activities }: ActivityListProps) => {
           >
             <Icon size={16} />
           </span>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium">
-              <span className="block font-semibold">
+          <div className="flex min-w-0 flex-1 flex-col gap-2 @lg:flex-row @lg:items-start @lg:justify-between @lg:gap-6">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold">
                 {t(`actions.${actionKey}` as Parameters<typeof t>[0])} {t(`entities.${entityLabels[activity.entityType]}` as Parameters<typeof t>[0])}
-              </span>
-              <span className="text-text-secondary mt-0.5 block wrap-break-word">
+              </p>
+              <p className="text-text-secondary mt-0.5 text-sm wrap-break-word">
                 {activity.summary}
-              </span>
-            </p>
-            <div className="text-text-muted mt-2 flex items-center gap-2">
+              </p>
+            </div>
+            <div className="text-text-muted flex shrink-0 items-center gap-2">
               <Clock size={12} aria-hidden="true" />
               <time
-                className="text-xs"
+                className="text-xs whitespace-nowrap"
                 dateTime={activity.createdAt}
                 suppressHydrationWarning
               >
