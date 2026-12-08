@@ -11,6 +11,14 @@ import Providers from "@/providers/providers"
 export const metadata: Metadata = {
   title: "TechGraph",
   description: "Explore how your technology stack connects.",
+  icons: {
+    icon: [
+      { url: "/icons/favicon.ico", sizes: "any", type: "image/x-icon" },
+      { url: "/icons/icon.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/icons/favicon.ico",
+    apple: [{ url: "/icons/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 }
 
 export const viewport: Viewport = {
